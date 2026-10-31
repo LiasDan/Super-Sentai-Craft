@@ -21,14 +21,14 @@ public class SushiChangerItem extends RangerChangerItem{
 	public SushiChangerItem (Holder<ArmorMaterial> material, String rider, DeferredItem<Item> baseFormItem, DeferredItem<Item> head, DeferredItem<Item>torso, DeferredItem<Item> legs, Properties properties)
 	{
 		super(material, rider, baseFormItem, head, torso, legs, properties);
-		Has_basic_belt_info=false;
+		hasBasicBeltInfo=false;
 	}
 
 	@Override
 	public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
 
-		Item formItem = this.get_Form_Item(stack, 1);
-		Item formItem2 = this.get_Form_Item(stack, 2);
+		Item formItem = this.getFormItem(stack, 1);
+		Item formItem2 = this.getFormItem(stack, 2);
 
 		if (formItem2== OtherItems.BLANK_FORM.get()) tooltipComponents.add(Component.literal("Ranger: " + Component.translatable(formItem.toString() + ".form").getString()));
 		else {
@@ -39,9 +39,9 @@ public class SushiChangerItem extends RangerChangerItem{
 	}
 	
 	@Override
-	public String GET_TEXT(ItemStack itemstack, EquipmentSlot equipmentSlot, LivingEntity rider, String rangerName)
+	public String getText(ItemStack itemstack, EquipmentSlot equipmentSlot, LivingEntity rider, String rangerName)
 	{
-		String belt = ((RangerChangerItem)itemstack.getItem()).BELT_TEXT;
+		String belt = ((RangerChangerItem)itemstack.getItem()).beltText;
 		
 		boolean fly = !rider.onGround();
 		
@@ -53,19 +53,19 @@ public class SushiChangerItem extends RangerChangerItem{
 				if (rider.getMainHandItem().getItem() == ShinkengerItems.SAKANAMARU.get() ||
 						rider.getMainHandItem().getItem() == ShinkengerItems.KYORYUMARU.get() ||
 						rider.getMainHandItem().getItem() == ShinkengerItems.KYORYUMARU_SAKANAMARU.get()) {
-					belt = get_Form_Item(itemstack, 1).getBeltTex() + "_empty";
-				} else if (((RangerChangerItem) itemstack.getItem()).BELT_TEXT == null) {
-					belt = get_Form_Item(itemstack, 1).getBeltTex();
+					belt = getFormItem(itemstack, 1).getBeltTex() + "_empty";
+				} else if (((RangerChangerItem) itemstack.getItem()).beltText == null) {
+					belt = getFormItem(itemstack, 1).getBeltTex();
 				}
 				return "belts/" + belt;
 			}
 		}
 		else if (equipmentSlot == EquipmentSlot.HEAD) {
-			if (get_Form_Item(itemstack,2).getFormName(fly)=="") return "blank";
-			else return get_Form_Item(itemstack,2).getFormName(fly);
+			if (getFormItem(itemstack,2).getFormName(fly)=="") return "blank";
+			else return getFormItem(itemstack,2).getFormName(fly);
 		}
 		
-		else return rangerName+get_Form_Item(itemstack,1).getFormName(fly);
+		else return rangerName+getFormItem(itemstack,1).getFormName(fly);
 	}
 	
 	public  boolean getPartsForSlot(ItemStack itemBySlot, EquipmentSlot currentSlot, String  part) {

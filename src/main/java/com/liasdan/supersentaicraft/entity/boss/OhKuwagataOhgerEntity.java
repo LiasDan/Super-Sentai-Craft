@@ -52,13 +52,13 @@ public class OhKuwagataOhgerEntity extends BaseFootsoldierEntity {
     public void actuallyHurt(DamageSource source, float amount) {
         super.actuallyHurt(source, amount);
         if(!this.level().isClientSide() && source.getEntity() instanceof Player playerIn && this.getHealth()<25
-                && this.getItemBySlot(EquipmentSlot.FEET).getItem()==KingOhgerItems.OH_KUWAGATA_OHGER_CALIBUR_ZERO.get() && RangerChangerItem.get_Form_Item(this.getItemBySlot(EquipmentSlot.FEET),1)!=KingOhgerItems.OHGER_CROWN_ZERO.get()) {
+                && this.getItemBySlot(EquipmentSlot.FEET).getItem()==KingOhgerItems.OH_KUWAGATA_OHGER_CALIBUR_ZERO.get() && RangerChangerItem.getFormItem(this.getItemBySlot(EquipmentSlot.FEET),1)!=KingOhgerItems.OHGER_CROWN_ZERO.get()) {
 
             Inventory Inventory = playerIn.getInventory();
             boolean hasSoul = Inventory.countItem(KingOhgerItems.SHUGODOM_CROWN.get()) != 0;
 
             if (hasSoul) {
-                RangerChangerItem.set_Form_Item(this.getItemBySlot(EquipmentSlot.FEET), KingOhgerItems.OHGER_CROWN_ZERO.get(), 1);
+                RangerChangerItem.setFormItem(this.getItemBySlot(EquipmentSlot.FEET), KingOhgerItems.OHGER_CROWN_ZERO.get(), 1);
                 playerIn.sendSystemMessage(Component.translatable("<King Oh Kuwagata Ohger>Shiso Kourai!").withStyle(ChatFormatting.GOLD));
                 playerIn.sendSystemMessage(Component.translatable("You are, I am, We are the, We are the King! King-Ohger~!").withStyle(ChatFormatting.GOLD));
                 this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.3);

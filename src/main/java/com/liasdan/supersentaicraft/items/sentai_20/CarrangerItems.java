@@ -19,62 +19,62 @@ public class CarrangerItems {
     		() -> new BaseItem(new Item.Properties()).AddToTabList(RangerTabs.CARRANGER));
 
 	public static final DeferredItem<Item> RED_RACER_BADGE = ITEMS.register("red_racer_badge",
-            () -> new RangerFormChangeItem(new Item.Properties(),0,"","red_racer","carranger_belt",
+            () -> new RangerFormChangeItem(new Item.Properties(),"","red_racer","carranger_belt",
             		new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false))
-			.ChangeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.CARRANGER));
+			.changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.CARRANGER));
 
 	public static final DeferredItem<Item> BLUE_RACER_BADGE = ITEMS.register("blue_racer_badge",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","blue_racer","carranger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","blue_racer","carranger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false))
-					.ChangeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.CARRANGER));
+			.changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.CARRANGER));
 
 	public static final DeferredItem<Item> GREEN_RACER_BADGE = ITEMS.register("green_racer_badge",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","green_racer","carranger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","green_racer","carranger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false))
-					.ChangeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.CARRANGER));
+			.changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.CARRANGER));
 
 	public static final DeferredItem<Item> YELLOW_RACER_BADGE = ITEMS.register("yellow_racer_badge",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","yellow_racer","carranger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","yellow_racer","carranger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false))
-					.ChangeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.CARRANGER));
+			.changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.CARRANGER));
 
 	public static final DeferredItem<Item> PINK_RACER_BADGE = ITEMS.register("pink_racer_badge",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","pink_racer","carranger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","pink_racer","carranger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false))
-					.ChangeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.CARRANGER));
+			.changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.CARRANGER));
 
 	public static final DeferredItem<Item> WHITE_RACER_BADGE = ITEMS.register("white_racer_badge",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","white_racer","white_racer_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","white_racer","white_racer_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false))
-			.SetShowUnder().AddToTabList(RangerTabs.CARRANGER));
+			.setShowUnder().AddToTabList(RangerTabs.CARRANGER));
 
 	public static final DeferredItem<Item> SIGNALMAN_BADGE = ITEMS.register("signalman_badge",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","signalman","blank",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","signalman","blank",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false)).AddToTabList(RangerTabs.CARRANGER));
 
 	public static final DeferredItem<Item> VRV_MASTER_BADGE = ITEMS.register("vrv_master_badge",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","vrv_master","blank",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","vrv_master","blank",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 3,true,false),

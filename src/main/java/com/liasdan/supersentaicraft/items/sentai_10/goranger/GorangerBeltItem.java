@@ -11,7 +11,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.registries.DeferredItem;
 
-public class GorangerBeltItem extends RangerChangerItem{
+public class GorangerBeltItem extends RangerChangerItem {
 
 	public GorangerBeltItem (Holder<ArmorMaterial> material, String rider, DeferredItem<Item> baseFormItem, DeferredItem<Item> head, DeferredItem<Item>torso, DeferredItem<Item> legs, Properties properties)
 	{
@@ -19,9 +19,10 @@ public class GorangerBeltItem extends RangerChangerItem{
 	}
 	
 	@Override
-	public String GET_TEXT(ItemStack itemstack, EquipmentSlot equipmentSlot, LivingEntity rider, String rangerName)
+	public String getText(ItemStack itemstack, EquipmentSlot equipmentSlot, LivingEntity rider, String rangerName)
 	{
-		String belt = ((RangerChangerItem)itemstack.getItem()).BELT_TEXT;
+		double henshin_tick = getHenshinTick(itemstack, rider);
+		String belt = ((RangerChangerItem)itemstack.getItem()).beltText;
 		
 		boolean fly = !rider.onGround();
 		
@@ -31,13 +32,13 @@ public class GorangerBeltItem extends RangerChangerItem{
 			}
 			else {
 				if (rider.getMainHandItem().getItem() == GorangerItems.SILVER_SHOT.get()) {
-					belt = get_Form_Item(itemstack, 1).getBeltTex() + "_empty";
-				} else if (((RangerChangerItem) itemstack.getItem()).BELT_TEXT == null) {
-					belt = get_Form_Item(itemstack, 1).getBeltTex();
+					belt = getFormItem(itemstack, 1).getBeltTex() + "_empty";
+				} else if (((RangerChangerItem) itemstack.getItem()).beltText == null) {
+					belt = getFormItem(itemstack, 1).getBeltTex();
 				}
 				return "belts/" + belt;
 			}
 		}
-		else return rangerName+get_Form_Item(itemstack,1).getFormName(fly);
+		else return getFormItem(itemstack, 1, henshin_tick).getRiderName(riderName) + getFormItem(itemstack, 1, henshin_tick).getFormName(fly);
 	}
 }

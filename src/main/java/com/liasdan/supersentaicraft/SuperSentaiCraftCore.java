@@ -1,11 +1,15 @@
 package com.liasdan.supersentaicraft;
 
+import com.liasdan.supersentaicraft.blockentity.ModBlockEntities;
 import com.liasdan.supersentaicraft.client.KeyBindings;
+import com.liasdan.supersentaicraft.client.gui.machine_block.BoonboomCarProgrammerGuiScreen;
 import com.liasdan.supersentaicraft.client.renderer.*;
 import com.liasdan.supersentaicraft.entity.footsoldier.BaseFootsoldierEntity;
 import com.liasdan.supersentaicraft.blocks.RangerBlocks;
 import com.liasdan.supersentaicraft.effect.EffectCore;
 import com.liasdan.supersentaicraft.entity.MobsCore;
+import com.liasdan.supersentaicraft.entity.init.ModMenus;
+import com.liasdan.supersentaicraft.entity.summon.BaseSummonEntity;
 import com.liasdan.supersentaicraft.events.ModCommonEvents;
 import com.liasdan.supersentaicraft.events.ModServerEvents;
 import com.liasdan.supersentaicraft.items.*;
@@ -28,11 +32,14 @@ import com.liasdan.supersentaicraft.network.ClientPayloadHandler;
 import com.liasdan.supersentaicraft.network.ServerPayloadHandler;
 import com.liasdan.supersentaicraft.network.payload.*;
 import com.liasdan.supersentaicraft.particle.*;
+import com.liasdan.supersentaicraft.recipe.ModRecipes;
 import com.liasdan.supersentaicraft.sounds.ModSounds;
 import com.liasdan.supersentaicraft.util.RegisterItemProperties;
-import com.liasdan.supersentaicraft.world.attribute.AttributeRegistry;
-import com.liasdan.supersentaicraft.world.data_attachments.AttachmentTypeRegistry;
+import com.liasdan.supersentaicraft.world.attribute.Attributes;
+import com.liasdan.supersentaicraft.attachments.AttachmentTypes;
 import com.mojang.logging.LogUtils;
+import net.minecraft.client.model.HeadedModel;
+import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.core.component.DataComponents;
@@ -58,6 +65,7 @@ import org.slf4j.Logger;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 @Mod(SuperSentaiCraftCore.MODID)
 public class SuperSentaiCraftCore {
@@ -82,8 +90,9 @@ public class SuperSentaiCraftCore {
 		// Note that this is necessary if and only if we want *this* class (ExampleMod) to respond directly to events.
 		// Do not add this line if there are no @SubscribeEvent-annotated functions in this class, like onServerStarting() below.
 		NeoForge.EVENT_BUS.register(this);
-		AttachmentTypeRegistry.register(modEventBus);
-		EffectCore.register(modEventBus);
+		AttachmentTypes.REGISTRY.register(modEventBus);
+		Attributes.ATTRIBUTES.register(modEventBus);
+
 		ModSounds.register(modEventBus);
 
 		OtherItems.register(modEventBus);
@@ -118,13 +127,17 @@ public class SuperSentaiCraftCore {
 
 		RangerBlocks.register(modEventBus);
 
-		AttributeRegistry.ATTRIBUTES.register(modEventBus);
+		ModBlockEntities.register(modEventBus);
 		MobsCore.register(modEventBus);
 		MobsCore.MOBLIST.register(modEventBus);
 		MobsItems.register(modEventBus);
 		RangerTabs.register(modEventBus);
 		ModLootModifiers.register(modEventBus);
 		ModParticles.register(modEventBus);
+		EffectCore.register(modEventBus);
+		ModMenus.register(modEventBus);
+		ModRecipes.register(modEventBus);
+
 
 		// Register the item to a creative tab
 		modEventBus.addListener(this::addCreative);
@@ -154,43 +167,44 @@ public class SuperSentaiCraftCore {
 
 	@SubscribeEvent
 	public void addRenderLivingEvent(RenderLivingEvent.Pre event) {
+		if (event.getRenderer().getModel() instanceof HumanoidModel<?> model) {
+			if (event.getEntity().getItemBySlot(EquipmentSlot.FEET).getItem() instanceof RangerChangerItem belt && belt.isTransformed(event.getEntity())) {
+				double tf = belt.getHenshinTick(event.getEntity().getItemBySlot(EquipmentSlot.FEET),event.getEntity());
+				double tag = belt.getRenderType(event.getEntity().getItemBySlot(EquipmentSlot.FEET),tf);
+				if (tag != 0) {
+					model.setAllVisible(false);
+					if (tag != 1) {
+						model.head.visible = true;
+					} else if (event.getEntity() instanceof BaseFootsoldierEntity||event.getEntity() instanceof BaseSummonEntity) {
+						model.head.visible = false;
+					}
+					if (tag == 3) {
+						model.leftLeg.visible = true;
+						model.rightLeg.visible = true;
+						model.leftArm.visible = true;
+						model.rightArm.visible = true;
+						model.body.visible = true;
+					} else if (event.getEntity() instanceof BaseFootsoldierEntity||event.getEntity() instanceof BaseSummonEntity) {
+						model.leftLeg.visible = false;
+						model.rightLeg.visible = false;
+						model.leftArm.visible = false;
+						model.rightArm.visible = false;
+						model.body.visible = false;
+					}
+				} else {
+					model.setAllVisible(true);
+				}
+			} else if (!event.getEntity().getItemBySlot(EquipmentSlot.FEET).toString().contains("supersentaicraft")&&
+					!event.getEntity().getItemBySlot(EquipmentSlot.FEET).toString().contains("powerrangerscraft")&&
+					!event.getEntity().getItemBySlot(EquipmentSlot.FEET).toString().contains("ultracraft")&&
+					!event.getEntity().getItemBySlot(EquipmentSlot.FEET).toString().contains("tmntcraft")) {
+				model.setAllVisible(true);
+			}
+		}
 
-        if (event.getRenderer().getModel()instanceof PlayerModel model) {
-            if (event.getEntity().getItemBySlot(EquipmentSlot.FEET).getItem() instanceof RangerChangerItem
-                    && event.getEntity().getItemBySlot(EquipmentSlot.FEET).has(DataComponents.CUSTOM_DATA)) {
-                double tag = event.getEntity().getItemBySlot(EquipmentSlot.FEET).get(DataComponents.CUSTOM_DATA).copyTag().getDouble("render_type");
-                if (tag != 0) {
-                    model.setAllVisible(false);
-                    if (tag != 1) model.head.visible = true;
-                    else if (event.getEntity() instanceof BaseFootsoldierEntity) model.head.visible = false;
-                    if (tag == 3) {
-                        model.leftLeg.visible = true;
-                        model.rightLeg.visible = true;
-                        model.leftArm.visible = true;
-                        model.rightArm.visible = true;
-                        model.body.visible = true;
-                    } else if (event.getEntity() instanceof BaseFootsoldierEntity) {
-                        model.leftLeg.visible = false;
-                        model.rightLeg.visible = false;
-                        model.leftArm.visible = false;
-                        model.rightArm.visible = false;
-                        model.body.visible = false;
-                    }
-                } else if (event.getEntity() instanceof BaseFootsoldierEntity) model.setAllVisible(true);
-            }
-            else if (event.getEntity().getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof MechaGattaiItem
-                    && event.getEntity().getItemBySlot(EquipmentSlot.HEAD).has(DataComponents.CUSTOM_DATA)) {
-                double tag = event.getEntity().getItemBySlot(EquipmentSlot.HEAD).get(DataComponents.CUSTOM_DATA).copyTag().getDouble("render_type2");
-                if (tag != 0) {
-                    model.setAllVisible(false);
-                } else if (event.getEntity() instanceof BaseFootsoldierEntity) model.setAllVisible(true);
-            } else if (event.getEntity() instanceof BaseFootsoldierEntity) model.setAllVisible(true);
-            else if (event.getEntity() instanceof BaseFootsoldierEntity) model.setAllVisible(true);
-        }
-
-		float sizeX= (float) event.getEntity().getAttribute(AttributeRegistry.PLAYER_SIZE_X).getValue();
-		float sizeY = (float) event.getEntity().getAttribute(AttributeRegistry.PLAYER_SIZE_Y).getValue();
-		float sizeZ = (float) event.getEntity().getAttribute(AttributeRegistry.PLAYER_SIZE_Z).getValue();
+		float sizeX = (float) Objects.requireNonNull(event.getEntity().getAttribute(Attributes.PLAYER_SIZE_X)).getValue();
+		float sizeY = (float) Objects.requireNonNull(event.getEntity().getAttribute(Attributes.PLAYER_SIZE_Y)).getValue();
+		float sizeZ = (float) Objects.requireNonNull(event.getEntity().getAttribute(Attributes.PLAYER_SIZE_Z)).getValue();
 		event.getPoseStack().scale(sizeX, sizeY, sizeZ);
 	}
 
@@ -200,7 +214,7 @@ public class SuperSentaiCraftCore {
 	}
 
 	// You can use EventBusSubscriber to automatically register all static methods in the class annotated with @SubscribeEvent
-	@EventBusSubscriber(modid = MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+	@EventBusSubscriber(modid = MODID, value = Dist.CLIENT)
 	public static class ClientModEvents {
 
 		@SubscribeEvent
@@ -295,11 +309,17 @@ public class SuperSentaiCraftCore {
 
 		@SubscribeEvent
 		public static void registerKeys(RegisterKeyMappingsEvent event) {
-			event.register(KeyBindings.INSTANCE.AbilityKey);
+			event.register(KeyBindings.INSTANCE.AbilityKeyOne);
+			event.register(KeyBindings.INSTANCE.AbilityKeyTwo);
 			event.register(KeyBindings.INSTANCE.PoseKey);
 		}
 
-		@EventBusSubscriber(modid = MODID, bus = EventBusSubscriber.Bus.MOD)
+		@SubscribeEvent
+		public static void menuScreens(RegisterMenuScreensEvent event) {
+			event.register(ModMenus.BOONBOOM_CAR_PROGRAMMER_GUI.get(), BoonboomCarProgrammerGuiScreen::new);
+		}
+
+		@EventBusSubscriber(modid = MODID)
 		public static class CommonModEvents {
 			@SubscribeEvent
 			public static void register(final RegisterPayloadHandlersEvent event) {
@@ -311,11 +331,9 @@ public class SuperSentaiCraftCore {
 						ServerPayloadHandler::handleAbilityKeyPress
 				);
 
-				registrar.playToClient(
-						AttributeChangeClientPayload.TYPE,
+				registrar.playToClient(AttributeChangeClientPayload.TYPE,
 						AttributeChangeClientPayload.STREAM_CODEC,
-						ClientPayloadHandler::handleAttributeCLientChange
-				);
+						ClientPayloadHandler::handleAttributeClientChange);
 
 				registrar.playToServer(
 						AttributeChangePayload.TYPE,
@@ -329,11 +347,9 @@ public class SuperSentaiCraftCore {
 						ServerPayloadHandler::handleClimbing
 				);
 
-				registrar.playToClient(
-						EndPosePayload.TYPE,
-						EndPosePayload.STREAM_CODEC,
-						ClientPayloadHandler::endPoseAnimations
-				);
+				registrar.commonToClient(EndAnimationPayload.TYPE,
+						EndAnimationPayload.STREAM_CODEC,
+						ClientPayloadHandler::endAnimations);
 
 				registrar.playToClient(
 						StartPosePayload.TYPE,
@@ -346,6 +362,10 @@ public class SuperSentaiCraftCore {
 						PoseKeyPayload.STREAM_CODEC,
 						ServerPayloadHandler::handlePoseKeyPress
 				);
+
+				registrar.commonToClient(AnimPayload.TYPE,
+						AnimPayload.STREAM_CODEC,
+						ClientPayloadHandler::startAnim);
 			}
 		}
 	}

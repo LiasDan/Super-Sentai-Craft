@@ -24,9 +24,9 @@ public class TensouderItem extends RangerChangerItem{
 	}
 	
 	@Override
-	public String GET_TEXT(ItemStack itemstack, EquipmentSlot equipmentSlot, LivingEntity rider, String rangerName)
+	public String getText(ItemStack itemstack, EquipmentSlot equipmentSlot, LivingEntity rider, String rangerName)
 	{
-		String belt = ((RangerChangerItem)itemstack.getItem()).BELT_TEXT;
+		String belt = ((RangerChangerItem)itemstack.getItem()).beltText;
 		
 		boolean fly = !rider.onGround();
 		
@@ -37,14 +37,14 @@ public class TensouderItem extends RangerChangerItem{
 					rider.getMainHandItem().getItem()==GoseigerItems.GOSEI_BLASTER_SNAKE.get() ||
 					rider.getMainHandItem().getItem()==GoseigerItems.GOSEI_BLASTER_TIGER.get() ||
 					rider.getMainHandItem().getItem()==GoseigerItems.GOSEI_BLASTER_SHARK.get()) {
-					belt = get_Form_Item(itemstack,1).getBeltTex()+"_empty";
+					belt = getFormItem(itemstack,1).getBeltTex()+"_empty";
 				}
-				else if (((RangerChangerItem)itemstack.getItem()).BELT_TEXT==null) {
-					belt = get_Form_Item(itemstack,1).getBeltTex();
+				else if (((RangerChangerItem)itemstack.getItem()).beltText==null) {
+					belt = getFormItem(itemstack,1).getBeltTex();
 				}
 				return "belts/"+belt;
 		}
 
-		else return rangerName+get_Form_Item(itemstack,1).getFormName(fly);
+		else return rangerName+getFormItem(itemstack,1).getFormName(fly);
 	}
 }

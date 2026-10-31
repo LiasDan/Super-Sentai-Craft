@@ -39,7 +39,7 @@ public class GaorangerItems {
 			() -> new BaseItem(new Item.Properties()).AddToTabList(RangerTabs.GAORANGER));
 
 	public static final DeferredItem<Item> GAO_LION_JEWEL_KING = ITEMS.register("gao_lion_jewel_king",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","gao_king","blank",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","gao_king","blank",
 					new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 4,true,false),
@@ -47,92 +47,92 @@ public class GaorangerItems {
 					new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 0,true,false)));
 
 	public static final DeferredItem<Item> GAO_LION_JEWEL = ITEMS.register("gao_lion_jewel",
-            () -> new RangerFormChangeItem(new Item.Properties(),0,"","gao_red","gao_red_belt",
+            () -> new RangerFormChangeItem(new Item.Properties(),"","gao_red","gao_red_belt",
             		new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false))
-					.addAlternative(GAO_LION_JEWEL_KING.get()).ChangeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GAORANGER));
+					.addAlternative(GAO_LION_JEWEL_KING.get()).changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GAORANGER));
 
 	public static final DeferredItem<Item> GAO_EAGLE_JEWEL = ITEMS.register("gao_eagle_jewel",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","gao_yellow","gao_yellow_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","gao_yellow","gao_yellow_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(EffectCore.FLYING, 40, 0,true,false),
-					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false)).ChangeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GAORANGER));
+					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false)).changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GAORANGER));
 
 	public static final DeferredItem<Item> GAO_SHARK_JEWEL_KING = ITEMS.register("gao_shark_jewel_king",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"gao_shark","gao_king","blank")
-					.ChangeSlot(3).AddCompatibilityList(ARMS));
+			() -> new RangerFormChangeItem(new Item.Properties(),"gao_shark","gao_king","blank")
+					.changeSlot(3).addCompatibilityList(ARMS));
 
 	public static final DeferredItem<Item> GAO_SHARK_JEWEL = ITEMS.register("gao_shark_jewel",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","gao_blue","gao_blue_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","gao_blue","gao_blue_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.WATER_BREATHING, 40, 0,true,false))
-					.addAlternative(GAO_SHARK_JEWEL_KING.get()).ChangeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GAORANGER));
+					.addAlternative(GAO_SHARK_JEWEL_KING.get()).changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GAORANGER));
 
 	public static final DeferredItem<Item> GAO_BISON_JEWEL_KING = ITEMS.register("gao_bison_jewel_king",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"gao_bison","gao_king","blank")
-					.ChangeSlot(5).AddCompatibilityList(LEGS_BISON));
+			() -> new RangerFormChangeItem(new Item.Properties(),"gao_bison","gao_king","blank")
+					.changeSlot(5).addCompatibilityList(LEGS_BISON));
 
 	public static final DeferredItem<Item> GAO_BISON_JEWEL_OTHERS = ITEMS.register("gao_bison_jewel_others",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"gao_eagle_bison","gao_muscle","blank")
-					.ChangeSlot(5).AddCompatibilityList(LEGS_EAGLE));
+			() -> new RangerFormChangeItem(new Item.Properties(),"gao_eagle_bison","gao_muscle","blank")
+					.changeSlot(5).addCompatibilityList(LEGS_EAGLE));
 
 	public static final DeferredItem<Item> GAO_BISON_JEWEL = ITEMS.register("gao_bison_jewel",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","gao_black","gao_black_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","gao_black","gao_black_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 3,true,false))
 					.addAlternative(GAO_BISON_JEWEL_KING.get()).addAlternative(GAO_BISON_JEWEL_OTHERS.get())
-					.ChangeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GAORANGER));
+					.changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GAORANGER));
 
 	public static final DeferredItem<Item> GAO_TIGER_JEWEL_KING = ITEMS.register("gao_tiger_jewel_king",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"gao_tiger","gao_king","blank")
-					.ChangeSlot(4).AddCompatibilityList(ARMS));
+			() -> new RangerFormChangeItem(new Item.Properties(),"gao_tiger","gao_king","blank")
+					.changeSlot(4).addCompatibilityList(ARMS));
 
 	public static final DeferredItem<Item> GAO_TIGER_JEWEL = ITEMS.register("gao_tiger_jewel",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","gao_white","gao_white_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","gao_white","gao_white_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false))
-					.addAlternative(GAO_TIGER_JEWEL_KING.get()).ChangeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GAORANGER));
+					.addAlternative(GAO_TIGER_JEWEL_KING.get()).changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GAORANGER));
 
 	public static final DeferredItem<Item> GAO_WOLF_JEWEL_KING = ITEMS.register("gao_wolf_jewel_king",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"gao_wolf","gao_king","blank")
-					.ChangeSlot(4).AddCompatibilityList(ARMS));
+			() -> new RangerFormChangeItem(new Item.Properties(),"gao_wolf","gao_king","blank")
+					.changeSlot(4).addCompatibilityList(ARMS));
 
 	public static final DeferredItem<Item> GAO_WOLF_JEWEL = ITEMS.register("gao_wolf_jewel",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","gao_silver","gao_silver_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","gao_silver","gao_silver_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false))
-					.addAlternative(GAO_WOLF_JEWEL_KING.get()).ChangeBeltModel("rangerbeltweapon.geo.json").AddToTabList(RangerTabs.GAORANGER));
+					.addAlternative(GAO_WOLF_JEWEL_KING.get()).changeBeltModel("rangerbeltweapon.geo.json").AddToTabList(RangerTabs.GAORANGER));
 
 	public static final DeferredItem<Item> GAO_ELEPHANT_JEWEL = ITEMS.register("gao_elephant_jewel",
 			() -> new BaseItem(new Item.Properties()).AddToTabList(RangerTabs.GAORANGER));
 
 	public static final DeferredItem<Item> GAO_GIRAFFE_JEWEL = ITEMS.register("gao_giraffe_jewel",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"gao_giraffe","gao_king","blank",
+			() -> new RangerFormChangeItem(new Item.Properties(),"gao_giraffe","gao_king","blank",
 					new MobEffectInstance(EffectCore.SLASH, 40, 3,true,false),
 					new MobEffectInstance(EffectCore.PUNCH, 40, 2,true,false))
-					.ChangeSlot(3).AddCompatibilityList(ARMS).AddToTabList(RangerTabs.GAORANGER));
+					.changeSlot(3).addCompatibilityList(ARMS).AddToTabList(RangerTabs.GAORANGER));
 
 	public static final DeferredItem<Item> GAO_BEAR_JEWEL = ITEMS.register("gao_bear_jewel",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"gao_bear","gao_king","blank",
+			() -> new RangerFormChangeItem(new Item.Properties(),"gao_bear","gao_king","blank",
 					new MobEffectInstance(EffectCore.PUNCH, 40, 4,true,false))
-					.ChangeSlot(4).AddCompatibilityList(ARMS).AddToTabList(RangerTabs.GAORANGER));
+					.changeSlot(4).addCompatibilityList(ARMS).AddToTabList(RangerTabs.GAORANGER));
 
 	public static final DeferredItem<Item> GAO_POLAR_JEWEL = ITEMS.register("gao_polar_jewel",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"gao_polar","gao_king","blank",
+			() -> new RangerFormChangeItem(new Item.Properties(),"gao_polar","gao_king","blank",
 					new MobEffectInstance(EffectCore.PUNCH, 40, 4,true,false))
-					.ChangeSlot(3).AddCompatibilityList(ARMS).AddToTabList(RangerTabs.GAORANGER));
+					.changeSlot(3).addCompatibilityList(ARMS).AddToTabList(RangerTabs.GAORANGER));
 
 	public static final DeferredItem<Item> GAO_GORILLA_JEWEL = ITEMS.register("gao_gorilla_jewel",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","gao_muscle", "blank",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","gao_muscle", "blank",
 					new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 4,true,false),
@@ -140,58 +140,58 @@ public class GaorangerItems {
 					new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 0,true,false)).AddToTabList(RangerTabs.GAORANGER));
 
 	public static final DeferredItem<Item> GAO_HAMMERHEAD_JEWEL = ITEMS.register("gao_hammerhead_jewel",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"gao_hammerhead","gao_king","blank")
-					.ChangeSlot(3).AddCompatibilityList(ARMS).AddToTabList(RangerTabs.GAORANGER));
+			() -> new RangerFormChangeItem(new Item.Properties(),"gao_hammerhead","gao_king","blank")
+					.changeSlot(3).addCompatibilityList(ARMS).AddToTabList(RangerTabs.GAORANGER));
 
 	public static final DeferredItem<Item> GAO_LIGATOR_JEWEL_BLUE_MOON = ITEMS.register("gao_ligator_jewel_blue_moon",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","gao_hunter_blue_moon", "ligator_blade_blue_moon",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","gao_hunter_blue_moon", "ligator_blade_blue_moon",
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 5,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false),
 					new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 0,true,false),
-					new MobEffectInstance(EffectCore.PUNCH, 40, 3,true,false)).ChangeBeltModel("gao_hunter.geo.json"));
+					new MobEffectInstance(EffectCore.PUNCH, 40, 3,true,false)).changeBeltModel("gao_hunter.geo.json"));
 
 	public static final DeferredItem<Item> GAO_LIGATOR_JEWEL = ITEMS.register("gao_ligator_jewel",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","gao_hunter", "ligator_blade",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","gao_hunter", "ligator_blade",
 					new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false),
 					new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 0,true,false),
-					new MobEffectInstance(MobEffects.JUMP, 40, 3,true,false)).ChangeBeltModel("gao_hunter.geo.json").ChangeModel("ranger.geo.json")
+					new MobEffectInstance(MobEffects.JUMP, 40, 3,true,false)).changeBeltModel("gao_hunter.geo.json").changeModel("ranger.geo.json")
 			.addAlternative(GAO_LIGATOR_JEWEL_BLUE_MOON.get()).AddToTabList(RangerTabs.GAORANGER));
 
 	public static final DeferredItem<Item> GAO_LIGATOR_JEWEL_BLUE_MOON_EVIL = ITEMS.register("gao_ligator_jewel_blue_moon_evil",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_evil","gao_hunter_blue_moon", "ligator_blade_blue_moon",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_evil","gao_hunter_blue_moon", "ligator_blade_blue_moon",
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 5,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false),
 					new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 0,true,false),
-					new MobEffectInstance(EffectCore.PUNCH, 40, 3,true,false)).ChangeBeltModel("gao_hunter.geo.json"));
+					new MobEffectInstance(EffectCore.PUNCH, 40, 3,true,false)).changeBeltModel("gao_hunter.geo.json"));
 
 	public static final DeferredItem<Item> GAO_LIGATOR_JEWEL_EVIL = ITEMS.register("gao_ligator_jewel_evil",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_evil","gao_hunter", "ligator_blade",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_evil","gao_hunter", "ligator_blade",
 					new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false),
 					new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 0,true,false),
-					new MobEffectInstance(MobEffects.JUMP, 40, 3,true,false)).ChangeBeltModel("gao_hunter.geo.json"));
+					new MobEffectInstance(MobEffects.JUMP, 40, 3,true,false)).changeBeltModel("gao_hunter.geo.json"));
 
 	public static final DeferredItem<Item> GAO_RHINOS_JEWEL = ITEMS.register("gao_rhinos_jewel",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"gao_striker","gao_king","blank",
+			() -> new RangerFormChangeItem(new Item.Properties(),"gao_striker","gao_king","blank",
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 6,true,false))
-					.ChangeSlot(5).AddCompatibilityList(LEGS).AddToList(GaoStriker).AddToTabList(RangerTabs.GAORANGER));
+					.changeSlot(5).addCompatibilityList(LEGS).AddToList(GaoStriker).AddToTabList(RangerTabs.GAORANGER));
 
 	public static final DeferredItem<Item> GAO_MADILLO_JEWEL = ITEMS.register("gao_madillo_jewel",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"gao_striker","gao_king","blank",
+			() -> new RangerFormChangeItem(new Item.Properties(),"gao_striker","gao_king","blank",
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 6,true,false))
-					.ChangeSlot(5).AddCompatibilityList(LEGS).AddToList(GaoStriker).AddToTabList(RangerTabs.GAORANGER));
+					.changeSlot(5).addCompatibilityList(LEGS).AddToList(GaoStriker).AddToTabList(RangerTabs.GAORANGER));
 
 	public static final DeferredItem<Item> GAO_KONG_JEWEL = ITEMS.register("gao_kong_jewel",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","gao_knight", "blank",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","gao_knight", "blank",
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 5,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 5,true,false),
@@ -199,13 +199,13 @@ public class GaorangerItems {
 					new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 0,true,false)).AddToTabList(RangerTabs.GAORANGER));
 
 	public static final DeferredItem<Item> GAO_DEERS_JEWEL = ITEMS.register("gao_deers_jewel",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"gao_deers","gao_king","blank",
+			() -> new RangerFormChangeItem(new Item.Properties(),"gao_deers","gao_king","blank",
 					new MobEffectInstance(EffectCore.SLASH, 40, 3,true,false),
 					new MobEffectInstance(EffectCore.PUNCH, 40, 3,true,false))
-					.ChangeSlot(4).AddCompatibilityList(ARMS).AddToTabList(RangerTabs.GAORANGER));
+					.changeSlot(4).addCompatibilityList(ARMS).AddToTabList(RangerTabs.GAORANGER));
 
 	public static final DeferredItem<Item> GAO_FALCON_JEWEL = ITEMS.register("gao_falcon_jewel",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","gao_icarus", "gao_icarus_wings",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","gao_icarus", "gao_icarus_wings",
 					new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 4,true,false),
@@ -213,10 +213,10 @@ public class GaorangerItems {
 					new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 0,true,false),
 					new MobEffectInstance(EffectCore.PUNCH, 40, 3,true,false),
 					new MobEffectInstance(EffectCore.FLYING, 40, 0,true,false),
-					new MobEffectInstance(MobEffects.JUMP, 40, 3,true,false)).ChangeBeltModel("rangerwingbelt.geo.json").AddToTabList(RangerTabs.GAORANGER));
+					new MobEffectInstance(MobEffects.JUMP, 40, 3,true,false)).changeBeltModel("rangerwingbelt.geo.json").AddToTabList(RangerTabs.GAORANGER));
 
 	public static final DeferredItem<Item> GAO_LEON_JEWEL = ITEMS.register("gao_leon_jewel",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","gao_god", "blank",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","gao_god", "blank",
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 6,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 6,true,false),
@@ -229,24 +229,24 @@ public class GaorangerItems {
 			() -> new BaseItem(new Item.Properties()).AddToTabList(RangerTabs.GAORANGER));
 
 	public static final DeferredItem<Item> GAO_SAWSHARK_JEWEL = ITEMS.register("gao_sawshark_jewel",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"gao_sawshark","gao_king","blank")
-					.ChangeSlot(3).AddCompatibilityList(ARMS).AddToTabList(RangerTabs.GAORANGER));
+			() -> new RangerFormChangeItem(new Item.Properties(),"gao_sawshark","gao_king","blank")
+					.changeSlot(3).addCompatibilityList(ARMS).AddToTabList(RangerTabs.GAORANGER));
 
 	public static final DeferredItem<Item> GAO_BUFFALO_JEWEL = ITEMS.register("gao_buffalo_jewel",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"gao_buffalo","gao_king","blank")
-					.ChangeSlot(5).AddCompatibilityList(LEGS).AddToTabList(RangerTabs.GAORANGER));
+			() -> new RangerFormChangeItem(new Item.Properties(),"gao_buffalo","gao_king","blank")
+					.changeSlot(5).addCompatibilityList(LEGS).AddToTabList(RangerTabs.GAORANGER));
 
 	public static final DeferredItem<Item> GAO_JAGUAR_JEWEL = ITEMS.register("gao_jaguar_jewel",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"gao_jaguar","gao_king","blank")
-					.ChangeSlot(4).AddCompatibilityList(ARMS).AddToTabList(RangerTabs.GAORANGER));
+			() -> new RangerFormChangeItem(new Item.Properties(),"gao_jaguar","gao_king","blank")
+					.changeSlot(4).addCompatibilityList(ARMS).AddToTabList(RangerTabs.GAORANGER));
 
 	public static final DeferredItem<Item> GAO_PANDA_JEWEL = ITEMS.register("gao_panda_jewel",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"gao_panda","gao_king","blank",
+			() -> new RangerFormChangeItem(new Item.Properties(),"gao_panda","gao_king","blank",
 					new MobEffectInstance(EffectCore.PUNCH, 40, 4,true,false))
-					.ChangeSlot(3).AddCompatibilityList(ARMS).AddToTabList(RangerTabs.GAORANGER));
+					.changeSlot(3).addCompatibilityList(ARMS).AddToTabList(RangerTabs.GAORANGER));
 
 	public static final DeferredItem<Item> GAO_APE_JEWEL = ITEMS.register("gao_ape_jewel",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_ape","gao_knight", "blank",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_ape","gao_knight", "blank",
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 5,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 5,true,false),
@@ -254,7 +254,7 @@ public class GaorangerItems {
 					new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 0,true,false)).AddToTabList(RangerTabs.GAORANGER));
 
 	public static final DeferredItem<Item> GAO_LION_JEWEL_BLUE = ITEMS.register("gao_lion_blue_jewel",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_blue","gao_king","blank",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_blue","gao_king","blank",
 					new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 4,true,false),
@@ -262,7 +262,7 @@ public class GaorangerItems {
 					new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 0,true,false)).AddToTabList(RangerTabs.GAORANGER));
 
 	public static final DeferredItem<Item> GAO_LION_JEWEL_BLACK = ITEMS.register("gao_lion_black_jewel",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_black","gao_king","blank",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_black","gao_king","blank",
 					new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 4,true,false),
@@ -270,7 +270,7 @@ public class GaorangerItems {
 					new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 0,true,false)).AddToTabList(RangerTabs.GAORANGER));
 
 	public static final DeferredItem<Item> GAO_LION_JEWEL_WHITE = ITEMS.register("gao_lion_white_jewel",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_white","gao_king","blank",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_white","gao_king","blank",
 					new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 4,true,false),
@@ -353,29 +353,29 @@ public class GaorangerItems {
 
     public static final DeferredItem<Item> GAO_KING_HELMET = ITEMS.register("gao_king_head",
             () -> new GaoKingItem(ArmorMaterials.NETHERITE,"gao_king",GAO_LION_JEWEL_KING,GAO_KING_CHESTPLATE,GAO_KING_LEGGINGS,GAO_KING_BOOTS, new Item.Properties())
-					.Add_Extra_Base_Form_Items(OtherItems.BLANK_FORM,GAO_SHARK_JEWEL_KING,GAO_TIGER_JEWEL_KING,GAO_BISON_JEWEL_KING).AddToTabList(RangerTabs.GAORANGER).ChangeRepairItem(OtherItems.MECHA_GEAR.get()));
+					.addExtraBaseFormItems(OtherItems.BLANK_FORM,GAO_SHARK_JEWEL_KING,GAO_TIGER_JEWEL_KING,GAO_BISON_JEWEL_KING).AddToTabList(RangerTabs.GAORANGER).ChangeRepairItem(OtherItems.MECHA_GEAR.get()));
 	public static final DeferredItem<Item> GAO_MUSCLE_HELMET = ITEMS.register("gao_muscle_head",
 			() -> new GaoKingItem(ArmorMaterials.NETHERITE,"gao_muscle",GAO_GORILLA_JEWEL,GAO_KING_CHESTPLATE,GAO_KING_LEGGINGS,GAO_KING_BOOTS, new Item.Properties())
-					.Add_Extra_Base_Form_Items(OtherItems.BLANK_FORM,GAO_POLAR_JEWEL,GAO_BEAR_JEWEL,GAO_BISON_JEWEL_OTHERS).AddToTabList(RangerTabs.GAORANGER).ChangeRepairItem(OtherItems.MECHA_GEAR.get()));
+					.addExtraBaseFormItems(OtherItems.BLANK_FORM,GAO_POLAR_JEWEL,GAO_BEAR_JEWEL,GAO_BISON_JEWEL_OTHERS).AddToTabList(RangerTabs.GAORANGER).ChangeRepairItem(OtherItems.MECHA_GEAR.get()));
 
 	public static final DeferredItem<Item> GAO_HUNTER_HELMET = ITEMS.register("gao_hunter_head",
 			() -> new GaoHunterItem(ArmorMaterials.NETHERITE,"gao_hunter",GAO_LIGATOR_JEWEL,GAO_KING_CHESTPLATE,GAO_KING_LEGGINGS,GAO_KING_BOOTS, new Item.Properties())
-					.Add_Extra_Base_Form_Items(OtherItems.BLANK_FORM,GAO_HAMMERHEAD_JEWEL,GAO_WOLF_JEWEL_KING).AddToTabList(RangerTabs.GAORANGER).ChangeRepairItem(OtherItems.MECHA_GEAR.get()));
+					.addExtraBaseFormItems(OtherItems.BLANK_FORM,GAO_HAMMERHEAD_JEWEL,GAO_WOLF_JEWEL_KING).AddToTabList(RangerTabs.GAORANGER).ChangeRepairItem(OtherItems.MECHA_GEAR.get()));
 	public static final DeferredItem<Item> GAO_HUNTER_BLUE_MOON_HELMET = ITEMS.register("gao_hunter_blue_moon_head",
 			() -> new GaoHunterItem(ArmorMaterials.NETHERITE,"gao_hunter_blue_moon",GAO_LIGATOR_JEWEL_BLUE_MOON,GAO_KING_CHESTPLATE,GAO_KING_LEGGINGS,GAO_KING_BOOTS, new Item.Properties())
-					.Add_Extra_Base_Form_Items(OtherItems.BLANK_FORM,GAO_HAMMERHEAD_JEWEL,GAO_WOLF_JEWEL_KING).AddToTabList(RangerTabs.GAORANGER).ChangeRepairItem(OtherItems.MECHA_GEAR.get()));
+					.addExtraBaseFormItems(OtherItems.BLANK_FORM,GAO_HAMMERHEAD_JEWEL,GAO_WOLF_JEWEL_KING).AddToTabList(RangerTabs.GAORANGER).ChangeRepairItem(OtherItems.MECHA_GEAR.get()));
 
 	public static final DeferredItem<Item> GAO_ICARUS_HELMET = ITEMS.register("gao_icarus_head",
 			() -> new GaoKingItem(ArmorMaterials.NETHERITE,"gao_icarus",GAO_FALCON_JEWEL,GAO_KING_CHESTPLATE,GAO_KING_LEGGINGS,GAO_KING_BOOTS, new Item.Properties())
-					.Add_Extra_Base_Form_Items(OtherItems.BLANK_FORM,GAO_GIRAFFE_JEWEL,GAO_DEERS_JEWEL,GAO_RHINOS_JEWEL).AddToTabList(RangerTabs.GAORANGER).ChangeRepairItem(OtherItems.MECHA_GEAR.get()));
+					.addExtraBaseFormItems(OtherItems.BLANK_FORM,GAO_GIRAFFE_JEWEL,GAO_DEERS_JEWEL,GAO_RHINOS_JEWEL).AddToTabList(RangerTabs.GAORANGER).ChangeRepairItem(OtherItems.MECHA_GEAR.get()));
 
 	public static final DeferredItem<Item> GAO_GOD_HELMET = ITEMS.register("gao_god_head",
 			() -> new GaoKingItem(ArmorMaterials.NETHERITE,"gao_god",GAO_LEON_JEWEL,GAO_KING_CHESTPLATE,GAO_KING_LEGGINGS,GAO_KING_BOOTS, new Item.Properties())
-					.Add_Extra_Base_Form_Items(OtherItems.BLANK_FORM,GAO_SAWSHARK_JEWEL,GAO_JAGUAR_JEWEL,GAO_BUFFALO_JEWEL).AddToTabList(RangerTabs.GAORANGER).ChangeRepairItem(OtherItems.MECHA_GEAR.get()));
+					.addExtraBaseFormItems(OtherItems.BLANK_FORM,GAO_SAWSHARK_JEWEL,GAO_JAGUAR_JEWEL,GAO_BUFFALO_JEWEL).AddToTabList(RangerTabs.GAORANGER).ChangeRepairItem(OtherItems.MECHA_GEAR.get()));
 
 	public static final DeferredItem<Item> GAO_KNIGHT_HELMET = ITEMS.register("gao_knight_head",
 			() -> new GaoKingItem(ArmorMaterials.NETHERITE,"gao_knight",GAO_KONG_JEWEL,GAO_KING_CHESTPLATE,GAO_KING_LEGGINGS,GAO_KING_BOOTS, new Item.Properties())
-					.Add_Extra_Base_Form_Items(OtherItems.BLANK_FORM,GAO_SHARK_JEWEL_KING,GAO_TIGER_JEWEL_KING,GAO_BISON_JEWEL_OTHERS).AddToTabList(RangerTabs.GAORANGER).ChangeRepairItem(OtherItems.MECHA_GEAR.get()));
+					.addExtraBaseFormItems(OtherItems.BLANK_FORM,GAO_SHARK_JEWEL_KING,GAO_TIGER_JEWEL_KING,GAO_BISON_JEWEL_OTHERS).AddToTabList(RangerTabs.GAORANGER).ChangeRepairItem(OtherItems.MECHA_GEAR.get()));
 
     public static final DeferredItem<SwordItem> FIN_BLADE = ITEMS.register("fin_blade",
 			() -> new BaseSwordItem(Tiers.NETHERITE, 30, -2.4F, new Item.Properties()).AddToTabList(RangerTabs.GAORANGER).ChangeRepairItem(OtherItems.MECHA_GEAR.get()));

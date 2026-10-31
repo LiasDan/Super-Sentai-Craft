@@ -13,23 +13,37 @@ import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-@EventBusSubscriber(modid = SuperSentaiCraftCore.MODID, bus=EventBusSubscriber.Bus.MOD)
-public class AttributeRegistry extends Event implements IModBusEvent {
+@EventBusSubscriber(modid = SuperSentaiCraftCore.MODID)
+public class Attributes extends Event implements IModBusEvent {
 
     public static final DeferredRegister<Attribute> ATTRIBUTES = DeferredRegister.create(Registries.ATTRIBUTE, SuperSentaiCraftCore.MODID);
 
     public static final DeferredHolder<Attribute, Attribute> WINGS_OUT = ATTRIBUTES.register("wing_out",
             () -> new RangedAttribute(
-                    "attribute.kamenridercraftcore.wings_out",
+                    "attribute.supersentaicraft.wings_out",
                     0,
                     0,
                     1
             ).setSyncable(true)
     );
 
+    public static final DeferredHolder<Attribute, Attribute> POSE_MODEL_MODIFIER = ATTRIBUTES.register("pose_model_modifier",
+            () -> new BooleanAttribute(
+                    "attribute.supersentaicraft.pose_model_modifier",
+                    false
+            ).setSyncable(true)
+    );
+
+    public static final DeferredHolder<Attribute, Attribute> WIND = ATTRIBUTES.register("wind",
+            () -> new BooleanAttribute(
+                    "attribute.supersentaicraft.wind",
+                    false
+            ).setSyncable(true)
+    );
+
     public static final DeferredHolder<Attribute, Attribute> CAPE_ROT_OLD = ATTRIBUTES.register("cape_rotation_old",
             () -> new RangedAttribute(
-                    "attribute.kamenridercraftcore.cape_rotation_old",
+                    "attribute.supersentaicraft.cape_rotation_old",
                     0,
                     0,
                     30
@@ -38,7 +52,7 @@ public class AttributeRegistry extends Event implements IModBusEvent {
 
     public static final DeferredHolder<Attribute, Attribute> CAPE_ROT = ATTRIBUTES.register("cape_rotation",
             () -> new RangedAttribute(
-                    "attribute.kamenridercraftcore.cape_rotation",
+                    "attribute.supersentaicraft.cape_rotation",
                     0,
                     0,
                     30
@@ -47,7 +61,7 @@ public class AttributeRegistry extends Event implements IModBusEvent {
 
     public static final DeferredHolder<Attribute, Attribute> WHEEL_ROT_OLD = ATTRIBUTES.register("wheel_rotation_old",
             () -> new RangedAttribute(
-                    "attribute.kamenridercraftcore.wheel_rotation_old",
+                    "attribute.supersentaicraft.wheel_rotation_old",
                     0,
                     0,
                     30
@@ -57,7 +71,7 @@ public class AttributeRegistry extends Event implements IModBusEvent {
 
     public static final DeferredHolder<Attribute, Attribute> WHEEL_ROT = ATTRIBUTES.register("wheel_rotation",
             () -> new RangedAttribute(
-                    "attribute.kamenridercraftcore.wheel_rotation",
+                    "attribute.supersentaicraft.wheel_rotation",
                     0,
                     0,
                     30
@@ -66,7 +80,7 @@ public class AttributeRegistry extends Event implements IModBusEvent {
 
     public static final DeferredHolder<Attribute, Attribute> BALL_ROT_OLD = ATTRIBUTES.register("ball_rotation_old",
             () -> new RangedAttribute(
-                    "attribute.kamenridercraftcore.cape_rotation_old",
+                    "attribute.supersentaicraft.cape_rotation_old",
                     0,
                     0,
                     30
@@ -76,7 +90,7 @@ public class AttributeRegistry extends Event implements IModBusEvent {
 
     public static final DeferredHolder<Attribute, Attribute> BALL_ROT = ATTRIBUTES.register("ball_rotation",
             () -> new RangedAttribute(
-                    "attribute.kamenridercraftcore.ball_rotation",
+                    "attribute.supersentaicraft.ball_rotation",
                     0,
                     0,
                     30
@@ -85,7 +99,7 @@ public class AttributeRegistry extends Event implements IModBusEvent {
 
     public static final DeferredHolder<Attribute, Attribute> IS_TRANSFORMING_OLD = ATTRIBUTES.register("is_transforming_old",
             () -> new RangedAttribute(
-                    "attribute.kamenridercraftcore.is_transforming",
+                    "attribute.supersentaicraft.is_transforming",
                     0,
                     0,
                     30
@@ -170,6 +184,20 @@ public class AttributeRegistry extends Event implements IModBusEvent {
                     "attribute.supersentaicraft.posing",
                     false
 
+            ).setSyncable(true)
+    );
+
+    public static final DeferredHolder<Attribute, Attribute> HELD_ABILITY_KEY_ONE = ATTRIBUTES.register("held_ability_key_one",
+            () -> new BooleanAttribute(
+                    "attribute.kamenridercraftcore.held_ability_key_one",
+                    false
+            ).setSyncable(true)
+    );
+
+    public static final DeferredHolder<Attribute, Attribute> HELD_ABILITY_KEY_TWO = ATTRIBUTES.register("held_ability_key_two",
+            () -> new BooleanAttribute(
+                    "attribute.kamenridercraftcore.held_ability_key_two",
+                    false
             ).setSyncable(true)
     );
 

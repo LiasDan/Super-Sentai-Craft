@@ -2,14 +2,13 @@ package com.liasdan.supersentaicraft.effect;
 
 import com.liasdan.supersentaicraft.SuperSentaiCraftCore;
 
-import com.liasdan.supersentaicraft.world.attribute.AttributeRegistry;
+import com.liasdan.supersentaicraft.world.attribute.Attributes;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -17,7 +16,6 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public class EffectCore {
 
 	public static final DeferredRegister<MobEffect> EFFECT = DeferredRegister.create(BuiltInRegistries.MOB_EFFECT, SuperSentaiCraftCore.MODID);
-
 
 	public static final Holder<MobEffect> BOOST = EFFECT.register("boost",
 			() -> new 	BoostEffect(MobEffectCategory.BENEFICIAL, 0xff0015));
@@ -46,11 +44,11 @@ public class EffectCore {
 
 	public static final Holder<MobEffect> SMALL= EFFECT.register("small",
 			() -> new BasicEffect(MobEffectCategory.NEUTRAL, 0x1d8519)
-					.addAttributeModifier(Attributes.SCALE, ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "effect.small"), -0.1F, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+					.addAttributeModifier(net.minecraft.world.entity.ai.attributes.Attributes.SCALE, ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "effect.small"), -0.1F, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 
 	public static final Holder<MobEffect> BIG= EFFECT.register("big",
 			() -> new BasicEffect(MobEffectCategory.NEUTRAL, 0x1d8519)
-					.addAttributeModifier(Attributes.SCALE, ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "effect.big"), 1F, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+					.addAttributeModifier(net.minecraft.world.entity.ai.attributes.Attributes.SCALE, ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "effect.big"), 1F, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 
 	public static final Holder<MobEffect> SMOKE= EFFECT.register("smoke",
 			() -> new 	SmokeEffect(MobEffectCategory.BENEFICIAL, 0xf7fada));
@@ -60,6 +58,12 @@ public class EffectCore {
 
 	public static final Holder<MobEffect>  EXPLOSIONPUNCH= EFFECT.register("explosion_punch",
 			() -> new BasicEffect(MobEffectCategory.BENEFICIAL, 0xf7c208));
+
+	public static final Holder<MobEffect> EXPLODE = EFFECT.register("explode",
+			() -> new ExplodeEffect(MobEffectCategory.HARMFUL, 0x565656));
+
+	public static final Holder<MobEffect> ELECTRIC_SHOCK = EFFECT.register("electric_shock",
+			() -> new ElectricShockEffect(MobEffectCategory.HARMFUL, 0x76ecff));
 
 	public static final Holder<MobEffect>  REFLECT= EFFECT.register("reflect",
 			() -> new BasicEffect(MobEffectCategory.BENEFICIAL, 0xd1d1d1));
@@ -75,26 +79,26 @@ public class EffectCore {
 
 	public static final Holder<MobEffect> FLAT= EFFECT.register("flat",
 			() -> new BasicEffect(MobEffectCategory.NEUTRAL, 0xf7fada)
-					.addAttributeModifier(AttributeRegistry.PLAYER_SIZE_Z, ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "effect.flat"), -0.96F, AttributeModifier.Operation.ADD_VALUE));
+					.addAttributeModifier(Attributes.PLAYER_SIZE_Z, ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "effect.flat"), -0.96F, AttributeModifier.Operation.ADD_VALUE));
 
 	public static final Holder<MobEffect>  STRETCH= EFFECT.register("stretch",
 			() -> new BasicEffect(MobEffectCategory.NEUTRAL, 0xf78d95)
-					.addAttributeModifier(AttributeRegistry.PLAYER_SIZE_Y, ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "effect.stretch"), 0.5F, AttributeModifier.Operation.ADD_VALUE));
+					.addAttributeModifier(Attributes.PLAYER_SIZE_Y, ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "effect.stretch"), 0.5F, AttributeModifier.Operation.ADD_VALUE));
 
 	public static final Holder<MobEffect>  WIDE= EFFECT.register("wide",
 			() -> new 	WideEffect(MobEffectCategory.NEUTRAL, 0x87ce87)
-					.addAttributeModifier(AttributeRegistry.PLAYER_SIZE_X, ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "effect.wide"), 0.5F, AttributeModifier.Operation.ADD_VALUE));
+					.addAttributeModifier(Attributes.PLAYER_SIZE_X, ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "effect.wide"), 0.5F, AttributeModifier.Operation.ADD_VALUE));
 
 	public static final Holder<MobEffect> LOW_GRAVITY= EFFECT.register("low_gravity",
 			() -> new LowGravityEffect(MobEffectCategory.NEUTRAL, 0x1d8519)
-					.addAttributeModifier(Attributes.GRAVITY, ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "effect.low_gravity"), -0.1F, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+					.addAttributeModifier(net.minecraft.world.entity.ai.attributes.Attributes.GRAVITY, ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "effect.low_gravity"), -0.1F, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 
 	public static final Holder<MobEffect> GLIDE = EFFECT.register("glide",
 			() -> new BasicEffect(MobEffectCategory.BENEFICIAL, 0xd368fa));
 
 	public static final Holder<MobEffect> CLIMBING= EFFECT.register("climbing",
 			() -> new BasicEffect(MobEffectCategory.NEUTRAL, 0xffffff)
-					.addAttributeModifier(AttributeRegistry.CLIMBING, ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "effect.climbing"), 1F, AttributeModifier.Operation.ADD_VALUE));
+					.addAttributeModifier(Attributes.CLIMBING, ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "effect.climbing"), 1F, AttributeModifier.Operation.ADD_VALUE));
 
 	public static final Holder<MobEffect> RED_BUSTER_WEAKNESS= EFFECT.register("red_buster_weakness",
 			() -> new RedBusterWeaknessEffect(MobEffectCategory.NEUTRAL, 0xf7fada));
@@ -116,6 +120,12 @@ public class EffectCore {
 
 	public static final Holder<MobEffect> NINJA_SMOKE= EFFECT.register("ninja_smoke",
 			() -> new NinjaSmokeEffect(MobEffectCategory.NEUTRAL, 0xf7fada));
+
+	public static final Holder<MobEffect> FORM_TIMEOUT = EFFECT.register("form_timeout",
+			() -> new UncurableEffect(MobEffectCategory.HARMFUL, 0xffffff));
+
+	public static final Holder<MobEffect> FORM_LOCK = EFFECT.register("form_lock",
+			() -> new UncurableEffect(MobEffectCategory.HARMFUL, 0xffffff));
 
 	public static void register(IEventBus eventBus) {
 		EFFECT.register(eventBus);

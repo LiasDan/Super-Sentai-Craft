@@ -18,9 +18,9 @@ public class ZeekCrystalItem extends RangerChangerItem{
 	}
 	
 	@Override
-	public String GET_TEXT(ItemStack itemstack, EquipmentSlot equipmentSlot, LivingEntity rider, String riderName)
+	public String getText(ItemStack itemstack, EquipmentSlot equipmentSlot, LivingEntity rider, String riderName)
 	{
-		String belt = ((RangerChangerItem)itemstack.getItem()).BELT_TEXT;
+		String belt = ((RangerChangerItem)itemstack.getItem()).beltText;
 		
 		boolean fly = !rider.onGround();
 		
@@ -30,13 +30,13 @@ public class ZeekCrystalItem extends RangerChangerItem{
 			}
 			else {
 				if (rider.getMainHandItem().getItem() == GoGoVItems.ZEEK_SHOT.get()) {
-					belt = get_Form_Item(itemstack, 1).getBeltTex() + "_empty";
-				} else if (((RangerChangerItem) itemstack.getItem()).BELT_TEXT == null) {
-					belt = get_Form_Item(itemstack, 1).getBeltTex();
+					belt = getFormItem(itemstack, 1).getBeltTex() + "_empty";
+				} else if (((RangerChangerItem) itemstack.getItem()).beltText == null) {
+					belt = getFormItem(itemstack, 1).getBeltTex();
 				}
 				return "belts/" + belt;
 			}
 		}
-		else return riderName+get_Form_Item(itemstack,1).getFormName(fly);
+		else return riderName+getFormItem(itemstack,1).getFormName(fly);
 	}
 }

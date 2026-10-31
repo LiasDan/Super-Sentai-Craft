@@ -81,26 +81,26 @@ public class RegisterItemProperties {
                     ItemStack belt = $entity.getItemBySlot(EquipmentSlot.FEET);
                     if ($entity.getItemBySlot(EquipmentSlot.FEET).getItem() instanceof GingaBraceItem) {
                         if ($itemStack.getItem() == GingamanItems.JUUGEKIBOU_RED.get()||$itemStack.getItem() == GingamanItems.JUUGEKIBOU_GREEN.get()||$itemStack.getItem() == GingamanItems.JUUGEKIBOU_BLUE.get()||$itemStack.getItem() == GingamanItems.JUUGEKIBOU_YELLOW.get()||$itemStack.getItem() == GingamanItems.JUUGEKIBOU_PINK.get()) {
-                            if (GingaBraceItem.get_Form_Item(belt, 2).getBeltTex()=="beast_armor_shine_belt") return $entity.getUseItem() != $itemStack ? 2.0F : 3.0F;
+                            if (GingaBraceItem.getFormItem(belt, 2).getBeltTex()=="beast_armor_shine_belt") return $entity.getUseItem() != $itemStack ? 2.0F : 3.0F;
                             else return $entity.getUseItem() != $itemStack ? 0.0F : 1.0F;
                         }
                         if ($itemStack.getItem() == GingamanItems.SEIJUUKEN.get()) {
-                            if (GingaBraceItem.get_Form_Item(belt, 2).getBeltTex()=="beast_armor_shine_belt") return 1;
+                            if (GingaBraceItem.getFormItem(belt, 2).getBeltTex()=="beast_armor_shine_belt") return 1;
                             else return 0;
                         }
                     }
                     if ($entity.getItemBySlot(EquipmentSlot.FEET).getItem() instanceof VSChangerItem) {
                         if ($itemStack.getItem() == LuPatRangerItems.VS_CHANGER.get()) {
-                            if (VSChangerItem.get_Form_Item(belt,1).getFormName(false)=="_tricolor") return 7;
-                            else if (VSChangerItem.get_Form_Item(belt,1).getFormName(false)=="_ugou") return 8;
-                            else if (VSChangerItem.get_Form_Item(belt,2).getFormName(false)=="lupat_scissor") return 9;
-                            else if (VSChangerItem.get_Form_Item(belt,2).getFormName(false)=="lupat_crane") return 10;
-                            else if (VSChangerItem.get_Form_Item(belt,2).getFormName(false)=="lupat_magic") return 11;
-                            else if (VSChangerItem.get_Form_Item(belt,2).getFormName(false)=="lupat_splash") return 12;
-                            else if (VSChangerItem.get_Form_Item(belt,1).getFormName(false)=="_super") return 13;
-                            else if (VSChangerItem.get_Form_Item(belt,2).getFormName(false)=="lupat_siren") return 14;
-                            else if (VSChangerItem.get_Form_Item(belt,2).getFormName(false)=="lupat_gold") return 15;
-                            else if (VSChangerItem.get_Form_Item(belt,2).getFormName(false)=="") {
+                            if (VSChangerItem.getFormItem(belt,1).getFormName(false)=="_tricolor") return 7;
+                            else if (VSChangerItem.getFormItem(belt,1).getFormName(false)=="_ugou") return 8;
+                            else if (VSChangerItem.getFormItem(belt,2).getFormName(false)=="lupat_scissor") return 9;
+                            else if (VSChangerItem.getFormItem(belt,2).getFormName(false)=="lupat_crane") return 10;
+                            else if (VSChangerItem.getFormItem(belt,2).getFormName(false)=="lupat_magic") return 11;
+                            else if (VSChangerItem.getFormItem(belt,2).getFormName(false)=="lupat_splash") return 12;
+                            else if (VSChangerItem.getFormItem(belt,1).getFormName(false)=="_super") return 13;
+                            else if (VSChangerItem.getFormItem(belt,2).getFormName(false)=="lupat_siren") return 14;
+                            else if (VSChangerItem.getFormItem(belt,2).getFormName(false)=="lupat_gold") return 15;
+                            else if (VSChangerItem.getFormItem(belt,2).getFormName(false)=="") {
                                 if ($entity.getItemBySlot(EquipmentSlot.FEET).getItem()==LuPatRangerItems.RED_VS_CHANGER.get()) return 1;
                                 else if ($entity.getItemBySlot(EquipmentSlot.FEET).getItem()==LuPatRangerItems.BLUE_VS_CHANGER.get()) return 2;
                                 else if ($entity.getItemBySlot(EquipmentSlot.FEET).getItem()==LuPatRangerItems.YELLOW_VS_CHANGER.get()) return 3;
@@ -113,13 +113,13 @@ public class RegisterItemProperties {
                     }
                     if ($entity.getItemBySlot(EquipmentSlot.FEET).getItem()==LuPatRangerItems.LUPAT_X_CHANGER.get()) {
                         if ($itemStack.getItem() == LuPatRangerItems.X_CHANGER.get()){
-                            if (RangerChangerItem.get_Form_Item(belt, 1).getBeltTex()=="lupinranger_belt") return 1;
+                            if (RangerChangerItem.getFormItem(belt, 1).getBeltTex()=="lupinranger_belt") return 1;
                             else return 0;
                         }
                     }
                     if ($entity.getItemBySlot(EquipmentSlot.FEET).getItem() instanceof RyusoulChangerItem) {
                         if ($itemStack.getItem() == RyusoulgerItems.MAX_RYUSOUL_CHANGER.get()) {
-                            if (RyusoulChangerItem.get_Form_Item(belt, 1).getFormName(false)=="_max") return 1;
+                            if (RyusoulChangerItem.getFormItem(belt, 1).getFormName(false)=="_max") return 1;
                             else return 0;
                         }
                     }
@@ -127,7 +127,7 @@ public class RegisterItemProperties {
 
                         if ($itemStack.getItem() == RyusoulgerItems.MOSA_CHANGER.get()) {
                             if ($entity.getItemBySlot(EquipmentSlot.FEET).getItem()==RyusoulgerItems.GOLD_MOSA_CHANGER.get()){
-                                if (MosaChangerItem.get_Form_Item(belt, 2).getFormName(false)!="") return 2;
+                                if (MosaChangerItem.getFormItem(belt, 2).getFormName(false)!="") return 2;
                                 else return 1;
                             }
                             else return 0;
@@ -137,7 +137,7 @@ public class RegisterItemProperties {
 
                         if ($itemStack.getItem() == KingOhgerItems.OHGER_CROWN_LANCE.get()) {
                             if ($entity.getItemBySlot(EquipmentSlot.FEET).getItem()==KingOhgerItems.KUWAGATA_OHGER_CALIBUR.get()){
-                                if (OhgerCaliburItem.get_Form_Item(belt, 1).getFormName(false)!="") return 1;
+                                if (OhgerCaliburItem.getFormItem(belt, 1).getFormName(false)!="") return 1;
                                 else return 0;
                             }
                             else return 0;
@@ -147,7 +147,7 @@ public class RegisterItemProperties {
 
                         if ($itemStack.getItem() == KingOhgerItems.OHGER_CROWN_LANCE.get()) {
                             if ($entity.getItemBySlot(EquipmentSlot.FEET).getItem()==KingOhgerItems.OH_KUWAGATA_OHGER_CALIBUR_ZERO.get()){
-                                if (OhgerCaliburZeroItem.get_Form_Item(belt, 1).getFormName(false)!="") return 1;
+                                if (OhgerCaliburZeroItem.getFormItem(belt, 1).getFormName(false)!="") return 1;
                                 else return 0;
                             }
                             else return 0;
@@ -155,7 +155,7 @@ public class RegisterItemProperties {
                     }
                     if ($entity.getItemBySlot(EquipmentSlot.FEET).getItem()== KingOhgerItems.SPIDER_KUMONO_SLAYER.get()) {
                         if ($itemStack.getItem() == KingOhgerItems.KUMONO_SLAYER.get()){
-                            if (RangerChangerItem.get_Form_Item(belt, 1).getFormName(false)=="") return 1;
+                            if (RangerChangerItem.getFormItem(belt, 1).getFormName(false)=="") return 1;
                         }
                         else return 0;
                     }
@@ -176,7 +176,7 @@ public class RegisterItemProperties {
                     return 0.0F;
                 } else {
                     if ($itemStack.getItem() == LuPatRangerItems.LUPAT_X_CHANGER.get()) {
-                        if (RangerChangerItem.get_Form_Item($itemStack, 1).getBeltTex() == "lupinranger_belt") return 1;
+                        if (RangerChangerItem.getFormItem($itemStack, 1).getBeltTex() == "lupinranger_belt") return 1;
                         else return 0;
                     }
                 }

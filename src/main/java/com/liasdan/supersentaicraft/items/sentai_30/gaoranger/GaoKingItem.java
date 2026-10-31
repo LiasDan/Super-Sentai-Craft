@@ -20,16 +20,16 @@ public class GaoKingItem extends MechaGattaiItem {
 	public GaoKingItem(Holder<ArmorMaterial> material, String rider, DeferredItem<Item> baseFormItem, DeferredItem<Item> torso, DeferredItem<Item> legs, DeferredItem<Item> boot, Properties properties) {
 		super(material, rider, baseFormItem, torso, legs, boot, properties);
 		Unlimited_Textures=4;
-		Has_basic_belt_info=false;
+		hasBasicBeltInfo=false;
 	}
 
 	@Override
 	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
 
-		Item formItem = this.get_Form_Item(stack, 1);
-		Item formItem2 = this.get_Form_Item(stack, 3);
-		Item formItem3 = this.get_Form_Item(stack, 4);
-		Item formItem4 = this.get_Form_Item(stack, 5);
+		Item formItem = this.getFormItem(stack, 1);
+		Item formItem2 = this.getFormItem(stack, 3);
+		Item formItem3 = this.getFormItem(stack, 4);
+		Item formItem4 = this.getFormItem(stack, 5);
 
 		String body = "";
 		String right_arm = "";
@@ -89,18 +89,18 @@ public class GaoKingItem extends MechaGattaiItem {
 	{
 		boolean fly = rider instanceof Player player && player.getAbilities().flying;
 
-		if(num==2) return get_Form_Item(itemstack,3).getFormName(fly);
-		else if(num==3) return get_Form_Item(itemstack,4).getFormName(fly);
-		else if(num==4) return get_Form_Item(itemstack,5).getFormName(fly);
+		if(num==2) return getFormItem(itemstack,3).getFormName(fly);
+		else if(num==3) return getFormItem(itemstack,4).getFormName(fly);
+		else if(num==4) return getFormItem(itemstack,5).getFormName(fly);
 
-		return riderName+get_Form_Item(itemstack,1).getFormName(fly);
+		return riderName+getFormItem(itemstack,1).getFormName(fly);
 	}
 
 	@Override
-	public String GET_TEXT(ItemStack itemstack, EquipmentSlot equipmentSlot, LivingEntity rider, String rangerName) {
+	public String getText(ItemStack itemstack, EquipmentSlot equipmentSlot, LivingEntity rider, String rangerName) {
 		boolean fly = !rider.onGround();
 
-		String belt = ((MechaGattaiItem)itemstack.getItem()).BELT_TEXT;
+		String belt = ((MechaGattaiItem)itemstack.getItem()).beltText;
 
 		if (equipmentSlot == EquipmentSlot.HEAD) {
 			if (!this.isTransformed(rider)) {
@@ -113,11 +113,11 @@ public class GaoKingItem extends MechaGattaiItem {
 			return belt;
 		}
 
-		if (equipmentSlot == EquipmentSlot.FEET) return get_Form_Item(itemstack,3).getFormName(fly);
-		else if (equipmentSlot == EquipmentSlot.CHEST) return get_Form_Item(itemstack,4).getFormName(fly);
-		else if (equipmentSlot == EquipmentSlot.LEGS) return get_Form_Item(itemstack,5).getFormName(fly);
+		if (equipmentSlot == EquipmentSlot.FEET) return getFormItem(itemstack,3).getFormName(fly);
+		else if (equipmentSlot == EquipmentSlot.CHEST) return getFormItem(itemstack,4).getFormName(fly);
+		else if (equipmentSlot == EquipmentSlot.LEGS) return getFormItem(itemstack,5).getFormName(fly);
 
-		else return rangerName+get_Form_Item(itemstack,1).getFormName(fly);
+		else return rangerName+getFormItem(itemstack,1).getFormName(fly);
 	}
 
 	public  boolean getPartsForSlot(ItemStack itemstack,EquipmentSlot currentSlot,String  part) {

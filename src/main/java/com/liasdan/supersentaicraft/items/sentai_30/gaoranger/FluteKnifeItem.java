@@ -32,7 +32,7 @@ public class FluteKnifeItem extends BaseSwordItem {
 				{
 					if (p_41129_.isShiftKeyDown())
 					{
-						if (MechaGattaiItem.get_Form_Item(BELT, 1).getFormName(false)=="_evil") ((RangerFormChangeItem)belt.Base_Form_Item).use(p_41128_, p_41129_, p_41130_);
+						if (MechaGattaiItem.getFormItem(BELT, 1).getFormName(false)=="_evil") ((RangerFormChangeItem)belt.Base_Form_Item).use(p_41128_, p_41129_, p_41130_);
 						else ((RangerFormChangeItem)GaorangerItems.GAO_LIGATOR_JEWEL_EVIL.get()).use(p_41128_, p_41129_, p_41130_);
 					}
 				}
@@ -40,7 +40,7 @@ public class FluteKnifeItem extends BaseSwordItem {
 				{
 					if (p_41129_.isShiftKeyDown())
 					{
-						if (MechaGattaiItem.get_Form_Item(BELT, 1).getFormName(false)=="_evil") ((RangerFormChangeItem)belt.Base_Form_Item).use(p_41128_, p_41129_, p_41130_);
+						if (MechaGattaiItem.getFormItem(BELT, 1).getFormName(false)=="_evil") ((RangerFormChangeItem)belt.Base_Form_Item).use(p_41128_, p_41129_, p_41130_);
 						else ((RangerFormChangeItem)GaorangerItems.GAO_LIGATOR_JEWEL_BLUE_MOON_EVIL.get()).use(p_41128_, p_41129_, p_41130_);
 					}
 				}

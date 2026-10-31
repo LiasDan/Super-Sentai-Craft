@@ -142,17 +142,17 @@ public class BaseSummonEntity extends TamableAnimal implements NeutralMob, Range
 				} else {
 					if (!this.REQUIRED_FORMS.isEmpty() && owner.getItemBySlot(EquipmentSlot.FEET).getItem() instanceof RangerChangerItem belt) {
 						boolean formFound = false;
-						if (!this.matchAllForms) for (int i = 0; i < belt.Num_Base_Form_Item; i++) {
+						if (!this.matchAllForms) for (int i = 0; i < belt.numBaseFormItems; i++) {
 							CompoundTag tag = new CompoundTag();
 							tag.putInt("Slot", i + 1);
-							tag.putString("Form", RangerChangerItem.get_Form_Item(owner.getItemBySlot(EquipmentSlot.FEET), i + 1).toString());
+							tag.putString("Form", RangerChangerItem.getFormItem(owner.getItemBySlot(EquipmentSlot.FEET), i + 1).toString());
 							if (this.REQUIRED_FORMS.contains(tag)) formFound = true;
 						} else {
 							ListTag OWNER_FORMS = new ListTag();
-							for (int i = 0; i < belt.Num_Base_Form_Item; i++) {
+							for (int i = 0; i < belt.numBaseFormItems; i++) {
 								CompoundTag tag = new CompoundTag();
 								tag.putInt("Slot", i + 1);
-								tag.putString("Form", RangerChangerItem.get_Form_Item(owner.getItemBySlot(EquipmentSlot.FEET), i + 1).toString());
+								tag.putString("Form", RangerChangerItem.getFormItem(owner.getItemBySlot(EquipmentSlot.FEET), i + 1).toString());
 								OWNER_FORMS.add(tag);
 							}
 							if (this.REQUIRED_FORMS.equals(OWNER_FORMS)) formFound = true;
@@ -250,7 +250,7 @@ public class BaseSummonEntity extends TamableAnimal implements NeutralMob, Range
 	public void setRequiredForms(Player player) {
 	  if (this.getOwner() == player && player.getItemBySlot(EquipmentSlot.FEET).getItem() instanceof RangerChangerItem belt) {
 		this.REQUIRED_FORMS.clear();
-		for (int n = 0; n < belt.Num_Base_Form_Item; n++) addRequiredForm(RangerChangerItem.get_Form_Item(player.getItemBySlot(EquipmentSlot.FEET), n+1), n+1);
+		for (int n = 0; n < belt.numBaseFormItems; n++) addRequiredForm(RangerChangerItem.getFormItem(player.getItemBySlot(EquipmentSlot.FEET), n+1), n+1);
 	  }
    }
    

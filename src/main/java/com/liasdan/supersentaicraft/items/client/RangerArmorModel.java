@@ -4,7 +4,7 @@ import com.liasdan.supersentaicraft.SuperSentaiCraftCore;
 import com.liasdan.supersentaicraft.items.others.RangerArmorItem;
 import com.liasdan.supersentaicraft.items.others.RangerChangerItem;
 
-import com.liasdan.supersentaicraft.world.attribute.AttributeRegistry;
+import com.liasdan.supersentaicraft.world.attribute.Attributes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
@@ -18,23 +18,27 @@ import software.bernie.geckolib.constant.DataTickets;
 import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.renderer.GeoRenderer;
 
-public class RangerArmorModel extends GeoModel<RangerArmorItem> {
+public class RangerArmorModel<T extends RangerArmorItem> extends GeoModel<T> {
 
 	public RangerArmorModel() {
 	}
 
 	@Override
-	public ResourceLocation getModelResource(RangerArmorItem animatable, @Nullable GeoRenderer<RangerArmorItem> renderer) {
+	public ResourceLocation getModelResource(T animatable, @Nullable GeoRenderer<T> renderer) {
 		if (renderer instanceof RangerArmorRenderer riderRenderer) {
-			LivingEntity RIDER = riderRenderer.GetEntity();
-			EquipmentSlot slot= riderRenderer.getCurrentSlot();
-			if (RIDER.getItemBySlot(EquipmentSlot.FEET).getItem() instanceof RangerChangerItem BELT) {
-				if (slot == EquipmentSlot.FEET)
-					return BELT.getBeltModelResource(RIDER.getItemBySlot(EquipmentSlot.FEET), animatable, slot, RIDER);
-				else return BELT.getModelResource(RIDER.getItemBySlot(EquipmentSlot.FEET), animatable, slot, RIDER);
+			LivingEntity rider = riderRenderer.GetEntity();
+			EquipmentSlot slot = riderRenderer.getCurrentSlot();
+
+			if (rider.getItemBySlot(EquipmentSlot.FEET).getItem() instanceof RangerChangerItem riderDriverItem) {
+				if (slot == EquipmentSlot.FEET) {
+					return riderDriverItem.getBeltModelResource(rider.getItemBySlot(EquipmentSlot.FEET), animatable, slot, rider);
+				} else {
+					if (riderDriverItem.isTransformed(rider))
+						return riderDriverItem.getModelResource(rider.getItemBySlot(EquipmentSlot.FEET), animatable, slot, rider);
+				}
 			}
 		}
-		return ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "geo/ranger.geo.json");
+		return getModelResource(animatable);
 	}
 
 	@Override
@@ -43,13 +47,13 @@ public class RangerArmorModel extends GeoModel<RangerArmorItem> {
 	}
 
 	@Override
-	public ResourceLocation getTextureResource(RangerArmorItem animatable, @Nullable GeoRenderer<RangerArmorItem> renderer) {
+	public ResourceLocation getTextureResource(T animatable, @Nullable GeoRenderer<T> renderer) {
 		if (renderer instanceof RangerArmorRenderer riderRenderer) {
 			LivingEntity RIDER = riderRenderer.GetEntity();
 			EquipmentSlot slot = riderRenderer.getCurrentSlot();
 			ItemStack BELT = RIDER.getItemBySlot(EquipmentSlot.FEET);
 			if (BELT.getItem() instanceof RangerChangerItem DRIVER && (slot == EquipmentSlot.FEET || DRIVER.isTransformed(RIDER))) {
-				return ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "textures/armor/" + DRIVER.GET_TEXT(BELT, slot, RIDER, DRIVER.Rider) + ".png");
+				return ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "textures/armor/" + DRIVER.getText(BELT, slot, RIDER, DRIVER.riderName) + ".png");
 			}
 		}
 		return ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "textures/armor/blank.png");
@@ -67,35 +71,39 @@ public class RangerArmorModel extends GeoModel<RangerArmorItem> {
 	}
 
 	@Override
-	public void setCustomAnimations(RangerArmorItem an, long instanceId, AnimationState<RangerArmorItem> state) {
+	public void setCustomAnimations(T an, long instanceId, AnimationState<T> state) {
 
 		Entity entity = state.getData(DataTickets.ENTITY);
 		if (entity instanceof LivingEntity RIDER) {
+			double GetTransforming = RIDER.getAttribute(Attributes.IS_TRANSFORMING).getBaseValue();
+			double GetBallOld = RIDER.getAttribute(Attributes.BALL_ROT_OLD).getBaseValue();
+			double GetBall = RIDER.getAttribute(Attributes.BALL_ROT).getBaseValue();
+			double GetCapeOld = RIDER.getAttribute(Attributes.CAPE_ROT_OLD).getBaseValue();
+			double GetCape = RIDER.getAttribute(Attributes.CAPE_ROT).getBaseValue();
 
-			double GetTransformingOld =  RIDER.getAttribute(AttributeRegistry.IS_TRANSFORMING_OLD).getBaseValue();
-			double GetTransforming = RIDER.getAttribute(AttributeRegistry.IS_TRANSFORMING).getBaseValue();
-
-			double GetBallOld =  RIDER.getAttribute(AttributeRegistry.BALL_ROT_OLD).getBaseValue();
-			double GetBall = RIDER.getAttribute(AttributeRegistry.BALL_ROT).getBaseValue();
-			double GetWheelOld =  RIDER.getAttribute(AttributeRegistry.WHEEL_ROT_OLD).getBaseValue();
-			double GetWheel = RIDER.getAttribute(AttributeRegistry.WHEEL_ROT).getBaseValue();
-			double GetCapeOld =  RIDER.getAttribute(AttributeRegistry.CAPE_ROT_OLD).getBaseValue();
-			double GetCape = RIDER.getAttribute(AttributeRegistry.CAPE_ROT).getBaseValue();
-
-			Float  Transforming = (float) Mth.lerp(state.getPartialTick(),GetTransformingOld,GetTransforming);
-			Float  wheel= (float) Mth.lerp(state.getPartialTick(),GetWheelOld,GetWheel);
-			Float  ball = (float) Mth.lerp(state.getPartialTick(),GetBallOld,GetBall);
-			Float  Cape = (float) Mth.lerp(state.getPartialTick(),GetCapeOld,GetCape);
+			float Transforming = (float) Mth.lerp(1, GetTransforming, (GetTransforming - 1) - state.getPartialTick());
+			float ball = (float) Mth.lerp(state.getPartialTick(), GetBallOld, GetBall);
+			float Cape = (float) Mth.lerp(state.getPartialTick(), GetCapeOld, GetCape);
 
 			GeoBone cape = this.getAnimationProcessor().getBone("cape");
+			GeoBone cape2 = this.getAnimationProcessor().getBone("cape2");
 
-			if (cape != null & Cape< 0)
+			if (cape != null & Cape < 0) {
 				cape.setRotX(Cape);
-			if (cape != null & ball != 0)
+			}
+			if (cape != null & ball != 0) {
 				cape.setRotY(ball);
+			}
+
+			if (cape2 != null & Cape < 0) {
+				cape2.setRotX(Cape);
+			}
+			if (cape2 != null & ball != 0) {
+				cape2.setRotY(ball);
+			}
 
 			if (RIDER.getItemBySlot(EquipmentSlot.FEET).getItem() instanceof RangerChangerItem belt) {
-				belt.setCustomAnimations(an, instanceId, state);
+				belt.setCustomAnimations(an, instanceId, (AnimationState<RangerArmorItem>) state);
 
 				GeoBone gozyuger_logo = this.getAnimationProcessor().getBone("gozyuger_logo");
 				if (gozyuger_logo != null) {

@@ -1,6 +1,5 @@
 package com.liasdan.supersentaicraft.blocks.machine;
 
-import com.liasdan.supersentaicraft.blocks.MachineBlock;
 import com.liasdan.supersentaicraft.blocks.RangerBlocks;
 import com.liasdan.supersentaicraft.items.sentai_40.GoBustersItems;
 import net.minecraft.core.BlockPos;

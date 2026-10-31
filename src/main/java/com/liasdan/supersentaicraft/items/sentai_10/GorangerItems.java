@@ -7,6 +7,7 @@ import com.liasdan.supersentaicraft.items.sentai_10.goranger.GorangerBeltItem;
 import com.liasdan.supersentaicraft.items.others.*;
 
 import com.liasdan.supersentaicraft.particle.ModParticles;
+import com.liasdan.supersentaicraft.util.AnimationUtil;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -24,110 +25,164 @@ public class GorangerItems {
     		() -> new BaseItem(new Item.Properties()).AddToTabList(RangerTabs.GORANGER));
 
 	public static final DeferredItem<Item> AKA_STAR = ITEMS.register("aka_star",
-            () -> new RangerFormChangeItem(new Item.Properties(),0,"","akaranger","akaranger_belt",
+            () -> new RangerFormChangeItem(new Item.Properties(),"","akaranger","akaranger_belt",
             		new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
             		new MobEffectInstance(EffectCore.BOOST, 40, 2,true,false))
 			{
-				public void OnTransformation(ItemStack itemstack, LivingEntity player) {
-					super.OnTransformation(itemstack,player);
-					((ServerLevel) player.level()).sendParticles(ModParticles.RED_SPARK_PARTICLES.get(),
-							player.getX(), player.getY()+1,
-							player.getZ(), 100, 0, 0, 0, 1);
-				}
-			}
-            .HasCape().ChangeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GORANGER));
+				public void transformationEffect(ItemStack itemstack, LivingEntity player, Double tick) {
+					super.transformationEffect(itemstack, player, tick);
+					if (tick == 30d) {
+						AnimationUtil.playPose(player, "goranger.henshin");
+					}
+					if (tick == 25d) {
+						((ServerLevel) player.level()).sendParticles(ModParticles.RED_SPARK_PARTICLES.get(), player.getX(), player.getY() + 1, player.getZ(), 100, 0, 0, 0, 1);
+					}}
+			}.setFormDelay(27).hasCape().changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GORANGER));
 
 	public static final DeferredItem<Item> AO_STAR = ITEMS.register("ao_star",
-            () -> new RangerFormChangeItem(new Item.Properties(),0,"","aoranger","aoranger_belt",
+            () -> new RangerFormChangeItem(new Item.Properties(),"","aoranger","aoranger_belt",
             		new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
             		new MobEffectInstance(EffectCore.BOOST, 40, 2,true,false))
 			{
-				public void OnTransformation(ItemStack itemstack, LivingEntity player) {
-					super.OnTransformation(itemstack,player);
-					((ServerLevel) player.level()).sendParticles(ModParticles.BLUE_SPARK_PARTICLES.get(),
-							player.getX(), player.getY()+1,
-							player.getZ(), 100, 0, 0, 0, 1);
-				}
-			}.HasCape().AddToTabList(RangerTabs.GORANGER));
+				public void transformationEffect(ItemStack itemstack, LivingEntity player, Double tick) {
+					super.transformationEffect(itemstack, player, tick);
+					if (tick == 30d) {
+						AnimationUtil.playPose(player, "goranger.henshin");
+					}
+					if (tick == 25d) {
+						((ServerLevel) player.level()).sendParticles(ModParticles.BLUE_SPARK_PARTICLES.get(), player.getX(), player.getY() + 1, player.getZ(), 100, 0, 0, 0, 1);
+					}}
+			}.setFormDelay(27).hasCape().AddToTabList(RangerTabs.GORANGER));
 
 	public static final DeferredItem<Item> KI_STAR = ITEMS.register("ki_star",
-            () -> new RangerFormChangeItem(new Item.Properties(),0,"","kiranger","kiranger_belt",
+            () -> new RangerFormChangeItem(new Item.Properties(),"","kiranger","kiranger_belt",
             		new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
             		new MobEffectInstance(EffectCore.BOOST, 40, 2,true,false))
 			{
-				public void OnTransformation(ItemStack itemstack, LivingEntity player) {
-					super.OnTransformation(itemstack,player);
-					((ServerLevel) player.level()).sendParticles(ModParticles.YELLOW_SPARK_PARTICLES.get(),
-							player.getX(), player.getY()+1,
-							player.getZ(), 100, 0, 0, 0, 1);
-				}
-			}.HasCape().AddToTabList(RangerTabs.GORANGER));
+				public void transformationEffect(ItemStack itemstack, LivingEntity player, Double tick) {
+					super.transformationEffect(itemstack, player, tick);
+					if (tick == 30d) {
+						AnimationUtil.playPose(player, "goranger.henshin");
+					}
+					if (tick == 25d) {
+						((ServerLevel) player.level()).sendParticles(ModParticles.YELLOW_SPARK_PARTICLES.get(), player.getX(), player.getY() + 1, player.getZ(), 100, 0, 0, 0, 1);
+					}}
+			}.setFormDelay(27).hasCape().AddToTabList(RangerTabs.GORANGER));
 
 	public static final DeferredItem<Item> MOMO_STAR = ITEMS.register("momo_star",
-            () -> new RangerFormChangeItem(new Item.Properties(),0,"","momoranger","momoranger_belt",
+            () -> new RangerFormChangeItem(new Item.Properties(),"","momoranger","momoranger_belt",
             		new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
             		new MobEffectInstance(EffectCore.BOOST, 40, 2,true,false))
 			{
-				public void OnTransformation(ItemStack itemstack, LivingEntity player) {
-					super.OnTransformation(itemstack,player);
-					((ServerLevel) player.level()).sendParticles(ModParticles.PINK_SPARK_PARTICLES.get(),
-							player.getX(), player.getY()+1,
-							player.getZ(), 100, 0, 0, 0, 1);
-				}
-			}.HasCape().AddToTabList(RangerTabs.GORANGER));
+				public void transformationEffect(ItemStack itemstack, LivingEntity player, Double tick) {
+					super.transformationEffect(itemstack, player, tick);
+					if (tick == 30d) {
+						AnimationUtil.playPose(player, "goranger.henshin");
+					}
+					if (tick == 25d) {
+						((ServerLevel) player.level()).sendParticles(ModParticles.PINK_SPARK_PARTICLES.get(), player.getX(), player.getY() + 1, player.getZ(), 100, 0, 0, 0, 1);
+					}}
+			}.setFormDelay(27).hasCape().AddToTabList(RangerTabs.GORANGER));
 
 	public static final DeferredItem<Item> MIDO_STAR = ITEMS.register("mido_star",
-            () -> new RangerFormChangeItem(new Item.Properties(),0,"","midoranger","midoranger_belt",
+            () -> new RangerFormChangeItem(new Item.Properties(),"","midoranger","midoranger_belt",
             		new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
             		new MobEffectInstance(EffectCore.BOOST, 40, 2,true,false))
 			{
-				public void OnTransformation(ItemStack itemstack, LivingEntity player) {
-					super.OnTransformation(itemstack,player);
-					((ServerLevel) player.level()).sendParticles(ModParticles.GREEN_SPARK_PARTICLES.get(),
-							player.getX(), player.getY()+1,
-							player.getZ(), 100, 0, 0, 0, 1);
-				}
-			}.HasCape().AddToTabList(RangerTabs.GORANGER));
+				public void transformationEffect(ItemStack itemstack, LivingEntity player, Double tick) {
+					super.transformationEffect(itemstack, player, tick);
+					if (tick == 30d) {
+						AnimationUtil.playPose(player, "goranger.henshin");
+					}
+					if (tick == 25d) {
+						((ServerLevel) player.level()).sendParticles(ModParticles.GREEN_SPARK_PARTICLES.get(), player.getX(), player.getY() + 1, player.getZ(), 100, 0, 0, 0, 1);
+					}}
+			}.setFormDelay(27).hasCape().AddToTabList(RangerTabs.GORANGER));
     
 	public static final DeferredItem<Item> AORANGER_MANGA = ITEMS.register("aoranger_manga",
-            () -> new RangerFormChangeItem(new Item.Properties(),0,"_manga","aoranger","aoranger_belt",
+            () -> new RangerFormChangeItem(new Item.Properties(),"_manga","aoranger","aoranger_belt",
             		new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
             		new MobEffectInstance(EffectCore.BOOST, 40, 2,true,false))
-            .HasCape());
+			{
+				public void transformationEffect(ItemStack itemstack, LivingEntity player, Double tick) {
+					super.transformationEffect(itemstack, player, tick);
+					if (tick == 30d) {
+						AnimationUtil.playPose(player, "goranger.henshin");
+					}
+					if (tick == 25d) {
+						((ServerLevel) player.level()).sendParticles(ModParticles.BLUE_SPARK_PARTICLES.get(), player.getX(), player.getY() + 1, player.getZ(), 100, 0, 0, 0, 1);
+					}}
+			}.setFormDelay(27).hasCape());
 	
 	public static final DeferredItem<Item> KIRANGER_MANGA = ITEMS.register("kiranger_manga",
-            () -> new RangerFormChangeItem(new Item.Properties(),0,"_manga","kiranger","kiranger_belt",
+            () -> new RangerFormChangeItem(new Item.Properties(),"_manga","kiranger","kiranger_belt",
             		new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
             		new MobEffectInstance(EffectCore.BOOST, 40, 2,true,false))
-            .HasCape());
+			{
+				public void transformationEffect(ItemStack itemstack, LivingEntity player, Double tick) {
+					super.transformationEffect(itemstack, player, tick);
+					if (tick == 30d) {
+						AnimationUtil.playPose(player, "goranger.henshin");
+					}
+					if (tick == 25d) {
+						((ServerLevel) player.level()).sendParticles(ModParticles.YELLOW_SPARK_PARTICLES.get(), player.getX(), player.getY() + 1, player.getZ(), 100, 0, 0, 0, 1);
+					}}
+			}.setFormDelay(27).hasCape());
 	
 	public static final DeferredItem<Item> MOMORANGER_MANGA = ITEMS.register("momoranger_manga",
-            () -> new RangerFormChangeItem(new Item.Properties(),0,"_manga","momoranger","momoranger_belt",
+            () -> new RangerFormChangeItem(new Item.Properties(),"_manga","momoranger","momoranger_belt",
             		new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
             		new MobEffectInstance(EffectCore.BOOST, 40, 2,true,false))
-            .HasCape());
+			{
+				public void transformationEffect(ItemStack itemstack, LivingEntity player, Double tick) {
+					super.transformationEffect(itemstack, player, tick);
+					if (tick == 30d) {
+						AnimationUtil.playPose(player, "goranger.henshin");
+					}
+					if (tick == 25d) {
+						((ServerLevel) player.level()).sendParticles(ModParticles.PINK_SPARK_PARTICLES.get(), player.getX(), player.getY() + 1, player.getZ(), 100, 0, 0, 0, 1);
+					}}
+			}.setFormDelay(27).hasCape());
 	
 	public static final DeferredItem<Item> MIDORANGER_MANGA = ITEMS.register("midoranger_manga",
-            () -> new RangerFormChangeItem(new Item.Properties(),0,"_manga","midoranger","midoranger_belt",
+            () -> new RangerFormChangeItem(new Item.Properties(),"_manga","midoranger","midoranger_belt",
             		new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
             		new MobEffectInstance(EffectCore.BOOST, 40, 2,true,false))
-            .HasCape());
+			{
+				public void transformationEffect(ItemStack itemstack, LivingEntity player, Double tick) {
+					super.transformationEffect(itemstack, player, tick);
+					if (tick == 30d) {
+						AnimationUtil.playPose(player, "goranger.henshin");
+					}
+					if (tick == 25d) {
+						((ServerLevel) player.level()).sendParticles(ModParticles.GREEN_SPARK_PARTICLES.get(), player.getX(), player.getY() + 1, player.getZ(), 100, 0, 0, 0, 1);
+					}}
+			}.setFormDelay(27).hasCape());
 	
 	public static final DeferredItem<Item> GORANGER_MANGA = ITEMS.register("goranger_manga",
-            () -> new RangerFormChangeItem(new Item.Properties().rarity(Rarity.UNCOMMON),0,"_manga","akaranger","akaranger_belt",
+            () -> new RangerFormChangeItem(new Item.Properties().rarity(Rarity.UNCOMMON),"_manga","akaranger","akaranger_belt",
             		new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
             		new MobEffectInstance(EffectCore.BOOST, 40, 2,true,false))
-            .HasCape().ChangeBeltModel("rangerbeltextra.geo.json")
+			{
+				public void transformationEffect(ItemStack itemstack, LivingEntity player, Double tick) {
+					super.transformationEffect(itemstack, player, tick);
+					if (tick == 30d) {
+						AnimationUtil.playPose(player, "goranger.henshin");
+					}
+					if (tick == 25d) {
+						((ServerLevel) player.level()).sendParticles(ModParticles.RED_SPARK_PARTICLES.get(), player.getX(), player.getY() + 1, player.getZ(), 100, 0, 0, 0, 1);
+					}}
+			}.setFormDelay(27).hasCape().changeBeltModel("rangerbeltextra.geo.json")
             .addAlternative(AORANGER_MANGA.get()).addAlternative(KIRANGER_MANGA.get()).addAlternative(MOMORANGER_MANGA.get()).addAlternative(MIDORANGER_MANGA.get())
             .AddToTabList(RangerTabs.GORANGER));
 	

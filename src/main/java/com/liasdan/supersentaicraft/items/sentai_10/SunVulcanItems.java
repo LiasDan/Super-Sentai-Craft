@@ -32,25 +32,25 @@ public class SunVulcanItems {
     		() -> new BaseItem(new Item.Properties()).AddToTabList(RangerTabs.SUN_VULCAN));
 
 	public static final DeferredItem<Item> VUL_EAGLE_SYMBOL = ITEMS.register("vul_eagle_medal",
-            () -> new RangerFormChangeItem(new Item.Properties(),0,"","vul_eagle","vul_eagle_belt",
+            () -> new RangerFormChangeItem(new Item.Properties(),"","vul_eagle","vul_eagle_belt",
             		new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
             		new MobEffectInstance(EffectCore.FLYING, 40, 2,true,false),
-            		new MobEffectInstance(EffectCore.SLASH, 40, 2,true,false)).ChangeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.SUN_VULCAN));
+            		new MobEffectInstance(EffectCore.SLASH, 40, 2,true,false)).changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.SUN_VULCAN));
 
 	public static final DeferredItem<Item> VUL_SHARK_SYMBOL = ITEMS.register("vul_shark_medal",
-            () -> new RangerFormChangeItem(new Item.Properties(),0,"","vul_shark","vul_shark_belt",
+            () -> new RangerFormChangeItem(new Item.Properties(),"","vul_shark","vul_shark_belt",
             		new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 3,true,false),
             		new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
             		new MobEffectInstance(EffectCore.PUNCH, 40, 2,true,false),
-            		new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false)).ChangeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.SUN_VULCAN));
+            		new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false)).changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.SUN_VULCAN));
 
 	public static final DeferredItem<Item> VUL_PANTHER_SYMBOL = ITEMS.register("vul_panther_medal",
-            () -> new RangerFormChangeItem(new Item.Properties(),0,"","vul_panther","vul_panther_belt",
+            () -> new RangerFormChangeItem(new Item.Properties(),"","vul_panther","vul_panther_belt",
             		new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 3,true,false),
             		new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
             		new MobEffectInstance(EffectCore.PUNCH, 40, 2,true,false),
-            		new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false)).ChangeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.SUN_VULCAN));
+            		new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false)).changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.SUN_VULCAN));
 	
 	public static final DeferredItem<Item> SUN_VULCAN_HELMET = ITEMS.register("sun_vulcan_head",
             () -> new RangerArmorItem(ArmorMaterials.DIAMOND, ArmorItem.Type.HELMET, new Item.Properties()).AddToTabList(RangerTabs.SUN_VULCAN).ChangeRepairItem(SUN_VULCAN_LOGO.get()));
@@ -72,7 +72,7 @@ public class SunVulcanItems {
 			() -> new BaseSwordItem(Tiers.DIAMOND, 5, -2.4F, new Item.Properties()).AddToTabList(RangerTabs.SUN_VULCAN).ChangeRepairItem(SUN_VULCAN_LOGO.get()));
 
 	public static final DeferredItem<Item> SUN_VULCAN_ROBO = ITEMS.register("sun_vulcan_robo",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","sun_vulcan_robo", "blank",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","sun_vulcan_robo", "blank",
 					new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 4,true,false),
@@ -88,7 +88,7 @@ public class SunVulcanItems {
     
     public static final DeferredItem<Item> SUN_VULCAN_ROBO_HELMET = ITEMS.register("sun_vulcan_robo_head",
             () -> new MechaGattaiItem(ArmorMaterials.NETHERITE,"sun_vulcan_robo",SUN_VULCAN_ROBO,SUN_VULCAN_ROBO_CHESTPLATE,SUN_VULCAN_ROBO_LEGGINGS,SUN_VULCAN_ROBO_BOOTS, new Item.Properties())
-					.Add_Extra_Base_Form_Items(OtherItems.BLANK_FORM).AddToTabList(RangerTabs.SUN_VULCAN).ChangeRepairItem(OtherItems.MECHA_GEAR.get()));
+					.addExtraBaseFormItems(OtherItems.BLANK_FORM).AddToTabList(RangerTabs.SUN_VULCAN).ChangeRepairItem(OtherItems.MECHA_GEAR.get()));
     
     public static final DeferredItem<SwordItem> TAIYO_KEN = ITEMS.register("taiyo_ken",
 			() -> new BaseSwordItem(Tiers.NETHERITE, 30, -2.4F, new Item.Properties()).AddToTabList(RangerTabs.SUN_VULCAN).ChangeRepairItem(OtherItems.MECHA_GEAR.get()));

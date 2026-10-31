@@ -19,7 +19,7 @@ public class ModServerEvents {
 
 			ItemStack stack = event.getEntity().getItemBySlot(EquipmentSlot.FEET);
 			if (event.getSlot().isArmor() && stack.getItem() instanceof RangerChangerItem belt && belt.isTransformed(event.getEntity()) && !stack.has(DataComponents.CUSTOM_DATA)) {
-				RangerChangerItem.set_Update_Form(event.getEntity().getItemBySlot(EquipmentSlot.FEET));
+				RangerChangerItem.setUpdateForm(event.getEntity().getItemBySlot(EquipmentSlot.FEET));
 			}
 
 		}

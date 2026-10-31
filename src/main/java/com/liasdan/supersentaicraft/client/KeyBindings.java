@@ -10,8 +10,15 @@ public class KeyBindings {
 
     private static final String CATEGORY = "key.categories." + SuperSentaiCraftCore.MODID;
 
-    public final KeyMapping AbilityKey = new KeyMapping(
-            "key."+ SuperSentaiCraftCore.MODID +".ability",
+    public final KeyMapping AbilityKeyOne = new KeyMapping(
+            "key." + SuperSentaiCraftCore.MODID + ".ability_one",
+            KeyConflictContext.IN_GAME,
+            InputConstants.getKey(InputConstants.KEY_C, -1),
+            CATEGORY
+    );
+
+    public final KeyMapping AbilityKeyTwo = new KeyMapping(
+            "key." + SuperSentaiCraftCore.MODID + ".ability_two",
             KeyConflictContext.IN_GAME,
             InputConstants.getKey(InputConstants.KEY_V, -1),
             CATEGORY

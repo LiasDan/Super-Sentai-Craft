@@ -1,8 +1,11 @@
 package com.liasdan.supersentaicraft.blocks.machine;
 
-import com.liasdan.supersentaicraft.blocks.MachineBlock;
+import com.liasdan.supersentaicraft.blockentity.BoonboomCarProgrammerEntity;
+import com.liasdan.supersentaicraft.blockentity.ModBlockEntities;
 import com.liasdan.supersentaicraft.items.sentai_50.BoonboomgerItems;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -11,8 +14,14 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -21,83 +30,129 @@ import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jetbrains.annotations.NotNull;
 
+import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-
-public class BoonboomCarProgrammer extends MachineBlock {
-
-	public static List<Item> BOONBOOM_CAR= new ArrayList<Item>();
-
-    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+import static com.mojang.blaze3d.Blaze3D.process;
+import static net.minecraft.world.level.block.state.BlockBehaviour.simpleCodec;
 
 
-	  public static VoxelShape SHAPE = Block.box(0, 0, 0, 16,32, 16);
-
-	public BoonboomCarProgrammer(Properties properties, VoxelShape shape ) {
-		
-		super(properties);
-		SHAPE =shape;
-	}
-	
-	   @Override
-	    public VoxelShape getShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext) {
-	        return SHAPE;
-	    }
-
-	    @Override
-	    public RenderShape getRenderShape(BlockState pState) {
-	        return RenderShape.MODEL;
-	    }
-
-	   public static boolean isShapeFullBlock(VoxelShape p_49917_) {
-		      return false;
-		   }
-
-
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> p_53681_) {
-        p_53681_.add(FACING);
-     }
-
-     public BlockState getStateForPlacement(BlockPlaceContext p_53679_) {
-        return this.defaultBlockState().setValue(FACING, p_53679_.getHorizontalDirection().getOpposite());
-     }
-
-     public PushReaction getPistonPushReaction(BlockState p_53683_) {
-        return PushReaction.PUSH_ONLY;
-     }
-
-     private Item getCarDrop(int num) {
- 		Random generator = new Random();
- 			int rand = generator.nextInt(BOONBOOM_CAR.size());
- 			return BOONBOOM_CAR.get(rand);
-
- 	}
+public class BoonboomCarProgrammer extends BaseEntityBlock {
+	public static final MapCodec<BoonboomCarProgrammer> CODEC = simpleCodec(BoonboomCarProgrammer::new);
+	public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+	private static final VoxelShape SHAPE = Block.box(1.0D, 0.0D, 2.0D, 16.0D, 16.0D, 16.0D);
 
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
-
-		if (!level.isClientSide()) {
-			if (player.getItemInHand(hand).getItem() == BoonboomgerItems.BOONBOOM_TRAILER.get()) {
-				process(player, level, pos, hand, getCarDrop(0));
-				return ItemInteractionResult.SUCCESS;
-			}
-			else if (player.getItemInHand(hand).getItem() == BoonboomgerItems.CHAMPION_CARRIER.get()) {
-				process(player, level, pos, hand, BoonboomgerItems.CHAMPION_CARRIER_OFF.get());
-				process(player, level, pos, hand, BoonboomgerItems.CHAMPION_CHANGER.get());
-				return ItemInteractionResult.SUCCESS;
-			}
-		}
-		return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+	protected VoxelShape getShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext) {
+		return SHAPE;
 	}
 
+	public BoonboomCarProgrammer(BlockBehaviour.Properties properties) {
+		super(properties);
+		this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
+	}
 
+	@Override
+	protected MapCodec<? extends BaseEntityBlock> codec() {
+		return CODEC;
+	}
+
+	@Override
+	public @Nullable BlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState) {
+		return new BoonboomCarProgrammerEntity(blockPos, blockState);
+	}
+
+	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> p_53681_) {
+		p_53681_.add(FACING);
+	}
+
+	public BlockState getStateForPlacement(BlockPlaceContext p_53679_) {
+		return this.defaultBlockState().setValue(FACING, p_53679_.getHorizontalDirection().getOpposite());
+	}
+
+	public PushReaction getPistonPushReaction(BlockState p_53683_) {
+		return PushReaction.PUSH_ONLY;
+	}
+
+	public BlockState rotate(BlockState p_48722_, Rotation p_48723_) {
+		return p_48722_.setValue(FACING, p_48723_.rotate(p_48722_.getValue(FACING)));
+	}
+
+	public static boolean isShapeFullBlock(VoxelShape p_49917_) {
+		return false;
+	}
+
+	@Override
+	protected RenderShape getRenderShape(BlockState state) {
+		return RenderShape.MODEL;
+	}
 
 	public BoonboomCarProgrammer AddToTabList(List<Block> TabList) {
 		TabList.add(this);
 		return this;
 	}
 
+	@Override
+	public void onRemove(BlockState pState, Level pLevel, BlockPos pPos, BlockState pNewState, boolean pIsMoving) {
+		if (!pState.is(pNewState.getBlock())) {
+			BlockEntity blockEntity = pLevel.getBlockEntity(pPos);
+			if (blockEntity instanceof BoonboomCarProgrammerEntity boonboomCarProgrammerEntity) {
+				for (int i = 0; i < boonboomCarProgrammerEntity.getContainerSize(); i++) {
+					net.minecraft.world.Containers.dropItemStack(pLevel, pPos.getX(), pPos.getY(), pPos.getZ(),
+							boonboomCarProgrammerEntity.getItem(i));
+				}
+			}
+		}
+
+		super.onRemove(pState, pLevel, pPos, pNewState, pIsMoving);
+	}
+
+	@Override
+	protected @NotNull ItemInteractionResult useItemOn(@NotNull ItemStack pStack, @NotNull BlockState pState, Level pLevel, @NotNull BlockPos pPos,
+													   @NotNull Player pPlayer, @NotNull InteractionHand pHand, @NotNull BlockHitResult pHitResult) {
+		if (!pLevel.isClientSide()) {
+			BlockEntity entity = pLevel.getBlockEntity(pPos);
+			if (pPlayer.getItemInHand(pHand).getItem() == BoonboomgerItems.CHAMPION_CARRIER.get()) {
+				process(pPlayer, pLevel, pPos, pHand, BoonboomgerItems.CHAMPION_CARRIER_OFF.get());
+				process(pPlayer, pLevel, pPos, pHand, BoonboomgerItems.CHAMPION_CHANGER.get());
+				return ItemInteractionResult.SUCCESS;
+			}
+			else if (entity instanceof BoonboomCarProgrammerEntity boonboomCarProgrammerEntity) {
+				pPlayer.openMenu(boonboomCarProgrammerEntity, pPos);
+			} else {
+				throw new IllegalStateException("Our Container provider is missing!");
+			}
+		}
+		return ItemInteractionResult.sidedSuccess(pLevel.isClientSide());
+	}
+
+	@Override
+	public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> blockEntityType) {
+		if (level.isClientSide()) {
+			return null;
+		}
+
+		return createTickerHelper(blockEntityType, ModBlockEntities.BOONBOOM_CAR_PROGRAMMER_BE.get(),
+				BoonboomCarProgrammerEntity::tick);
+	}
+
+	@Override
+	protected boolean propagatesSkylightDown(BlockState pState, BlockGetter pReader, BlockPos pPos) {
+		return true;
+	}
+
+	@Override
+	protected float getShadeBrightness(BlockState pState, BlockGetter pLevel, BlockPos pPos) {
+		return 1.0F;
+	}
+
+	public void process(Player player, Level world, BlockPos pos, InteractionHand hand, Item... items) {
+		// world.playSound((double)pos.getX() + 0.5D, (double)pos.getY(), (double)pos.getZ() + 0.5D, SoundEvents.BLOCK_NOTE_BELL, SoundCategory.BLOCKS, 1.0F, 1.0F, false);
+		for(Item item : items) player.drop(new ItemStack(item), false);
+		player.getItemInHand(hand).shrink(1);
+	}
 }

@@ -1,0 +1,18 @@
+{
+  "type": "supersentaicraft:boonboom_car_programmer",
+  "primary_input": {
+    "item": "supersentaicraft:boonboom_trailer"
+  },
+  "optional_input": {
+    "item": "supersentaicraft:boonboom_offroad"
+  },
+  "outputs": [
+    {
+      "result": {
+        "count": 1,
+        "id": "supersentaicraft:boonboom_offroad_ghost"
+      },
+      "weight": 1
+    }
+  ]
+}

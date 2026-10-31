@@ -1,4 +1,4 @@
-package com.liasdan.supersentaicraft.blocks;
+package com.liasdan.supersentaicraft.blocks.base_blocks;
 
 
 import java.util.List;

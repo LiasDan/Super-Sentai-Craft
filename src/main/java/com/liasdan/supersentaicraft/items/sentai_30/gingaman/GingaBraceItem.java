@@ -24,14 +24,14 @@ public class GingaBraceItem extends RangerChangerItem{
 	public GingaBraceItem (Holder<ArmorMaterial> material, String rider, DeferredItem<Item> baseFormItem, DeferredItem<Item> head, DeferredItem<Item>torso, DeferredItem<Item> legs, Properties properties)
 	{
 		super(material, rider, baseFormItem, head, torso, legs, properties);
-		Has_basic_belt_info=false;
+		hasBasicBeltInfo=false;
 	}
 
 	@Override
 	public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
 
-		Item formItem = this.get_Form_Item(stack, 1);
-		Item formItem2 = this.get_Form_Item(stack, 2);
+		Item formItem = this.getFormItem(stack, 1);
+		Item formItem2 = this.getFormItem(stack, 2);
 
 		if (formItem2== OtherItems.BLANK_FORM.get()) tooltipComponents.add(Component.literal("Ranger: " + Component.translatable(formItem.toString() + ".form").getString()));
 		else {
@@ -42,9 +42,9 @@ public class GingaBraceItem extends RangerChangerItem{
 	}
 	
 	@Override
-	public String GET_TEXT(ItemStack itemstack, EquipmentSlot equipmentSlot, LivingEntity rider, String rangerName)
+	public String getText(ItemStack itemstack, EquipmentSlot equipmentSlot, LivingEntity rider, String rangerName)
 	{
-		String belt = ((RangerChangerItem)itemstack.getItem()).BELT_TEXT;
+		String belt = ((RangerChangerItem)itemstack.getItem()).beltText;
 		
 		boolean fly = !rider.onGround();
 		
@@ -53,40 +53,40 @@ public class GingaBraceItem extends RangerChangerItem{
 				return "belts/ginga_brace";
 			}
 			else {
-				if (get_Form_Item(itemstack, 2).getFormName(fly) == "_beast_armor_shine") {
+				if (getFormItem(itemstack, 2).getFormName(fly) == "_beast_armor_shine") {
 					if (rider.getMainHandItem().getItem() == GingamanItems.SEIJUUKEN.get() |
 							rider.getOffhandItem().getItem() == GingamanItems.SEIJUUKEN.get()) {
-						belt = get_Form_Item(itemstack, 2).getBeltTex() + "_empty";
-					} else if (((RangerChangerItem) itemstack.getItem()).BELT_TEXT == null) {
-						belt = get_Form_Item(itemstack, 2).getBeltTex();
+						belt = getFormItem(itemstack, 2).getBeltTex() + "_empty";
+					} else if (((RangerChangerItem) itemstack.getItem()).beltText == null) {
+						belt = getFormItem(itemstack, 2).getBeltTex();
 					}
 				} else {
 					if (rider.getMainHandItem().getItem() == GingamanItems.SEIJUUKEN.get() |
 							rider.getOffhandItem().getItem() == GingamanItems.SEIJUUKEN.get()) {
-						belt = get_Form_Item(itemstack, 1).getBeltTex() + "_empty";
-					} else if (((RangerChangerItem) itemstack.getItem()).BELT_TEXT == null) {
-						belt = get_Form_Item(itemstack, 1).getBeltTex();
+						belt = getFormItem(itemstack, 1).getBeltTex() + "_empty";
+					} else if (((RangerChangerItem) itemstack.getItem()).beltText == null) {
+						belt = getFormItem(itemstack, 1).getBeltTex();
 					}
 				}
 			}
 			return "belts/"+belt;
 		}
-		else if (equipmentSlot == EquipmentSlot.HEAD) return rangerName+get_Form_Item(itemstack,2).getFormName(fly);
+		else if (equipmentSlot == EquipmentSlot.HEAD) return rangerName+getFormItem(itemstack,2).getFormName(fly);
 
-		else return rangerName+get_Form_Item(itemstack,1).getFormName(fly);
+		else return rangerName+getFormItem(itemstack,1).getFormName(fly);
 	}
 
 	public ResourceLocation getModelResource(ItemStack itemstack, RangerArmorItem animatable, EquipmentSlot slot, LivingEntity rider) {
 		int num = 1;
 		if (slot == EquipmentSlot.HEAD)num=2;
 
-		return ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "geo/"+get_Form_Item(itemstack, num).get_Model(this.Rider));
+		return ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "geo/" +getFormItem(itemstack, num).getModel(this.riderName));
 	}
 
 	@Override
 	public ResourceLocation getBeltModelResource(ItemStack itemstack, RangerArmorItem animatable, EquipmentSlot slot, LivingEntity rider) {
 		if (!isTransformed(rider)) return ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "geo/left_brace.geo.json");
-		return ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "geo/"+get_Form_Item(itemstack, 1).getBeltModel());
+		return ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, getFormItem(itemstack, 1).getBeltModel());
 	}
 	
 	public  boolean getPartsForSlot(ItemStack itemBySlot, EquipmentSlot currentSlot, String  part) {

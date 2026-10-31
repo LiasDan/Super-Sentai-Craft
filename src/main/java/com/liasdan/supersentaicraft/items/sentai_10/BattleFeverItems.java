@@ -22,7 +22,7 @@ public class BattleFeverItems {
     		() -> new BaseItem(new Item.Properties()).AddToTabList(RangerTabs.BATTLE_FEVER));
 
 	public static final DeferredItem<Item> JAPAN_BADGE_ORIGINAL = ITEMS.register("japan_badge_original",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_original","battle_japan","battle_japan_belt_o",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_original","battle_japan","battle_japan_belt_o",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false),
@@ -38,7 +38,7 @@ public class BattleFeverItems {
 	);
 
 	public static final DeferredItem<Item> JAPAN_BADGE = ITEMS.register("japan_badge",
-            () -> new RangerFormChangeItem(new Item.Properties(),0,"","battle_japan","battle_japan_belt",
+            () -> new RangerFormChangeItem(new Item.Properties(),"","battle_japan","battle_japan_belt",
             		new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false),
@@ -53,7 +53,7 @@ public class BattleFeverItems {
 			}.addSwitchForm(JAPAN_BADGE_ORIGINAL.get()).AddToTabList(RangerTabs.BATTLE_FEVER));
 
 	public static final DeferredItem<Item> COSSACK_BADGE_ORIGINAL = ITEMS.register("cossack_badge_original",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_original","battle_cossack","battle_cossack_belt_o",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_original","battle_cossack","battle_cossack_belt_o",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false))
@@ -68,7 +68,7 @@ public class BattleFeverItems {
 	);
 
 	public static final DeferredItem<Item> COSSACK_BADGE = ITEMS.register("cossack_badge",
-            () -> new RangerFormChangeItem(new Item.Properties(),0,"","battle_cossack","battle_cossack_belt",
+            () -> new RangerFormChangeItem(new Item.Properties(),"","battle_cossack","battle_cossack_belt",
             		new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 3,true,false),
             		new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false))
@@ -82,7 +82,7 @@ public class BattleFeverItems {
 			}.addSwitchForm(COSSACK_BADGE_ORIGINAL.get()).AddToTabList(RangerTabs.BATTLE_FEVER));
 
 	public static final DeferredItem<Item> FRANCE_BADGE_EARLY = ITEMS.register("france_badge_early",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_early","battle_france","battle_france_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_early","battle_france","battle_france_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false),
@@ -98,7 +98,7 @@ public class BattleFeverItems {
 	);
 
 	public static final DeferredItem<Item> FRANCE_BADGE_ORIGINAL = ITEMS.register("france_badge_original",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_original","battle_france","battle_france_belt_o",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_original","battle_france","battle_france_belt_o",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false),
@@ -113,7 +113,7 @@ public class BattleFeverItems {
 			}.addNeedForm(FRANCE_BADGE_EARLY.get(),1).addAlternative(FRANCE_BADGE_EARLY.get()));
 
 	public static final DeferredItem<Item> FRANCE_BADGE = ITEMS.register("france_badge",
-            () -> new RangerFormChangeItem(new Item.Properties(),0,"","battle_france","battle_france_belt",
+            () -> new RangerFormChangeItem(new Item.Properties(),"","battle_france","battle_france_belt",
             		new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false),
@@ -128,7 +128,7 @@ public class BattleFeverItems {
 			}.addNeedForm(FRANCE_BADGE_ORIGINAL.get(),1).addAlternative(FRANCE_BADGE_ORIGINAL.get()).AddToTabList(RangerTabs.BATTLE_FEVER));
 
 	public static final DeferredItem<Item> KENYA_BADGE_ORIGINAL = ITEMS.register("kenya_badge_original",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_original","battle_kenya","battle_kenya_belt_o",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_original","battle_kenya","battle_kenya_belt_o",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 3,true,false),
@@ -147,7 +147,7 @@ public class BattleFeverItems {
 	);
 
 	public static final DeferredItem<Item> KENYA_BADGE = ITEMS.register("kenya_badge",
-            () -> new RangerFormChangeItem(new Item.Properties(),0,"","battle_kenya","battle_kenya_belt",
+            () -> new RangerFormChangeItem(new Item.Properties(),"","battle_kenya","battle_kenya_belt",
             		new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 3,true,false),
@@ -165,7 +165,7 @@ public class BattleFeverItems {
 			}.addSwitchForm(KENYA_BADGE_ORIGINAL.get()).AddToTabList(RangerTabs.BATTLE_FEVER));
 
 	public static final DeferredItem<Item> AMERICA_BADGE_ORIGINAL = ITEMS.register("america_badge_original",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_original","miss_america","miss_america_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_original","miss_america","miss_america_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false),
@@ -181,7 +181,7 @@ public class BattleFeverItems {
 	);
 
 	public static final DeferredItem<Item> AMERICA_BADGE = ITEMS.register("america_badge",
-            () -> new RangerFormChangeItem(new Item.Properties(),0,"","miss_america","miss_america_belt",
+            () -> new RangerFormChangeItem(new Item.Properties(),"","miss_america","miss_america_belt",
             		new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false),
@@ -228,7 +228,7 @@ public class BattleFeverItems {
 			() -> new BaseThrowableItem(Tiers.DIAMOND, 4, -2.4F, new Item.Properties()).AddToTabList(RangerTabs.BATTLE_FEVER).ChangeRepairItem(BATTLE_FEVER_LOGO.get()));
 
 	public static final DeferredItem<Item> BATTLE_FEVER_ROBO = ITEMS.register("battle_fever_robo",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","battle_fever_robo", "blank",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","battle_fever_robo", "blank",
 					new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 4,true,false),
@@ -244,7 +244,7 @@ public class BattleFeverItems {
 
 	public static final DeferredItem<Item> BATTLE_FEVER_ROBO_HELMET = ITEMS.register("battle_fever_robo_head",
 			() -> new MechaGattaiItem(ArmorMaterials.NETHERITE,"battle_fever_robo",BATTLE_FEVER_ROBO,BATTLE_FEVER_ROBO_CHESTPLATE,BATTLE_FEVER_ROBO_LEGGINGS,BATTLE_FEVER_ROBO_BOOTS, new Item.Properties())
-					.Add_Extra_Base_Form_Items(OtherItems.BLANK_FORM).AddToTabList(RangerTabs.BATTLE_FEVER).ChangeRepairItem(OtherItems.MECHA_GEAR.get()));
+					.addExtraBaseFormItems(OtherItems.BLANK_FORM).AddToTabList(RangerTabs.BATTLE_FEVER).ChangeRepairItem(OtherItems.MECHA_GEAR.get()));
 
 	public static final DeferredItem<SwordItem> DENKOUKEN = ITEMS.register("denkouken",
 			() -> new BaseSwordItem(Tiers.NETHERITE, 30, -2.4F, new Item.Properties()).AddToTabList(RangerTabs.BATTLE_FEVER).ChangeRepairItem(OtherItems.MECHA_GEAR.get()));

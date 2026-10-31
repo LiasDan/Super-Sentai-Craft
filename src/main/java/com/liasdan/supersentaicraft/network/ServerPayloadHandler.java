@@ -1,23 +1,10 @@
 package com.liasdan.supersentaicraft.network;
 
-import com.liasdan.supersentaicraft.SuperSentaiCraftCore;
+import com.liasdan.supersentaicraft.abilities.AbilityUtil;
 import com.liasdan.supersentaicraft.items.others.RangerChangerItem;
-import com.liasdan.supersentaicraft.items.others.RangerFormChangeItem;
 import com.liasdan.supersentaicraft.network.payload.*;
-import com.liasdan.supersentaicraft.world.attribute.AttributeRegistry;
-import com.zigythebird.playeranim.animation.PlayerAnimResources;
-import com.zigythebird.playeranim.animation.PlayerAnimationController;
-import com.zigythebird.playeranim.api.PlayerAnimationAccess;
-import com.zigythebird.playeranimcore.animation.Animation;
-import com.zigythebird.playeranimcore.animation.layered.modifier.AbstractFadeModifier;
-import com.zigythebird.playeranimcore.easing.EasingType;
-import net.minecraft.client.Minecraft;
-import net.minecraft.resources.ResourceLocation;
+import com.liasdan.supersentaicraft.world.attribute.Attributes;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.tags.ItemTags;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -25,36 +12,72 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
+import java.util.Objects;
 import java.util.UUID;
 
-import static com.liasdan.supersentaicraft.SuperSentaiCraftCore.MODID;
-import static com.liasdan.supersentaicraft.items.others.RangerChangerItem.get_Form_Item;
+import static com.liasdan.supersentaicraft.attachments.AttachmentTypes.*;
 import static com.liasdan.supersentaicraft.util.AnimationUtil.canPose;
 import static com.liasdan.supersentaicraft.util.AnimationUtil.stopPosing;
-import static com.zigythebird.playeranim.PlayerAnimLibMod.ANIMATION_LAYER_ID;
 
 public class ServerPayloadHandler {
 
     public static void handleAbilityKeyPress(final AbilityKeyPayload data, final IPayloadContext context) {
-        handleAbilityKeyPress((ServerPlayer)context.player());
+        Player player = context.player();
+
+        if (player.isSpectator()) {
+            return;
+        }
+
+        switch (data.key()) {
+            case 1:
+                Objects.requireNonNull(player.getAttribute(Attributes.HELD_ABILITY_KEY_ONE)).setBaseValue(1);
+                break;
+            case 2:
+                Objects.requireNonNull(player.getAttribute(Attributes.HELD_ABILITY_KEY_TWO)).setBaseValue(1);
+                break;
+            case 3:
+                Objects.requireNonNull(player.getAttribute(Attributes.HELD_ABILITY_KEY_ONE)).setBaseValue(0);
+                return;
+            case 4:
+                Objects.requireNonNull(player.getAttribute(Attributes.HELD_ABILITY_KEY_TWO)).setBaseValue(0);
+                return;
+        }
+
+        boolean costMeter = (!player.isCreative())
+                && (!(player.getItemBySlot(EquipmentSlot.FEET).getItem() instanceof RangerChangerItem driverItem)
+                || !driverItem.isTransformed(player));
+
+        if (!player.level().isClientSide() && player.getData(USED_ABILITY).isEmpty() && player.getData(ABILITY_COOLDOWN) < 1
+                && (player.getAttribute(Attributes.ABILITY_METER).getValue() > 0) || !costMeter) {
+            var abilityList = AbilityUtil.getAbility(player, data.key());
+            if (!abilityList.isEmpty()) {
+                String ability = abilityList.getFirst().toLowerCase().substring(1);
+                AbilityUtil.calculateAbility(player, ability);
+            }
+        }
     }
 
     public static void handlePoseKeyPress(final PoseKeyPayload data, final IPayloadContext context) {
-        //TODO add gamerule for allow particles, sounds, and cooldown length
-        if (context.player().getAttribute(AttributeRegistry.POSING).getValue() == 1) {
-            context.player().getAttribute(AttributeRegistry.POSING).setBaseValue(0);
-            stopPosing(context.player());
+        Player rider = context.player();
+        if (rider.getData(IS_POSING)) {
+            rider.setData(IS_POSING, false);
+            stopPosing(rider);
         } else {
-            if (canPose(context.player())){
-                context.player().getAttribute(AttributeRegistry.POSING).setBaseValue(1);
-                PacketDistributor.sendToAllPlayers(new StartPosePayload(0, context.player().getStringUUID()));
+            if (canPose(rider) && !(rider.walkAnimation.isMoving()) && !(Math.abs(rider.getX() - rider.xOld) > 0.05 || Math.abs(rider.getZ() - rider.zOld) > 0.05)) {
+                rider.setData(IS_POSING, true);
+                if (Objects.requireNonNull(rider.getAttribute(Attributes.POSE_MODEL_MODIFIER)).getValue() < 1) {
+                    Objects.requireNonNull(rider.getAttribute(Attributes.POSE_MODEL_MODIFIER)).setBaseValue(1);
+                } else {
+                    Objects.requireNonNull(rider.getAttribute(Attributes.POSE_MODEL_MODIFIER)).setBaseValue(0);
+                }
+                PacketDistributor.sendToAllPlayers(new StartPosePayload("", rider.getStringUUID()));
             }
         }
     }
 
     public static void handleAttributeChange(final AttributeChangePayload data, final IPayloadContext context) {
-        if (context.player().level().getPlayerByUUID(UUID.fromString(data.id())) instanceof LivingEntity entity) {
-            if (entity instanceof Player&context.player().getStringUUID().equals(data.id())) {
+        if (context.player().level().getPlayerByUUID(UUID.fromString(data.id())) != null) {
+            if (context.player().getStringUUID().equals(data.id())) {
                 PacketDistributor.sendToAllPlayers(new AttributeChangeClientPayload(data.id(), data.attributeName(), data.valueChange()));
             }
         }
@@ -63,13 +86,9 @@ public class ServerPayloadHandler {
     public static void handleClimbing(final ClimbCollisionPayload data, final IPayloadContext context) {
         if (context.player().level().getPlayerByUUID(UUID.fromString(data.id())) instanceof LivingEntity entity) {
             Vec3 initialVec = entity.getDeltaMovement();
-            Vec3 climbVec = new Vec3(initialVec.x, 0.1D * (entity.getAttribute(AttributeRegistry.CLIMBING).getValue()), initialVec.z);
+            Vec3 climbVec = new Vec3(initialVec.x, 0.1D * (entity.getAttribute(Attributes.CLIMBING).getValue()), initialVec.z);
             entity.setDeltaMovement(climbVec.scale(0.97D));
             entity.hurtMarked = true;
         }
-    }
-
-    private static void handleAbilityKeyPress(ServerPlayer player) {
-        if (player.getItemBySlot(EquipmentSlot.FEET).getItem() instanceof RangerChangerItem belt) RangerChangerItem.setUseAbility(player.getItemBySlot(EquipmentSlot.FEET));
     }
 }

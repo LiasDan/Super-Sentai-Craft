@@ -18,9 +18,9 @@ public class OhgerCaliburItem extends RangerChangerItem {
 	}
 	
 	@Override
-	public String GET_TEXT(ItemStack itemstack, EquipmentSlot equipmentSlot, LivingEntity rider, String rangerName)
+	public String getText(ItemStack itemstack, EquipmentSlot equipmentSlot, LivingEntity rider, String rangerName)
 	{
-		String belt = ((RangerChangerItem)itemstack.getItem()).BELT_TEXT;
+		String belt = ((RangerChangerItem)itemstack.getItem()).beltText;
 		
 		boolean fly = !rider.onGround();
 		
@@ -32,13 +32,13 @@ public class OhgerCaliburItem extends RangerChangerItem {
 				if (rider.getMainHandItem().getItem() == KingOhgerItems.OHGER_CALIBUR.get() |
 						rider.getMainHandItem().getItem() == KingOhgerItems.KINGS_WEAPON_NAGINATA.get() |
 						rider.getMainHandItem().getItem() == KingOhgerItems.KINGS_WEAPON_SCYTHE.get()) {
-					belt = get_Form_Item(itemstack, 1).getBeltTex() + "_empty";
-				} else if (((RangerChangerItem) itemstack.getItem()).BELT_TEXT == null) {
-					belt = get_Form_Item(itemstack, 1).getBeltTex();
+					belt = getFormItem(itemstack, 1).getBeltTex() + "_empty";
+				} else if (((RangerChangerItem) itemstack.getItem()).beltText == null) {
+					belt = getFormItem(itemstack, 1).getBeltTex();
 				}
 				return "belts/" + belt;
 			}
 		}
-		else return rangerName+get_Form_Item(itemstack,1).getFormName(fly);
+		else return rangerName+getFormItem(itemstack,1).getFormName(fly);
 	}
 }

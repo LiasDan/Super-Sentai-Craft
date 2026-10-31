@@ -20,17 +20,17 @@ public class GavanInfinityItems {
 //    		() -> new BaseItem(new Item.Properties()).AddToTabList(RangerTabs.SUN_VULCAN));
 
 	public static final DeferredItem<Item> GEKIDO_EMORGEAR = ITEMS.register("gekido_emorgear",
-            () -> new RangerFormChangeItem(new Item.Properties(),0,"","gavan_infinity","blank",
+            () -> new RangerFormChangeItem(new Item.Properties(),"","gavan_infinity","blank",
             		new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false)).AddToTabList(RangerTabs.GAVAN_INFINITY));
 
 	public static final DeferredItem<Item> HISOO_EMORGEAR = ITEMS.register("hisoo_emorgear",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","gavan_bushido","blank",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","gavan_bushido","blank",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false)).AddToTabList(RangerTabs.GAVAN_INFINITY));
 
 	public static final DeferredItem<Item> KANKI_EMORGEAR = ITEMS.register("kanki_emorgear",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","gavan_luminous","blank",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","gavan_luminous","blank",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false)).AddToTabList(RangerTabs.GAVAN_INFINITY));
 

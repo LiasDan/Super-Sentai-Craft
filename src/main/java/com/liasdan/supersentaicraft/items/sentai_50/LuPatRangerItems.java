@@ -39,34 +39,34 @@ public class LuPatRangerItems {
     		() -> new BaseItem(new Item.Properties()).AddToTabList(RangerTabs.LUPATRANGER));
 
 	public static final DeferredItem<Item> RED_DIAL_FIGHTER = ITEMS.register("red_dial_fighter",
-            () -> new VSVehicleItem(new Item.Properties(),0,"","lupin_red","lupinranger_belt",
+            () -> new VSVehicleItem(new Item.Properties(),"","lupin_red","lupinranger_belt",
             		new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false),
             		new MobEffectInstance(EffectCore.SHOTBOOST, 40, 2,true,false))
-					.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).HasCape().AddToTabList(RangerTabs.LUPATRANGER));
+					.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).hasCape().AddToTabList(RangerTabs.LUPATRANGER));
 
 	public static final DeferredItem<Item> BLUE_DIAL_FIGHTER = ITEMS.register("blue_dial_fighter",
-			() -> new VSVehicleItem(new Item.Properties(),0,"","lupin_blue","lupinranger_belt",
+			() -> new VSVehicleItem(new Item.Properties(),"","lupin_blue","lupinranger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false),
 					new MobEffectInstance(EffectCore.SHOTBOOST, 40, 2,true,false))
-					.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).HasCape().AddToTabList(RangerTabs.LUPATRANGER));
+					.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).hasCape().AddToTabList(RangerTabs.LUPATRANGER));
 
 	public static final DeferredItem<Item> YELLOW_DIAL_FIGHTER = ITEMS.register("yellow_dial_fighter",
-			() -> new VSVehicleItem(new Item.Properties(),0,"","lupin_yellow","lupinranger_belt",
+			() -> new VSVehicleItem(new Item.Properties(),"","lupin_yellow","lupinranger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false),
 					new MobEffectInstance(EffectCore.SHOTBOOST, 40, 2,true,false))
-					.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).HasCape().AddToTabList(RangerTabs.LUPATRANGER));
+					.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).hasCape().AddToTabList(RangerTabs.LUPATRANGER));
 
 	public static final DeferredItem<Item> TRIGGER_MACHINE_ICHIGOU = ITEMS.register("ichigou_trigger_machine",
-			() -> new VSVehicleItem(new Item.Properties(),0,"","patren_1gou","patren_1gou_belt",
+			() -> new VSVehicleItem(new Item.Properties(),"","patren_1gou","patren_1gou_belt",
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false),
@@ -75,7 +75,7 @@ public class LuPatRangerItems {
 					.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).AddToTabList(RangerTabs.LUPATRANGER));
 
 	public static final DeferredItem<Item> TRIGGER_MACHINE_NIGOU = ITEMS.register("nigou_trigger_machine",
-			() -> new VSVehicleItem(new Item.Properties(),0,"","patren_2gou","patren_2gou_belt",
+			() -> new VSVehicleItem(new Item.Properties(),"","patren_2gou","patren_2gou_belt",
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false),
@@ -84,7 +84,7 @@ public class LuPatRangerItems {
 					.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).AddToTabList(RangerTabs.LUPATRANGER));
 
 	public static final DeferredItem<Item> TRIGGER_MACHINE_SANGOU = ITEMS.register("sangou_trigger_machine",
-			() -> new VSVehicleItem(new Item.Properties(),0,"","patren_3gou","patren_3gou_belt",
+			() -> new VSVehicleItem(new Item.Properties(),"","patren_3gou","patren_3gou_belt",
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false),
@@ -93,7 +93,7 @@ public class LuPatRangerItems {
 					.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).AddToTabList(RangerTabs.LUPATRANGER));
 
 	public static final DeferredItem<Item> X_TRAIN_SILVER = ITEMS.register("silver_x_train",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","lupin_x","lupin_x_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","lupin_x","lupin_x_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 3,true,false),
@@ -101,65 +101,65 @@ public class LuPatRangerItems {
 					new MobEffectInstance(EffectCore.SHOTBOOST, 40, 3,true,false)).AddToTabList(RangerTabs.LUPATRANGER));
 
 	public static final DeferredItem<Item> X_TRAIN_GOLD_LUPAT = ITEMS.register("gold_x_train_lupat",
-			() -> new VSVehicleItem(new Item.Properties(),0,"lupat_gold","lupin_red","blank",
+			() -> new VSVehicleItem(new Item.Properties(),"lupat_gold","lupin_red","blank",
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 3,true,false))
-					.ChangeSlot(2).BackToBase().AddCompatibilityList(LUPAT));
+					.changeSlot(2).resetFormToBase().addCompatibilityList(LUPAT));
 
 	public static final DeferredItem<Item> X_TRAIN_GOLD = ITEMS.register("gold_x_train",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","lupin_x","lupinranger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","lupin_x","lupinranger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 1,true,false),
 					new MobEffectInstance(EffectCore.SHOTBOOST, 40, 3,true,false))
-					.addAlternative(X_TRAIN_GOLD_LUPAT.get()).ChangeRangerName("patren_x").AddToTabList(RangerTabs.LUPATRANGER));
+					.addAlternative(X_TRAIN_GOLD_LUPAT.get()).changeRiderName("patren_x").AddToTabList(RangerTabs.LUPATRANGER));
 
 	public static final DeferredItem<Item> GOOD_STRIKER = ITEMS.register("good_striker",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_ugou","patren_1gou","patren_1gou_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_ugou","patren_1gou","patren_1gou_belt",
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 1,true,false),
 					new MobEffectInstance(EffectCore.SHOTBOOST, 40, 3,true,false))
-					.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).AddCompatibilityList(PATRANGER).ChangeRangerName("patren").AddToTabList(RangerTabs.LUPATRANGER));
+					.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).addCompatibilityList(PATRANGER).changeRiderName("patren").AddToTabList(RangerTabs.LUPATRANGER));
 
 	public static final DeferredItem<Item> JACKPOT_STRIKER = ITEMS.register("jackpot_striker",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_tricolor","lupin_red","lupinranger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_tricolor","lupin_red","lupinranger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 3,true,false),
 					new MobEffectInstance(EffectCore.SHOTBOOST, 40, 3,true,false))
-					.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).AddCompatibilityList(LUPINRANGER).ChangeRangerName("lupin").HasCape().AddToTabList(RangerTabs.LUPATRANGER));
+					.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).addCompatibilityList(LUPINRANGER).changeRiderName("lupin").hasCape().AddToTabList(RangerTabs.LUPATRANGER));
 
 	public static final DeferredItem<Item> SCISSOR_DIAL_FIGHTER = ITEMS.register("scissor_dial_fighter",
-			() -> new VSVehicleItem(new Item.Properties(),0,"lupat_scissor","lupin_red","blank",
+			() -> new VSVehicleItem(new Item.Properties(),"lupat_scissor","lupin_red","blank",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 2,true,false))
-					.ChangeSlot(2).BackToBase().ChangeModel("rangerwing.geo.json").AddCompatibilityList(LUPAT).AddToTabList(RangerTabs.LUPATRANGER));
+					.changeSlot(2).resetFormToBase().changeModel("rangerwing.geo.json").addCompatibilityList(LUPAT).AddToTabList(RangerTabs.LUPATRANGER));
 
 	public static final DeferredItem<Item> MAGIC_DIAL_FIGHTER = ITEMS.register("magic_dial_fighter",
-			() -> new VSVehicleItem(new Item.Properties(),0,"lupat_magic","lupin_red","blank",
+			() -> new VSVehicleItem(new Item.Properties(),"lupat_magic","lupin_red","blank",
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false),
 					new MobEffectInstance(EffectCore.EXPLOSIONSHOT, 40, 0,true,false))
-					.ChangeSlot(2).BackToBase().AddCompatibilityList(LUPAT).AddToTabList(RangerTabs.LUPATRANGER));
+					.changeSlot(2).resetFormToBase().addCompatibilityList(LUPAT).AddToTabList(RangerTabs.LUPATRANGER));
 
 	public static final DeferredItem<Item> TRIGGER_MACHINE_CRANE = ITEMS.register("crane_trigger_machine",
-			() -> new VSVehicleItem(new Item.Properties(),0,"lupat_crane","lupin_red","blank",
+			() -> new VSVehicleItem(new Item.Properties(),"lupat_crane","lupin_red","blank",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 2,true,false))
-					.ChangeSlot(2).BackToBase().AddCompatibilityList(LUPAT).AddToTabList(RangerTabs.LUPATRANGER));
+					.changeSlot(2).resetFormToBase().addCompatibilityList(LUPAT).AddToTabList(RangerTabs.LUPATRANGER));
 
 	public static final DeferredItem<Item> TRIGGER_MACHINE_SPLASH = ITEMS.register("splash_trigger_machine",
-			() -> new VSVehicleItem(new Item.Properties(),0,"lupat_splash","lupin_red","blank",
+			() -> new VSVehicleItem(new Item.Properties(),"lupat_splash","lupin_red","blank",
 					new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 0,true,false))
-					.ChangeSlot(2).BackToBase().AddCompatibilityList(LUPAT).AddToTabList(RangerTabs.LUPATRANGER));
+					.changeSlot(2).resetFormToBase().addCompatibilityList(LUPAT).AddToTabList(RangerTabs.LUPATRANGER));
 
 	public static final DeferredItem<Item> VICTORY_STRIKER_X = ITEMS.register("victory_striker_x",
-			() -> new VSVehicleItem(new Item.Properties(),0,"_super","lupin_x","lupinranger_belt",
+			() -> new VSVehicleItem(new Item.Properties(),"_super","lupin_x","lupinranger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 5,true,false),
 					new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 0,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 5,true,false),
@@ -169,10 +169,10 @@ public class LuPatRangerItems {
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false),
 					new MobEffectInstance(EffectCore.SHOTBOOST, 40, 5,true,false),
 					new MobEffectInstance(EffectCore.FLYING, 40, 0,true,false))
-					.ChangeRangerName("patren_x").HasCape());
+					.changeRiderName("patren_x").hasCape());
 
 	public static final DeferredItem<Item> VICTORY_STRIKER = ITEMS.register("victory_striker",
-			() -> new VSVehicleItem(new Item.Properties(),0,"_super","lupin_red","lupinranger_belt",
+			() -> new VSVehicleItem(new Item.Properties(),"_super","lupin_red","lupinranger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 5,true,false),
 					new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 0,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 5,true,false),
@@ -182,10 +182,10 @@ public class LuPatRangerItems {
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false),
 					new MobEffectInstance(EffectCore.SHOTBOOST, 40, 5,true,false),
 					new MobEffectInstance(EffectCore.FLYING, 40, 0,true,false))
-					.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).AddCompatibilityList(LUPINSOUL).addAlternative(VICTORY_STRIKER_X.get()).HasCape().AddToTabList(RangerTabs.LUPATRANGER));
+					.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).addCompatibilityList(LUPINSOUL).addAlternative(VICTORY_STRIKER_X.get()).hasCape().AddToTabList(RangerTabs.LUPATRANGER));
 
 	public static final DeferredItem<Item> SIREN_STRIKER_X = ITEMS.register("siren_striker_x",
-			() -> new VSVehicleItem(new Item.Properties(),0,"_super","lupin_x","lupin_x_belt",
+			() -> new VSVehicleItem(new Item.Properties(),"_super","lupin_x","lupin_x_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 5,true,false),
 					new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 0,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
@@ -195,7 +195,7 @@ public class LuPatRangerItems {
 					new MobEffectInstance(EffectCore.SHOTBOOST, 40, 5,true,false)));
 
 	public static final DeferredItem<Item> SIREN_STRIKER = ITEMS.register("siren_striker",
-			() -> new VSVehicleItem(new Item.Properties(),0,"lupat_siren","patren_1gou","blank",
+			() -> new VSVehicleItem(new Item.Properties(),"lupat_siren","patren_1gou","blank",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 5,true,false),
 					new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 0,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
@@ -203,7 +203,7 @@ public class LuPatRangerItems {
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 5,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false),
 					new MobEffectInstance(EffectCore.SHOTBOOST, 40, 5,true,false))
-					.ChangeSlot(2).BackToBase().AddCompatibilityList(PATRENSOUL).addAlternative(SIREN_STRIKER_X.get()).AddToTabList(RangerTabs.LUPATRANGER));
+					.changeSlot(2).resetFormToBase().addCompatibilityList(PATRENSOUL).addAlternative(SIREN_STRIKER_X.get()).AddToTabList(RangerTabs.LUPATRANGER));
 
 	public static final DeferredItem<Item> UNFINISHED_LUPIN_MAGNUM = ITEMS.register("unfinished_lupin_magnum",
 			() -> new BaseItem(new Item.Properties()).AddToTabList(RangerTabs.LUPATRANGER));
@@ -217,23 +217,23 @@ public class LuPatRangerItems {
     
     public static final DeferredItem<Item> RED_VS_CHANGER = ITEMS.register("red_vs_changer",
     		() -> new VSChangerItem(ArmorMaterials.DIAMOND,"lupin_red",RED_DIAL_FIGHTER,LUPATRANGER_HELMET,LUPATRANGER_CHESTPLATE,LUPATRANGER_LEGGINGS,new Item.Properties())
-    		.Add_Extra_Base_Form_Items(OtherItems.BLANK_FORM).AddToTabList(RangerTabs.LUPATRANGER).ChangeRepairItem(BLANK_STRIKER.get()));
+    		.addExtraBaseFormItems(OtherItems.BLANK_FORM).AddToTabList(RangerTabs.LUPATRANGER).ChangeRepairItem(BLANK_STRIKER.get()));
 	public static final DeferredItem<Item> BLUE_VS_CHANGER = ITEMS.register("blue_vs_changer",
 			() -> new VSChangerItem(ArmorMaterials.DIAMOND,"lupin_blue",BLUE_DIAL_FIGHTER,LUPATRANGER_HELMET,LUPATRANGER_CHESTPLATE,LUPATRANGER_LEGGINGS,new Item.Properties())
-					.Add_Extra_Base_Form_Items(OtherItems.BLANK_FORM).AddToTabList(RangerTabs.LUPATRANGER).ChangeRepairItem(BLANK_STRIKER.get()));
+					.addExtraBaseFormItems(OtherItems.BLANK_FORM).AddToTabList(RangerTabs.LUPATRANGER).ChangeRepairItem(BLANK_STRIKER.get()));
 	public static final DeferredItem<Item> YELLOW_VS_CHANGER = ITEMS.register("yellow_vs_changer",
 			() -> new VSChangerItem(ArmorMaterials.DIAMOND,"lupin_yellow",YELLOW_DIAL_FIGHTER,LUPATRANGER_HELMET,LUPATRANGER_CHESTPLATE,LUPATRANGER_LEGGINGS,new Item.Properties())
-					.Add_Extra_Base_Form_Items(OtherItems.BLANK_FORM).AddToTabList(RangerTabs.LUPATRANGER).ChangeRepairItem(BLANK_STRIKER.get()));
+					.addExtraBaseFormItems(OtherItems.BLANK_FORM).AddToTabList(RangerTabs.LUPATRANGER).ChangeRepairItem(BLANK_STRIKER.get()));
 
 	public static final DeferredItem<Item> ICHIGOU_VS_CHANGER = ITEMS.register("ichigou_vs_changer",
 			() -> new VSChangerItem(ArmorMaterials.DIAMOND,"patren_1gou", TRIGGER_MACHINE_ICHIGOU,LUPATRANGER_HELMET,LUPATRANGER_CHESTPLATE,LUPATRANGER_LEGGINGS,new Item.Properties())
-					.Add_Extra_Base_Form_Items(OtherItems.BLANK_FORM).AddToTabList(RangerTabs.LUPATRANGER).ChangeRepairItem(BLANK_STRIKER.get()));
+					.addExtraBaseFormItems(OtherItems.BLANK_FORM).AddToTabList(RangerTabs.LUPATRANGER).ChangeRepairItem(BLANK_STRIKER.get()));
 	public static final DeferredItem<Item> NIGOU_VS_CHANGER = ITEMS.register("nigou_vs_changer",
 			() -> new VSChangerItem(ArmorMaterials.DIAMOND,"patren_2gou", TRIGGER_MACHINE_NIGOU,LUPATRANGER_HELMET,LUPATRANGER_CHESTPLATE,LUPATRANGER_LEGGINGS,new Item.Properties())
-					.Add_Extra_Base_Form_Items(OtherItems.BLANK_FORM).AddToTabList(RangerTabs.LUPATRANGER).ChangeRepairItem(BLANK_STRIKER.get()));
+					.addExtraBaseFormItems(OtherItems.BLANK_FORM).AddToTabList(RangerTabs.LUPATRANGER).ChangeRepairItem(BLANK_STRIKER.get()));
 	public static final DeferredItem<Item> SANGOU_VS_CHANGER = ITEMS.register("sangou_vs_changer",
 			() -> new VSChangerItem(ArmorMaterials.DIAMOND,"patren_3gou", TRIGGER_MACHINE_SANGOU,LUPATRANGER_HELMET,LUPATRANGER_CHESTPLATE,LUPATRANGER_LEGGINGS,new Item.Properties())
-					.Add_Extra_Base_Form_Items(OtherItems.BLANK_FORM).AddToTabList(RangerTabs.LUPATRANGER).ChangeRepairItem(BLANK_STRIKER.get()));
+					.addExtraBaseFormItems(OtherItems.BLANK_FORM).AddToTabList(RangerTabs.LUPATRANGER).ChangeRepairItem(BLANK_STRIKER.get()));
 
 	public static final DeferredItem<Item> LUPAT_X_CHANGER = ITEMS.register("lupin_x_changer",
 			() -> new RangerChangerItem(ArmorMaterials.DIAMOND,"lupin_x",X_TRAIN_SILVER,LUPATRANGER_HELMET,LUPATRANGER_CHESTPLATE,LUPATRANGER_LEGGINGS,new Item.Properties()).CanChangeTexture().AddToTabList(RangerTabs.LUPATRANGER).ChangeRepairItem(BLANK_STRIKER.get()));

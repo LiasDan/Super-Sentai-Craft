@@ -3,15 +3,23 @@ package com.liasdan.supersentaicraft.items.others;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 import com.google.common.collect.Lists;
 import com.liasdan.supersentaicraft.SuperSentaiCraftCore;
+import com.liasdan.supersentaicraft.client.renderer.armor.render_layer.render_layer_info.RenderLayerInfo;
+import com.liasdan.supersentaicraft.effect.EffectCore;
 import com.liasdan.supersentaicraft.items.OtherItems;
 
+import com.liasdan.supersentaicraft.world.attribute.Attributes;
+import net.minecraft.core.NonNullList;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -22,277 +30,674 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.cache.GeckoLibCache;
 
+import javax.annotation.Nullable;
+
 public class RangerFormChangeItem extends BaseItem {
+	private String formName;
+	public int slot = 1;
+	public int offhandSlot = 10;
+	public Boolean offhand = false;
 
-	private String FORM_NAME;
-	public int Slot =1;
 	private List<MobEffectInstance> potionEffectList;
-	private int BELT;
-	private List<Item> NEEDITEM = new ArrayList<Item>();
-	protected String RANGER_NAME;
-	protected String OVERRIDE_RANGER_NAME;
-	private String BELT_TEX;
-	private String UPDATED_MODEL;
-	private String UPDATED_BELT;
-	private String UPDATED_ANIMATION;
-	private String FLYING_MODEL;
-	private Boolean FLYING_TEXT = false;
-	public Item SHIFT_ITEM = Items.APPLE;
-	public Item SWITCH_ITEM;
-	protected Boolean RESET_FORM = false;
-	public List<RangerFormChangeItem> alternative = new ArrayList<RangerFormChangeItem>();
+	private List<Item> needItem = new ArrayList<>();
+	protected String riderName;
+	protected String overrideRiderName;
+
+	private String beltTex;
+	private Boolean isGlowing = false;
+	private Boolean isBeltGlowing = false;
+	private Boolean hasStaticWings = false;
+	private String updatedBeltModel;
+	private String updatedModel;
+	private String flyingModel;
+	private Boolean setShowFace = false;
+	private Boolean setShowUnder = false;
+	private Boolean setShowPlayer = false;
+
+	private Boolean useWalk = false;
+	private Boolean useBike = false;
+	private Boolean hasCape = false;
+
+
+	private Boolean A1 = false;
+	private Boolean SD = false;
+
+	private Boolean flyingText = false;
+	public Item shiftItem;
+	public Item switchItem;
+	public Boolean resetForm = false;
+	public Boolean resetToMainForm = false;
+	private Boolean attackForm = false;
+
+	private Boolean isGold = false;
+	private Boolean snowWalk = false;
+
+	public Boolean setToArmorForm = false;
+
+	public List<RangerFormChangeItem> alternative = new ArrayList<>();
+	public RangerFormChangeItem alsoChange1stSlot;
 	public RangerFormChangeItem alsoChange2ndSlot;
-	public String[] compatibilityList= new String[] {""};
-	private Boolean HAS_NEED_ITEM_LIST = false;
-	public List<Item> needItemList;
-	private Boolean IS_GLOWING = false;
-	private Boolean HAS_STATIC_WINGS = false;
-	private Boolean IS_BELT_GLOWING = false;
+	public RangerFormChangeItem alsoChange3rdSlot;
+	public RangerFormChangeItem alsoChange4thSlot;
+	public RangerFormChangeItem alsoChange5thSlot;
 
-	private RangerFormChangeItem NEED_FORM_SLOT_1;
-	private RangerFormChangeItem NEED_FORM_SLOT_2;
-	private RangerFormChangeItem NEED_FORM_SLOT_3;
-	private RangerFormChangeItem NEED_FORM_SLOT_4;
+	public RangerFormChangeItem alsoUpdateOld;
 
-	private Boolean SET_SHOW_FACE = false;
-	private Boolean SET_SHOW_UNDER = false;
+	private Boolean hasIncompatibleForms = false;
+	private List<RangerFormChangeItem> incompatibleForms = new ArrayList<>();
 
-	private Boolean USE_WALK = false;
-	private Boolean HAS_CAPE = false;
+	public String[] compatibilityList = new String[]{""};
+	public List<Item> needItemList = new ArrayList<>();
+
+	private Boolean needBaseForm = false;
+	private RangerFormChangeItem needFormSlot1;
+	private RangerFormChangeItem needFormSlot2;
+	private RangerFormChangeItem needFormSlot3;
+	private RangerFormChangeItem needFormSlot4;
+	private RangerFormChangeItem needFormSlot5;
+
+	private int timeoutDuration = 0;
+	private int lockDuration = 0;
+	private RangerFormChangeItem revertForm;
+
+	private Boolean ignoreBeltText = false;
+
+	private int storeNum = 1;
+
+	private String slotOneAbility = "";
+	private int slotOneAbilityPriority = 0;
+	private String slotTwoAbility = "";
+	private int slotTwoAbilityPriority = 0;
+
+	private String glidingPosition = "";
+	private String flyingPosition = "";
+
+	private String modifiedPosition = "";
+	private String modifiedPositionLayer = "postion_1";
+	private List<String> modifiedPositionConditions;
 
 
-	public RangerFormChangeItem( Properties properties,int belt,String formName,String rangername,String beltTex, MobEffectInstance... effects) {
-		super( properties);
+	private Double formDelay = 30d;
+	private Double henshinTick = 30d;
+
+	public RangerFormChangeItem(Properties properties, String formName, String riderName, String beltTex, MobEffectInstance... effects) {
+		super(properties);
 
 		potionEffectList = Lists.newArrayList(effects);
-		FORM_NAME = formName;
-		BELT_TEX = beltTex;
-		BELT = belt;
-		RANGER_NAME = rangername;
+		this.formName = formName;
+		this.beltTex = beltTex;
+		this.riderName = riderName;
 	}
 
-	public RangerFormChangeItem( Properties properties,int belt,String formName,String rangername, MobEffectInstance... effects) {
-		super( properties);
-
-		potionEffectList = Lists.newArrayList(effects);
-		FORM_NAME = formName;
-		BELT = belt;
-		RANGER_NAME = rangername;
-	}
 
 	public List<MobEffectInstance> getPotionEffectList() {
 		return potionEffectList;
 	}
 
-	public int getBelt() {
-		return BELT;
+	public int getSlot() {
+		return slot;
 	}
 
-	public String getFormName(Boolean isFlaying) {
-		if (isFlaying&FLYING_TEXT) return FORM_NAME+"_wing";
-		else return FORM_NAME;
+	public String getFormName(Boolean isFlying) {
+		return (isFlying & flyingText ? formName + "_wing" : formName);
+	}
+
+	public String getRiderName(String name) {
+		return (overrideRiderName != null ? overrideRiderName : name);
 	}
 
 
 	public String getBeltTex() {
-		return BELT_TEX;
+		return beltTex;
 	}
 
-	public String get_Model(String rangerName) {
-		if (UPDATED_MODEL!=null) return UPDATED_MODEL;
-		else if (HAS_CAPE) return "rangercape.geo.json";
-		ResourceLocation FORM_MODEL = ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "geo/"+getRangerName(rangerName)+FORM_NAME+".geo.json");
-		return (GeckoLibCache.getBakedModels().get(FORM_MODEL)!=null ? getRangerName(rangerName)+FORM_NAME+".geo.json" : (get_Has_Static_Wings() ? "rangerwing.geo.json" : "ranger.geo.json"));
+	public Double getFormDelay() {
+		return formDelay;
+	}
+
+	public Double getHenshinTick() {
+		return henshinTick;
+	}
+
+	public List<RangerFormChangeItem> getAlternative() {
+		return alternative;
+	}
+
+
+	public Boolean getIgnoreOverrideBeltText() {
+		return ignoreBeltText;
 	}
 
 	public String getBeltModel() {
-		if (UPDATED_BELT!=null) return UPDATED_BELT;
-		return "rangerbelt.geo.json";
+		return (updatedBeltModel != null ? "geo/" + updatedBeltModel : "geo/rangerbelt.geo.json");
 	}
 
-	public String get_Animation() {
-		return (UPDATED_ANIMATION!=null ? "animations/"+UPDATED_ANIMATION : "animations/ranger.animation.json");
+	public String getModel(String riderName) {
+		if (updatedModel != null) {
+			return updatedModel;
+		}
+		else if (hasCape) return "rangercape.geo.json";
+		ResourceLocation FORM_MODEL = ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "geo/" + getRiderName(riderName) + formName + ".geo.json");
+		return (GeckoLibCache.getBakedModels().get(FORM_MODEL) != null ? getRiderName(riderName) + formName + ".geo.json" : (getHasStaticWings() ? "rangerwing.geo.json" : "ranger.geo.json"));
 	}
 
-	public Boolean get_Show_Face() {
-		return SET_SHOW_FACE;
+	public Boolean getShowFace() {
+		return setShowFace;
 	}
 
-	public Boolean get_Show_Under() {
-		return SET_SHOW_UNDER;
+	public Boolean getShowUnder() {
+		return setShowUnder;
 	}
 
-	public Boolean get_Is_Glowing() {
-		return IS_GLOWING;
+	public Boolean getShowPlayer() {
+		return setShowPlayer;
 	}
 
-	public Boolean get_Is_Belt_Glowing() {
-		return IS_BELT_GLOWING;
+	public Boolean getA1() {
+		return A1;
 	}
 
-	public String getRangerName(String name) {
-		return (OVERRIDE_RANGER_NAME!=null ? OVERRIDE_RANGER_NAME : name);
+	public Boolean getSD() {
+		return SD;
 	}
 
-	public String get_FlyingModel(String riderName) {
-		if (FLYING_MODEL!=null) return FLYING_MODEL;
-		ResourceLocation FORM_MODEL = ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "geo/"+getRangerName(riderName)+FORM_NAME+"_wing.geo.json");
-		return (GeckoLibCache.getBakedModels().get(FORM_MODEL)!=null ? getRangerName(riderName)+FORM_NAME+"_wing.geo.json" : "rangerwing.geo.json");
-	}
-	public Boolean HasWingsIfFlying() {
-		return FLYING_TEXT;
+	public String getSlotOneAbility() {
+		return slotOneAbility.toLowerCase();
 	}
 
-	public Boolean get_Has_Static_Wings() {
-		return HAS_STATIC_WINGS;
+	public int getSlotOneAbilityPriotiy() {
+		return slotOneAbilityPriority;
 	}
 
-	public Boolean get_has_cape() {
-		return HAS_CAPE;
+	public String getSlotTwoAbility() {
+		return slotTwoAbility.toLowerCase();
 	}
-	public Boolean get_Walk() {
-		return USE_WALK;
+
+	public int getSlotTwoAbilityPriority() {
+		return slotTwoAbilityPriority;
 	}
-	
+
+	public Boolean getHasCape() {
+		return hasCape;
+	}
+
+	public Boolean getIsBike() {
+		return useBike;
+	}
+
+	public Boolean getIsBeltGlowing() {
+		return isBeltGlowing;
+	}
+
+	public Boolean getIsGlowing() {
+		return isGlowing;
+	}
+
+	public Boolean getHasStaticWings() {
+		return hasStaticWings;
+	}
+
+	public Boolean getIsResetForm() {
+		return resetForm;
+	}
+
+	public Boolean getIsResetFormMain() {
+		return resetToMainForm;
+	}
+
+	public Boolean GetIsAttackForm() {
+		return attackForm;
+	}
+
+	public Item getStiftItem() {
+		return shiftItem;
+	}
+
+
+	public int getStoredNum() {
+		return storeNum;
+	}
+
+	public String getFlyingModel(String riderName) {
+		if (flyingModel != null) {
+			return flyingModel;
+		}
+		ResourceLocation FORM_MODEL = ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "geo/" + getRiderName(riderName) + formName + "_wing.geo.json");
+		return (GeckoLibCache.getBakedModels().get(FORM_MODEL) != null ? getRiderName(riderName) + formName + "_wing.geo.json" : "rangerwingbelt.geo.json");
+	}
+
+	public Boolean hasWingsIfFlying() {
+		return flyingText;
+	}
+
+	public RangerFormChangeItem addIncompatibleForm(Item item) {
+		incompatibleForms.add((RangerFormChangeItem) item);
+		hasIncompatibleForms = true;
+		return this;
+	}
+
+	public RangerFormChangeItem alsoChange1stSlot(Item item) {
+		alsoChange1stSlot = (RangerFormChangeItem) item;
+		return this;
+	}
+
 	public RangerFormChangeItem alsoChange2ndSlot(Item item) {
-		alsoChange2ndSlot=  (RangerFormChangeItem) item;
+		alsoChange2ndSlot = (RangerFormChangeItem) item;
 		return this;
 	}
 
-	public RangerFormChangeItem IsGlowing() {
-		IS_GLOWING=true;
+	public RangerFormChangeItem alsoChange3rdSlot(Item item) {
+		alsoChange3rdSlot = (RangerFormChangeItem) item;
 		return this;
 	}
 
-	public RangerFormChangeItem HasCape() {
-		HAS_CAPE=true;
+	public RangerFormChangeItem alsoChange4thSlot(Item item) {
+		alsoChange4thSlot = (RangerFormChangeItem) item;
 		return this;
 	}
 
-	public RangerFormChangeItem ChangeModel(String model) {
-		UPDATED_MODEL=model;
+	public RangerFormChangeItem alsoChange5thSlot(Item item) {
+		alsoChange5thSlot = (RangerFormChangeItem) item;
 		return this;
 	}
 
-	public RangerFormChangeItem ChangeAnimation(String animation) {
-		UPDATED_ANIMATION=animation;
+	public RangerFormChangeItem getAlsoUpdateOld(Item item) {
+		alsoUpdateOld = (RangerFormChangeItem) item;
 		return this;
 	}
 
-	public RangerFormChangeItem ChangeBeltModel(String beltmodel) {
-		UPDATED_BELT=beltmodel;
+	public RangerFormChangeItem changeRiderName(String name) {
+		overrideRiderName = name;
 		return this;
 	}
 
-	public RangerFormChangeItem SetShowFace() {
-		SET_SHOW_FACE = true;
+	public RangerFormChangeItem changeModel(String model) {
+		updatedModel = model;
 		return this;
 	}
 
-	public RangerFormChangeItem SetShowUnder() {
-		SET_SHOW_UNDER = true;
+	public RangerFormChangeItem setShowFace() {
+		setShowFace = true;
 		return this;
 	}
 
-	public RangerFormChangeItem ChangeRangerName(String name) {
-		OVERRIDE_RANGER_NAME=name;
-		return this;
-	}
-	
-	public RangerFormChangeItem ChangeSlot(int slot) {
-		Slot=slot;
+	public RangerFormChangeItem setShowUnder() {
+		setShowUnder = true;
 		return this;
 	}
 
-	public RangerFormChangeItem ifFlyingModelResource(String model) {
-		FLYING_TEXT=true;
-		FLYING_MODEL=model;
+	public RangerFormChangeItem setShowPlayer() {
+		setShowPlayer = true;
 		return this;
 	}
 
-	public RangerFormChangeItem addAlternative( Item item) {
+	public RangerFormChangeItem setFormDelay(double num) {
+		formDelay = num;
+		return this;
+	}
+
+	public RangerFormChangeItem setHenshinTick(double num) {
+		henshinTick = num;
+		return this;
+	}
+
+	public RangerFormChangeItem isGold() {
+		isGold = true;
+		return this;
+	}
+
+	public RangerFormChangeItem canSnowWalk() {
+		snowWalk = true;
+		return this;
+	}
+
+	public RangerFormChangeItem setSlotOneAbility(String abilityChange, int abilityPriority) {
+		slotOneAbility = abilityChange.toLowerCase();
+		slotOneAbilityPriority = abilityPriority;
+		return this;
+	}
+
+	public RangerFormChangeItem setSlotTwoAbility(String abilityChange, int abilityPriority) {
+		slotTwoAbility = abilityChange.toLowerCase();
+		slotTwoAbilityPriority = abilityPriority;
+		return this;
+	}
+
+	public String getGlidingPosition() {
+		return glidingPosition;
+	}
+
+	public String getFlyingPosition() {
+		return flyingPosition;
+	}
+
+	public String getModifiedPosition() {
+		return modifiedPosition;
+	}
+
+	public String getModifiedPositionLayer() {
+		return modifiedPositionLayer;
+	}
+
+	public List<String> getPositionModifierConditions() {
+		return modifiedPositionConditions;
+	}
+
+	public RangerFormChangeItem setGlidingPosition(String poseName) {
+		glidingPosition = poseName.toLowerCase();
+		return this;
+	}
+
+	public RangerFormChangeItem setFlyingPosition(String poseName) {
+		flyingPosition = poseName.toLowerCase();
+		return this;
+	}
+
+	public RangerFormChangeItem setModifiedPosition(String poseName) {
+		modifiedPosition = poseName.toLowerCase();
+		return this;
+	}
+
+	public RangerFormChangeItem setModifiedPositionLayer(String positionLayer) {
+		modifiedPositionLayer = positionLayer.toLowerCase();
+		return this;
+	}
+
+	public RangerFormChangeItem setModifiedPositionConditions(String... conditions) {
+		ArrayList<String> newConditions = new ArrayList<>();
+		for (String condition : conditions) {
+			if (!condition.isEmpty()) {
+				condition = condition.toLowerCase();
+			}
+			newConditions.add(condition);
+		}
+		modifiedPositionConditions = newConditions;
+		return this;
+	}
+
+	public RangerFormChangeItem changeBeltModel(String model) {
+		updatedBeltModel = model;
+		return this;
+	}
+
+	public RangerFormChangeItem changeSlot(int slot) {
+		this.slot = slot;
+		return this;
+	}
+
+	public int getTimeoutDuration() {
+		return this.timeoutDuration;
+	}
+
+	public int getLockDuration() {
+		return this.lockDuration;
+	}
+
+	public RangerFormChangeItem getRevertForm() {
+		return this.revertForm;
+	}
+
+	public RangerFormChangeItem hasTimeout(int timeout, int lock, RangerFormChangeItem revertsTo) {
+		timeoutDuration = timeout;
+		lockDuration = lock;
+		revertForm = revertsTo;
+		return this;
+	}
+
+	public RangerFormChangeItem addNum(int num) {
+		storeNum = num;
+		return this;
+	}
+
+	public RangerFormChangeItem setOffhandSlot(int slot) {
+		offhandSlot = slot;
+		offhand = true;
+		return this;
+	}
+
+
+	public RangerFormChangeItem hasFlyingWings(@Nullable String model) {
+		flyingText = true;
+		if (model != null) {
+			flyingModel = model;
+		}
+		return this;
+	}
+
+	public RangerFormChangeItem addAlternative(Item item) {
 		alternative.add((RangerFormChangeItem) item);
 		return this;
 	}
 
-	public RangerFormChangeItem BackToBase() {
-		RESET_FORM=true;
+	public RangerFormChangeItem resetFormToBase() {
+		resetForm = true;
 		return this;
 	}
 
-	public RangerFormChangeItem addNeedForm(Item  item, int slot) {
-		if (slot==1)NEED_FORM_SLOT_1=((RangerFormChangeItem)item);
-		else if (slot==2)NEED_FORM_SLOT_2=((RangerFormChangeItem)item);
-		else if (slot==3)NEED_FORM_SLOT_3=((RangerFormChangeItem)item);
-		else if (slot==4)NEED_FORM_SLOT_4=((RangerFormChangeItem)item);
+	public RangerFormChangeItem resetFormToBaseIfMain() {
+		resetToMainForm = true;
 		return this;
 	}
-	
-	public RangerFormChangeItem addNeedItem( Item item) {
-		NEEDITEM.add(item);
+
+	public RangerFormChangeItem isAttackForm() {
+		attackForm = true;
+		return this;
+	}
+
+	public RangerFormChangeItem setFormToArmor() {
+		setToArmorForm = true;
+		return this;
+	}
+
+	public RangerFormChangeItem isGlowing() {
+		isGlowing = true;
+		return this;
+	}
+
+	public RangerFormChangeItem hasCape() {
+		hasCape = true;
+		return this;
+	}
+
+	public RangerFormChangeItem isBike() {
+		useBike = true;
+		return this;
+	}
+
+
+	public RangerFormChangeItem isA1() {
+		A1 = true;
+		return this;
+	}
+
+	public RangerFormChangeItem hasSD() {
+		SD = true;
+		return this;
+	}
+
+	public RangerFormChangeItem IsBeltGlowing() {
+		isBeltGlowing = true;
+		return this;
+	}
+
+	public RangerFormChangeItem hasStaticWings() {
+		hasStaticWings = true;
+		return this;
+	}
+
+	public RangerFormChangeItem needBaseForm() {
+		needBaseForm = true;
+		return this;
+	}
+
+	public RangerFormChangeItem ignoreOverrideBeltText() {
+		ignoreBeltText = true;
+		return this;
+	}
+
+	public RangerFormChangeItem addNeedForm(Item item) {
+		needFormSlot1 = ((RangerFormChangeItem) item);
+		return this;
+	}
+
+	public RangerFormChangeItem addNeedForm(Item item, int slot) {
+
+		if (slot == 1) {
+			needFormSlot1 = ((RangerFormChangeItem) item);
+		} else if (slot == 2) {
+			needFormSlot2 = ((RangerFormChangeItem) item);
+		} else if (slot == 3) {
+			needFormSlot3 = ((RangerFormChangeItem) item);
+		} else if (slot == 4) {
+			needFormSlot4 = ((RangerFormChangeItem) item);
+		} else if (slot == 5) {
+			needFormSlot5 = ((RangerFormChangeItem) item);
+		}
+		return this;
+	}
+
+	public RangerFormChangeItem addNeedItem(Item item) {
+		needItem.add(item);
 		return this;
 	}
 
 	public RangerFormChangeItem addShiftForm(Item item) {
-		SHIFT_ITEM=item;
+		shiftItem = item;
 		return this;
 	}
-	
+
 	public RangerFormChangeItem addSwitchForm(Item item) {
-		SWITCH_ITEM=item;
+		switchItem = item;
 		return this;
 	}
 
-	public RangerFormChangeItem AddNeedItemList(List<Item> needChangerItem) {
-		needItemList=needChangerItem;
-		HAS_NEED_ITEM_LIST=true;
-		return this;
-	}
-	
-	public RangerFormChangeItem AddCompatibilityList(String[] List) {
-		 compatibilityList=List;
+	public RangerFormChangeItem addNeedItemList(List<Item> NEED_ITEM) {
+		needItemList = NEED_ITEM;
 		return this;
 	}
 
-	public Boolean iscompatible(String rider) {
-		
-		for (int i = 0; i < compatibilityList.length; i++)
-		{
-			if (compatibilityList[i]==rider){
+	public RangerFormChangeItem addCompatibilityList(String[] List) {
+		compatibilityList = List;
+		return this;
+	}
+
+
+	public Boolean isCompatible(RangerChangerItem belt) {
+		if (Objects.equals(belt.riderName, riderName)) {
+			return true;
+		}
+		for (String str : compatibilityList) {
+			if (Objects.equals(str, belt.riderName)) {
 				return true;
 			}
 		}
-		
+		ItemStack itemStack = new ItemStack(belt);
+		return itemStack.is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "form_change_item/works_with/" + riderName + formName)));
+	}
+
+	public Boolean checkGold() {
+		return isGold;
+	}
+
+	public Boolean checkSnowWalk() {
+		return snowWalk;
+	}
+
+	public boolean inventoryOrHolderContains(Player player, Item item) {
+		NonNullList<ItemStack> inv = NonNullList.create();
+		inv.addAll(player.getInventory().items);
+		inv.addAll(player.getInventory().armor);
+		inv.add(player.getInventory().offhand.getFirst());
+
+		if (player.getInventory().countItem(item) != 0) {
+			return true;
+		} else {
+			for (ItemStack itemStack : inv) {
+				if (itemStack.has(DataComponents.CONTAINER)) {
+					for (ItemStack stack : itemStack.getComponents().get(DataComponents.CONTAINER).nonEmptyItems())
+						if (stack.getItem() == item) {
+							return true;
+						}
+				} else if (itemStack.has(DataComponents.BUNDLE_CONTENTS)) {
+					for (ItemStack stack : itemStack.getComponents().get(DataComponents.BUNDLE_CONTENTS).items())
+						if (stack.getItem() == item) {
+							return true;
+						}
+				}
+			}
+		}
 		return false;
 	}
-	
-	public Boolean CanChange(Player player,RangerChangerItem belt, ItemStack stack) {
+
+	public Boolean canChange(Player player, RangerChangerItem belt, ItemStack stack) {
 
 		if (this == OtherItems.BLANK_FORM.get()) {
 			return true;
 		}
-		if(belt.Rider!=RANGER_NAME&!iscompatible(belt.Rider)) {
+		if (this.GetIsAttackForm() && Objects.requireNonNull(player.getAttribute(Attributes.IS_TRANSFORMING)).getValue() != 0) {
 			return false;
 		}
-		if ( !NEEDITEM.isEmpty()) {
-			for (int i = 0; i < NEEDITEM.size(); i++)
-			{
-				if (player.getInventory().countItem(NEEDITEM.get(i))==0){
+		if (this.GetIsAttackForm() && !belt.isTransformed(player)) {
+			return false;
+		}
+
+
+		if (hasIncompatibleForms) {
+			for (RangerFormChangeItem incompatibleForm : incompatibleForms) {
+				int num_forms = belt.numBaseFormItems;
+				for (int n = 0; n < num_forms; n++) {
+					if (incompatibleForm == RangerChangerItem.getFormItem(stack, n + 1)) {
+						return false;
+					}
+				}
+			}
+		}
+		if (!isCompatible(belt)) {
+			return false;
+		}
+		if (!needItem.isEmpty()) {
+			for (Item item : needItem) {
+				if (!inventoryOrHolderContains(player, item)) {
 					return false;
 				}
 			}
 		}
-		if (NEED_FORM_SLOT_1!=null )if (RangerChangerItem.get_Form_Item(stack, 1)!=NEED_FORM_SLOT_1)return false;
-		if (NEED_FORM_SLOT_2!=null )if (RangerChangerItem.get_Form_Item(stack, 2)!=NEED_FORM_SLOT_2)return false;
-		if (NEED_FORM_SLOT_3!=null )if (RangerChangerItem.get_Form_Item(stack, 3)!=NEED_FORM_SLOT_3)return false;
-		if (NEED_FORM_SLOT_4!=null )if (RangerChangerItem.get_Form_Item(stack, 4)!=NEED_FORM_SLOT_4)return false;
-		
-		if  (HAS_NEED_ITEM_LIST) {
-			for (int i = 0; i < needItemList.size(); i++)
-			{
-				if (player.getInventory().countItem(needItemList.get(i))==0){
+		if (needBaseForm) {
+			if (RangerChangerItem.getFormItem(stack, 1) != belt.baseFormItem) {
+				return false;
+			}
+		}
+		if (needFormSlot1 != null) {
+			if (RangerChangerItem.getFormItem(stack, 1) != needFormSlot1) {
+				return false;
+			}
+		}
+		if (needFormSlot2 != null) {
+			if (RangerChangerItem.getFormItem(stack, 2) != needFormSlot2) {
+				return false;
+			}
+		}
+		if (needFormSlot3 != null) {
+			if (RangerChangerItem.getFormItem(stack, 3) != needFormSlot3) {
+				return false;
+			}
+		}
+		if (needFormSlot4 != null) {
+			if (RangerChangerItem.getFormItem(stack, 4) != needFormSlot4) {
+				return false;
+			}
+		}
+		if (needFormSlot5 != null) {
+			if (RangerChangerItem.getFormItem(stack, 5) != needFormSlot5) {
+				return false;
+			}
+		}
+		if (!needItemList.isEmpty()) {
+			for (Item item : needItemList) {
+				if (!inventoryOrHolderContains(player, item)) {
 					return false;
 				}
 			}
@@ -300,143 +705,99 @@ public class RangerFormChangeItem extends BaseItem {
 		return true;
 	}
 
-	public Boolean CanChangeMecha(Player player,MechaGattaiItem belt, ItemStack stack) {
+	@Override
+	public @NotNull InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {
 
-		if (this == OtherItems.BLANK_FORM.get()) {
-			return true;
-		}
-		if(belt.Rider!=RANGER_NAME&!iscompatible(belt.Rider)) {
-			return false;
-		}
-		if ( !NEEDITEM.isEmpty()) {
-			for (int i = 0; i < NEEDITEM.size(); i++)
-			{
-				if (player.getInventory().countItem(NEEDITEM.get(i))==0){
-					return false;
+		ItemStack itemStack = player.getItemInHand(usedHand);
+
+		ItemStack BELT = player.getItemBySlot(EquipmentSlot.FEET);
+
+		if (!level.isClientSide() && !player.hasEffect(EffectCore.FORM_LOCK)) {
+			if (BELT.getItem() instanceof RangerChangerItem belt) {
+				if (shiftItem instanceof RangerFormChangeItem form && player.isShiftKeyDown()) {
+					shiftItem.use(level, player, usedHand);
+				} else if (canChange(player, belt, BELT)) {
+					if (!player.isCreative()) {
+						player.getCooldowns().addCooldown(this, 60);
+						player.addEffect(new MobEffectInstance(EffectCore.FORM_LOCK, 20, 0, true, false));
+					}
+					int SLOT = slot;
+					if (resetForm) {
+						RangerChangerItem.resetFormItem(player.getItemBySlot(EquipmentSlot.FEET));
+					}
+					if (resetToMainForm & Objects.equals(belt.riderName, riderName)) {
+						RangerChangerItem.resetFormItem(player.getItemBySlot(EquipmentSlot.FEET));
+					}
+					if (alsoChange1stSlot != null) {
+						RangerChangerItem.setFormItem(player.getItemBySlot(EquipmentSlot.FEET), alsoChange1stSlot, 1);
+					}
+					if (alsoChange2ndSlot != null) {
+						RangerChangerItem.setFormItem(player.getItemBySlot(EquipmentSlot.FEET), alsoChange2ndSlot, 2);
+					}
+					if (alsoChange3rdSlot != null) {
+						RangerChangerItem.setFormItem(player.getItemBySlot(EquipmentSlot.FEET), alsoChange3rdSlot, 3);
+					}
+					if (alsoChange4thSlot != null) {
+						RangerChangerItem.setFormItem(player.getItemBySlot(EquipmentSlot.FEET), alsoChange4thSlot, 4);
+					}
+					if (alsoUpdateOld != null) {
+						RangerChangerItem.setOldFormItem(player.getItemBySlot(EquipmentSlot.FEET), alsoUpdateOld, SLOT);
+					}
+					if (setToArmorForm) {
+						RangerChangerItem.setFormItem(player.getItemBySlot(EquipmentSlot.FEET), belt.armorFormItem, 1);
+					}
+
+					if (usedHand == InteractionHand.OFF_HAND & offhand) {
+						SLOT = offhandSlot;
+					}
+
+					if (switchItem != null & RangerChangerItem.getFormItem(player.getItemBySlot(EquipmentSlot.FEET), SLOT) == this) {
+						RangerChangerItem.setFormItem(player.getItemBySlot(EquipmentSlot.FEET), switchItem, SLOT);
+					} else {
+						RangerChangerItem.setFormItem(player.getItemBySlot(EquipmentSlot.FEET), this, SLOT);
+					}
+					if (alsoChange5thSlot != null) {
+						RangerChangerItem.setFormItem(player.getItemBySlot(EquipmentSlot.FEET), alsoChange5thSlot, 5);
+					}
+
+				} else if (!alternative.isEmpty()) {
+
+					for (RangerFormChangeItem alternativeItem_form_change : alternative) {
+						alternativeItem_form_change.use(level, player, usedHand);
+					}
 				}
 			}
 		}
-		if (NEED_FORM_SLOT_1!=null )if (MechaGattaiItem.get_Form_Item(stack, 1)!=NEED_FORM_SLOT_1)return false;
-		if (NEED_FORM_SLOT_2!=null )if (MechaGattaiItem.get_Form_Item(stack, 2)!=NEED_FORM_SLOT_2)return false;
-		if (NEED_FORM_SLOT_3!=null )if (MechaGattaiItem.get_Form_Item(stack, 3)!=NEED_FORM_SLOT_3)return false;
-		if (NEED_FORM_SLOT_4!=null )if (MechaGattaiItem.get_Form_Item(stack, 4)!=NEED_FORM_SLOT_4)return false;
+		return InteractionResultHolder.sidedSuccess(itemStack, level.isClientSide());
 
-		if  (HAS_NEED_ITEM_LIST) {
-			for (int i = 0; i < needItemList.size(); i++)
-			{
-				if (player.getInventory().countItem(needItemList.get(i))==0){
-					return false;
-				}
-			}
-		}
-		return true;
-	}
-	
-	public InteractionResultHolder<ItemStack> use(Level p_41128_, Player p_41129_, InteractionHand p_41130_) {
-
-		ItemStack itemstack = p_41129_.getItemInHand(p_41130_);
-
-		ItemStack BELT = p_41129_.getItemBySlot(EquipmentSlot.FEET);
-		ItemStack MECHA = p_41129_.getItemBySlot(EquipmentSlot.HEAD);
-
-		if (BELT.getItem() instanceof RangerChangerItem belt) {
-
-			if (SHIFT_ITEM instanceof RangerFormChangeItem& p_41129_.isShiftKeyDown()) {
-				((RangerFormChangeItem)SHIFT_ITEM).use(p_41128_, p_41129_, p_41130_);
-			}
-			else if (CanChange(p_41129_,belt,BELT)) {
-				if (RESET_FORM)RangerChangerItem.reset_Form_Item(p_41129_.getItemBySlot(EquipmentSlot.FEET));
-
-				if (alsoChange2ndSlot !=null)RangerChangerItem.set_Form_Item(p_41129_.getItemBySlot(EquipmentSlot.FEET),alsoChange2ndSlot, 2);
-
-				if (SWITCH_ITEM!=null&RangerChangerItem.get_Form_Item(p_41129_.getItemBySlot(EquipmentSlot.FEET), Slot)==this) RangerChangerItem.set_Form_Item(p_41129_.getItemBySlot(EquipmentSlot.FEET),SWITCH_ITEM, Slot);
-					else RangerChangerItem.set_Form_Item(p_41129_.getItemBySlot(EquipmentSlot.FEET),this, Slot);
-
-			}else if(!alternative.isEmpty()){
-
-				for (int i = 0; i < alternative.size(); i++)
-				{
-					RangerFormChangeItem alternativeItem_form_change = alternative.get(i);
-					alternativeItem_form_change.use(p_41128_, p_41129_, p_41130_);
-				}
-			}
-		}
-
-		if (MECHA.getItem() instanceof MechaGattaiItem head) {
-
-			if (SHIFT_ITEM instanceof RangerFormChangeItem& p_41129_.isShiftKeyDown()) {
-				((RangerFormChangeItem)SHIFT_ITEM).use(p_41128_, p_41129_, p_41130_);
-			}
-			else if (CanChangeMecha(p_41129_,head,MECHA)) {
-				if (alsoChange2ndSlot !=null)MechaGattaiItem.set_Form_Item(p_41129_.getItemBySlot(EquipmentSlot.HEAD),alsoChange2ndSlot, 2);
-
-				if (SWITCH_ITEM!=null&MechaGattaiItem.get_Form_Item(p_41129_.getItemBySlot(EquipmentSlot.HEAD), Slot)==this) MechaGattaiItem.set_Form_Item(p_41129_.getItemBySlot(EquipmentSlot.HEAD),SWITCH_ITEM, Slot);
-				else MechaGattaiItem.set_Form_Item(p_41129_.getItemBySlot(EquipmentSlot.HEAD),this, Slot);
-
-			}else if(!alternative.isEmpty()){
-
-				for (int i = 0; i < alternative.size(); i++)
-				{
-					RangerFormChangeItem alternativeItem_form_change = alternative.get(i);
-					alternativeItem_form_change.use(p_41128_, p_41129_, p_41130_);
-				}
-			}
-		}
-
-		return InteractionResultHolder.sidedSuccess(itemstack, p_41128_.isClientSide());
 	}
 
-	public void OnTransformation(ItemStack itemstack, LivingEntity entity) {
+	public void OnTransformation(ItemStack itemStack, LivingEntity entity) {
+		if (timeoutDuration != 0) {
+			if (!(entity instanceof ArmorStand)) {
+				entity.addEffect(new MobEffectInstance(EffectCore.FORM_TIMEOUT, this.timeoutDuration, 0, true, false));
+			}
+			if (entity instanceof Player player && !player.isCreative()) {
+				player.getCooldowns().addCooldown(this, this.lockDuration);
+			}
+		}
+	}
+
+	public void transformationEffect(ItemStack itemStack, LivingEntity entity) {
 		if (entity.level() instanceof ServerLevel sl) {
-			sl.sendParticles(ParticleTypes.GUST,
-					entity.getX(), entity.getY() + 1.0,
-					entity.getZ(), 1, 0, 0, 0, 1);
+			sl.sendParticles(ParticleTypes.GUST, entity.getX(), entity.getY() + 1.0, entity.getZ(), 1, 0, 0, 0, 1);
 		}
+	}
+
+	public void transformationEffect(ItemStack itemStack, LivingEntity entity, Double tick) {
+		if (tick == 30) {
+			transformationEffect(itemStack, entity);
+		}
+		if (tick == 1) {
+			RangerChangerItem.updateOldFormItem(itemStack);
+		}
+	}
+
+	public void SetUnlimitedModels(List<RenderLayerInfo> layerInfo, ItemStack itemStack, LivingEntity rider, EquipmentSlot slot) {
 	}
 }
-
-/**
-	public Item getWing() {
-		return WINGS;
-	}
-
-
-	public boolean getNeedItem(Player  playerIn) {
-		boolean NEED = true;
-		if (NEEDSITEM.isEmpty()){
-			NEED=true;
-		}
-		else {
-			for (int i = 0; i < NEEDSITEM.size(); i++)
-			{
-				if (!playerIn.inventory.hasItemStack(new ItemStack(NEEDSITEM.get(i)))){
-						(new ItemStack(NEEDSITEM.get(i)))){
-					NEED=false;
-				}
-			}
-		}
-		return NEED;
-	}
-
-
-	public RiderFormChangeItem addWing(Item wings) {
-		WINGS = wings;
-		return this;
-	}
-	public RiderFormChangeItem ShiftForm(Item ShiftItem) {
-		STIFT_ITEM = ShiftItem;
-		return this;
-	}
-
-	public RiderFormChangeItem addAlternative(RiderFormChangeItem alternativeItem) {
-		alternative.add(alternativeItem);
-		return this;
-	}
-	public RiderFormChangeItem addNeedItem(Item needitem) {
-		NEEDSITEM.add(needitem);
-		return this;
-	}
-
-
-
- **/

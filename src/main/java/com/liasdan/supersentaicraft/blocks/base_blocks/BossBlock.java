@@ -1,4 +1,4 @@
-package com.liasdan.supersentaicraft.blocks;
+package com.liasdan.supersentaicraft.blocks.base_blocks;
 
 import java.util.List;
 import java.util.Random;
@@ -12,7 +12,6 @@ import com.liasdan.supersentaicraft.entity.footsoldier.BaseFootsoldierEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.stats.Stats;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;

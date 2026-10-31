@@ -28,9 +28,9 @@ public class ZoonzoomShokaBlasterItem extends BaseBlasterItem {
 			{
 				if (player.isShiftKeyDown())
 				{
-					if (RangerChangerItem.get_Form_Item(BELT, 1).getFormName(false)=="_119"|
-							(RangerChangerItem.get_Form_Item(BELT, 1).getFormName(false)=="_007")|
-							(RangerChangerItem.get_Form_Item(BELT, 1).getFormName(false)=="_110")) ((RangerFormChangeItem)belt.Base_Form_Item).use(level,player,hand);
+					if (RangerChangerItem.getFormItem(BELT, 1).getFormName(false)=="_119"|
+							(RangerChangerItem.getFormItem(BELT, 1).getFormName(false)=="_007")|
+							(RangerChangerItem.getFormItem(BELT, 1).getFormName(false)=="_110")) ((RangerFormChangeItem)belt.baseFormItem).use(level,player,hand);
 					else ((RangerFormChangeItem)BoonboomgerItems.BUN_RED_119.get()).use(level,player,hand);
 
 				}

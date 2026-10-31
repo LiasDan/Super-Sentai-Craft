@@ -33,7 +33,7 @@ public class XChangerItem extends BaseBlasterItem {
 				{
 					if (p_41129_.isShiftKeyDown())
 					{
-						if (RangerChangerItem.get_Form_Item(BELT, 1).getBeltTex()=="lupinranger_belt") ((RangerFormChangeItem)belt.Base_Form_Item).use(p_41128_, p_41129_, p_41130_);
+						if (RangerChangerItem.getFormItem(BELT, 1).getBeltTex()=="lupinranger_belt") ((RangerFormChangeItem)belt.baseFormItem).use(p_41128_, p_41129_, p_41130_);
 						else ((RangerFormChangeItem)LuPatRangerItems.X_TRAIN_GOLD.get()).use(p_41128_, p_41129_, p_41130_);
 						
 					}

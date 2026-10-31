@@ -5,6 +5,7 @@ import com.liasdan.supersentaicraft.entity.ally.DatasEntity;
 import com.liasdan.supersentaicraft.entity.ally.ZubaanEntity;
 import com.liasdan.supersentaicraft.entity.boss.*;
 import com.liasdan.supersentaicraft.entity.footsoldier.*;
+import com.liasdan.supersentaicraft.entity.projectile.BaseProjectileEntity;
 import com.liasdan.supersentaicraft.entity.projectile.ExplosiveProjectileEntity;
 import com.liasdan.supersentaicraft.entity.projectile.ShurikenProjectileEntity;
 import com.liasdan.supersentaicraft.entity.projectile.WeaponProjectileEntity;
@@ -250,6 +251,10 @@ public class MobsCore {
 	public static final DeferredHolder<EntityType<?>, EntityType<ShurikenProjectileEntity>> SHURIKEN_PROJECTILE =
 			MOBLIST.register("shuriken_projectile",() -> EntityType.Builder.<ShurikenProjectileEntity>of(ShurikenProjectileEntity::new, MobCategory.MISC)
 					.sized(1F, 1F).clientTrackingRange(8).build(SuperSentaiCraftCore.MODID + ":shuriken_projectile"));
+
+	public static final DeferredHolder<EntityType<?>, EntityType<BaseProjectileEntity>> BASE_PROJECTILE =
+			MOBLIST.register("base_projectile", () -> EntityType.Builder.<BaseProjectileEntity>of(BaseProjectileEntity::new, MobCategory.MISC)
+					.sized(0.2F, 0.2F).noSave().build(SuperSentaiCraftCore.MODID + ":base_projectile"));
 
 	public static void register(IEventBus eventBus) {
 		ITEMS.register(eventBus);

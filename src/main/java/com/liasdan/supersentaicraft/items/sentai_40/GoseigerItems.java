@@ -33,45 +33,45 @@ public class GoseigerItems {
 			() -> new BaseItem(new Item.Properties()).AddToTabList(RangerTabs.GOSEIGER));
 
 	public static final DeferredItem<Item> GOSEI_RED_CARD = ITEMS.register("gosei_red_card",
-            () -> new RangerFormChangeItem(new Item.Properties(),0,"","gosei_red","goseiger_belt",
+            () -> new RangerFormChangeItem(new Item.Properties(),"","gosei_red","goseiger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false))
-			.ChangeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GOSEIGER).AddToList(DatasEntity.MAIN_CARD,25));
+			.changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GOSEIGER).AddToList(DatasEntity.MAIN_CARD,25));
 
 	public static final DeferredItem<Item> GOSEI_PINK_CARD = ITEMS.register("gosei_pink_card",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","gosei_pink","goseiger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","gosei_pink","goseiger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false))
-					.ChangeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GOSEIGER).AddToList(DatasEntity.MAIN_CARD,25));
+					.changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GOSEIGER).AddToList(DatasEntity.MAIN_CARD,25));
 
 	public static final DeferredItem<Item> GOSEI_BLACK_CARD = ITEMS.register("gosei_black_card",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","gosei_black","goseiger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","gosei_black","goseiger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false))
-					.ChangeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GOSEIGER).AddToList(DatasEntity.MAIN_CARD,25));
+					.changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GOSEIGER).AddToList(DatasEntity.MAIN_CARD,25));
 
 	public static final DeferredItem<Item> GOSEI_YELLOW_CARD = ITEMS.register("gosei_yellow_card",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","gosei_yellow","goseiger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","gosei_yellow","goseiger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false))
-					.ChangeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GOSEIGER).AddToList(DatasEntity.MAIN_CARD,25));
+					.changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GOSEIGER).AddToList(DatasEntity.MAIN_CARD,25));
 
 	public static final DeferredItem<Item> GOSEI_BLUE_CARD = ITEMS.register("gosei_blue_card",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","gosei_blue","goseiger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","gosei_blue","goseiger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.WATER_BREATHING, 40, 0,true,false),
 					new MobEffectInstance(MobEffects.DOLPHINS_GRACE, 40, 0,true,false))
-					.ChangeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GOSEIGER).AddToList(DatasEntity.MAIN_CARD,25));
+					.changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GOSEIGER).AddToList(DatasEntity.MAIN_CARD,25));
 
 	public static final DeferredItem<Item> GOSEI_KNIGHT_CARD = ITEMS.register("gosei_knight_card",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","gosei_knight","gosei_knight_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","gosei_knight","gosei_knight_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 3,true,false),
@@ -82,62 +82,62 @@ public class GoseigerItems {
 					new MobEffectInstance(EffectCore.SHOTBOOST, 40, 2,true,false)).AddToTabList(RangerTabs.GOSEIGER));
 
 	public static final DeferredItem<Item> GOSEI_GREEN_CARD = ITEMS.register("gosei_green_card",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","gosei_green","goseiger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","gosei_green","goseiger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.WATER_BREATHING, 40, 0,true,false),
 					new MobEffectInstance(MobEffects.DOLPHINS_GRACE, 40, 0,true,false))
-					.ChangeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GOSEIGER).AddToList(DatasEntity.MAIN_CARD,15));
+					.changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GOSEIGER).AddToList(DatasEntity.MAIN_CARD,15));
 
 	public static final DeferredItem<Item> RED_MIRACLE_GOSEI_POWER_CARD = ITEMS.register("red_miracle_gosei_power_card",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_super","gosei_red","goseiger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_super","gosei_red","goseiger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 0,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 4,true,false))
-					.ChangeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GOSEIGER));
+					.changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GOSEIGER));
 
 	public static final DeferredItem<Item> PINK_MIRACLE_GOSEI_POWER_CARD = ITEMS.register("pink_miracle_gosei_power_card",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_super","gosei_pink","goseiger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_super","gosei_pink","goseiger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 0,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 4,true,false))
-					.ChangeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GOSEIGER));
+					.changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GOSEIGER));
 
 	public static final DeferredItem<Item> BLACK_MIRACLE_GOSEI_POWER_CARD = ITEMS.register("black_miracle_gosei_power_card",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_super","gosei_black","goseiger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_super","gosei_black","goseiger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 0,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 4,true,false))
-					.ChangeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GOSEIGER));
+					.changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GOSEIGER));
 
 	public static final DeferredItem<Item> YELLOW_MIRACLE_GOSEI_POWER_CARD = ITEMS.register("yellow_miracle_gosei_power_card",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_super","gosei_yellow","goseiger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_super","gosei_yellow","goseiger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 0,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 4,true,false))
-					.ChangeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GOSEIGER));
+					.changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GOSEIGER));
 
 	public static final DeferredItem<Item> BLUE_MIRACLE_GOSEI_POWER_CARD = ITEMS.register("blue_miracle_gosei_power_card",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_super","gosei_blue","goseiger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_super","gosei_blue","goseiger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 0,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 4,true,false))
-					.ChangeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GOSEIGER));
+					.changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GOSEIGER));
 
 	public static final DeferredItem<Item> SKICK_SWORD_CARD = ITEMS.register("skick_sword_card",
 			() -> new GoseiCardItem(new Item.Properties(),"gosei_red","skick_sword").AddToTabList(RangerTabs.GOSEIGER).AddToList(DatasEntity.RED_CARD,10));

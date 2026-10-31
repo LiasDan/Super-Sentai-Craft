@@ -1,34 +1,81 @@
 package com.liasdan.supersentaicraft.items.client;
 
 import com.liasdan.supersentaicraft.SuperSentaiCraftCore;
+import com.liasdan.supersentaicraft.client.renderer.armor.render_layer.render_layer_info.RenderLayerInfo;
+import com.liasdan.supersentaicraft.items.others.RangerArmorItem;
 import com.liasdan.supersentaicraft.items.others.RangerChangerItem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoAnimatable;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
+import software.bernie.geckolib.cache.object.GeoBone;
+import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.renderer.GeoRenderer;
 import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
 
+import java.util.ArrayList;
+import java.util.List;
 
-public class RangerRenderLayer<T extends GeoAnimatable> extends GeoRenderLayer<T> {
+
+public class RangerRenderLayer<T extends RangerArmorItem> extends GeoRenderLayer<T> {
 
     public RangerRenderLayer(GeoRenderer<T> renderer ) {
         super(renderer);
     }
 
-    protected ResourceLocation getTextureResource(T animatable, int n, LivingEntity entity, RangerChangerItem belt, EquipmentSlot slot) {
-        return ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "textures/armor/" + belt.getUnlimitedTextures(entity.getItemBySlot(EquipmentSlot.FEET), entity, belt.Rider, n + 1) + ".png");
+    public static void matchModelPartRot(GeoBone from, GeoBone to) {
+        to.updateRotation(from.getRotX(), from.getRotY(), from.getRotZ());
     }
+
+    protected void applyBaseTransformations(BakedGeoModel bakedModel, BakedGeoModel newModel) {
+        String[] boneNames = new String[]{"armorHead", "armorBody", "armorRightArm", "armorLeftArm", "armorRightLeg", "armorLeftLeg"};
+        for (String boneName : boneNames) {
+            GeoBone bakedHead = bakedModel.getBone(boneName).orElse(null);
+            GeoBone head = newModel.getBone(boneName).orElse(null);
+            if (head != null & bakedHead != null) {
+                matchModelPartRot(bakedHead, head);
+                head.updatePosition(bakedHead.getPosX(), bakedHead.getPosY(), bakedHead.getPosZ());
+                head.setScaleX(bakedHead.getScaleX());
+                head.setScaleY(bakedHead.getScaleY());
+                head.setScaleZ(bakedHead.getScaleZ());
+            }
+        }
+    }
+
+    protected void applyCustomAnimations(RenderLayerInfo renderLayerInfo, BakedGeoModel bakedModel, ItemStack stack,
+                                         LivingEntity entity, float partialTick, MultiBufferSource bufferSource,
+                                         PoseStack poseStack, int packedLight) {
+        renderLayerInfo.ApplyRenderLayer(bakedModel, stack, entity, partialTick, bufferSource, poseStack, packedLight);
+    }
+
+    public GeoModel<T> getGeoModel(String name, EquipmentSlot slot) {
+        return new RangerArmorLayerModel<>() {
+            @Override
+            public ResourceLocation getModelResource(RangerArmorItem animatable) {
+                if (slot == EquipmentSlot.FEET)
+                    return ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "geo/" + name + ".geo.json");
+                return ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "geo/" + name + ".geo.json");
+            }
+        };
+    }
+
+    public BakedGeoModel getBakedModel(T animatable, GeoModel<T> model) {
+        return getGeoModel().getBakedModel(model.getModelResource(animatable, getRenderer()));
+    }
+
     @Nullable
-    protected RenderType getRenderType(T animatable,int run,LivingEntity entity,RangerChangerItem belt,EquipmentSlot slot) {
-        if (getTextureResource(animatable, run, entity, belt, slot).getPath().equals((ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "textures/armor/blank.png")).getPath()))return null;
-        return RenderType.entityTranslucent(getTextureResource(animatable, run, entity, belt, slot));
+    protected RenderType getRenderType(ResourceLocation text) {
+        if (text.getPath().equals((ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "textures/armor/blank.png")).getPath()))
+            return null;
+        return RenderType.entityTranslucent(text);
     }
 
     /**
@@ -37,24 +84,46 @@ public class RangerRenderLayer<T extends GeoAnimatable> extends GeoRenderLayer<T
      * This is called <i>after</i> the animatable has been rendered, but before supplementary rendering like nametags
      */
     @Override
-    public void render(PoseStack poseStack, T animatable, BakedGeoModel bakedModel, @Nullable RenderType renderType, MultiBufferSource bufferSource, @Nullable VertexConsumer buffer, float partialTick, int packedLight, int packedOverlay) {
-
+    public void render(PoseStack poseStack, T animatable, BakedGeoModel bakedModel, @Nullable RenderType renderType,
+                       MultiBufferSource bufferSource, @Nullable VertexConsumer buffer, float partialTick, int packedLight, int packedOverlay) {
         if (this.getRenderer() instanceof RangerArmorRenderer renderer2) {
             LivingEntity RIDER = renderer2.GetEntity();
-            if (RIDER!=null&&RIDER.getItemBySlot(EquipmentSlot.FEET).getItem() instanceof RangerChangerItem belt) {
-                if (belt.Unlimited_Textures != 0 & renderer2.getCurrentSlot() == EquipmentSlot.HEAD) {
-                    for (int n = 0; n < belt.Unlimited_Textures; n++) {
-                        renderType = getRenderType(animatable,n,RIDER,belt,EquipmentSlot.HEAD);
+            if (RIDER != null && RIDER.getItemBySlot(EquipmentSlot.FEET).getItem() instanceof RangerChangerItem belt) {
+                List<RenderLayerInfo> layerInfo = new ArrayList<>();
+                belt.SetUnlimitedModels(layerInfo, RIDER.getItemBySlot(EquipmentSlot.FEET), RIDER, renderer2.getCurrentSlot());
+                if (renderer2.getCurrentSlot() == EquipmentSlot.FEET || belt.isTransformed(RIDER)) {
+                    if (!layerInfo.isEmpty()) {
+                        for (RenderLayerInfo renderLayerInfo : layerInfo) {
 
-                        if (renderType != null) {
-                            getRenderer().reRender(bakedModel, poseStack, bufferSource, animatable, renderType,
-                                    bufferSource.getBuffer(renderType), partialTick, packedLight, packedOverlay,
-                                    getRenderer().getRenderColor(animatable, partialTick, packedLight).argbInt());
+                            renderType = renderLayerInfo.getRenderType(partialTick, RIDER);
+                            String model = renderLayerInfo.getModel();
+
+                            BakedGeoModel bakedGeoModel = model != null ? getBakedModel(animatable, getGeoModel(model, renderer2.getCurrentSlot())) : bakedModel;
+                            poseStack.scale(renderLayerInfo.getScaleX(), renderLayerInfo.getScaleY(), renderLayerInfo.getScaleZ());
+                            poseStack.translate(renderLayerInfo.getX(), renderLayerInfo.getY(), renderLayerInfo.getZ());
+
+                            if (model != null) applyBaseTransformations(bakedModel, bakedGeoModel);
+                            if (model != null)
+                                applyCustomAnimations(renderLayerInfo, bakedGeoModel, RIDER.getItemBySlot(EquipmentSlot.FEET),
+                                        RIDER, partialTick, bufferSource, poseStack, packedLight);
+
+                            if (renderType != null) {
+                                getRenderer().reRender(bakedGeoModel, poseStack, bufferSource, animatable, renderType,
+                                        bufferSource.getBuffer(renderType), partialTick, packedLight, packedOverlay,
+                                        renderLayerInfo.getColor(partialTick,RIDER));
+                            }
+                            if (renderLayerInfo.isGlowing()) {
+                                renderType = RenderType.breezeEyes(ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID,
+                                        "textures/armor/" + renderLayerInfo.getGlowTexture() + ".png"));
+                                getRenderer().reRender(bakedGeoModel, poseStack, bufferSource, animatable, renderType,
+                                        bufferSource.getBuffer(renderType), partialTick, LightTexture.FULL_SKY, packedOverlay,
+                                        renderLayerInfo.getColor(partialTick,RIDER));
+                            }
                         }
                     }
                 }
             }
-            }
+        }
 
     }
 }

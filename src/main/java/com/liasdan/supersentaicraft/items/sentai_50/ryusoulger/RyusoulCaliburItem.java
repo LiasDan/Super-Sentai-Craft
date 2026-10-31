@@ -30,7 +30,7 @@ public class RyusoulCaliburItem extends BaseSwordItem {
 			{
 				if (p_41129_.isShiftKeyDown())
 				{
-					if (RangerChangerItem.get_Form_Item(BELT, 2).getFormName(false)=="ryusoul_noblesse") ((RangerFormChangeItem)belt.Base_Form_Item).use(p_41128_, p_41129_, p_41130_);
+					if (RangerChangerItem.getFormItem(BELT, 2).getFormName(false)=="ryusoul_noblesse") ((RangerFormChangeItem)belt.baseFormItem).use(p_41128_, p_41129_, p_41130_);
 					else ((RangerFormChangeItem)RyusoulgerItems.NOBLESSE.get()).use(p_41128_, p_41129_, p_41130_);
 						
 				}

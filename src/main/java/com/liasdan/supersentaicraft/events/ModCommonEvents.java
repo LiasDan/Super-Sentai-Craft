@@ -16,14 +16,16 @@ import com.liasdan.supersentaicraft.items.others.RangerChangerItem;
 import com.liasdan.supersentaicraft.items.sentai_10.denziman.DenziPunchItem;
 import com.liasdan.supersentaicraft.network.payload.AbilityKeyPayload;
 import com.liasdan.supersentaicraft.network.payload.PoseKeyPayload;
-import com.liasdan.supersentaicraft.world.attribute.AttributeRegistry;
+import com.liasdan.supersentaicraft.world.attribute.Attributes;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import net.minecraft.client.Minecraft;
-import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.animal.Bee;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.entity.npc.VillagerTrades;
@@ -34,7 +36,6 @@ import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.GameRules;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
@@ -45,103 +46,100 @@ import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.event.village.VillagerTradesEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
+
+import static com.liasdan.supersentaicraft.world.attribute.Attributes.*;
 
 public class ModCommonEvents {
 
 	public static class CommonEvents {
 
 		@SubscribeEvent
-		public void clientTick(ClientTickEvent.Post event) {
-			if (Minecraft.getInstance().player != null) {
-				while (KeyBindings.INSTANCE.AbilityKey.consumeClick())
-					PacketDistributor.sendToServer(new AbilityKeyPayload(0));
-				while (KeyBindings.INSTANCE.PoseKey.consumeClick())
-					PacketDistributor.sendToServer(new PoseKeyPayload(0));
-			}
-		}
-
-		@SubscribeEvent
 		public void onEntityTick(EntityTickEvent.Post event) {
-			if (event.getEntity() instanceof LivingEntity entity ) {
-				entity.getAttribute(AttributeRegistry.IS_TRANSFORMING_OLD).setBaseValue(entity.getAttribute(AttributeRegistry.IS_TRANSFORMING).getBaseValue());
-				if (entity.getAttribute(AttributeRegistry.IS_TRANSFORMING).getBaseValue()!=0)entity.getAttribute(AttributeRegistry.IS_TRANSFORMING).setBaseValue(entity.getAttribute(AttributeRegistry.IS_TRANSFORMING).getBaseValue()-0.2);
-				if (entity.getAttribute(AttributeRegistry.IS_TRANSFORMING).getBaseValue()<=0)entity.getAttribute(AttributeRegistry.IS_TRANSFORMING).setBaseValue(0);
-			}
-
-
-			if (!(event.getEntity() instanceof Player) && event.getEntity() instanceof LivingEntity entity && !entity.level().isClientSide && entity.getAttribute(AttributeRegistry.CLIMBING).getValue() != 0) {
-				if (entity.horizontalCollision) {
-					Vec3 initialVec = entity.getDeltaMovement();
-					Vec3 climbVec = new Vec3(initialVec.x, 0.1D * (entity.getAttribute(AttributeRegistry.CLIMBING).getValue()), initialVec.z);
-					entity.setDeltaMovement(climbVec.scale(0.97D));
+			if (event.getEntity() instanceof LivingEntity livingEntity) {
+				if (livingEntity.getAttribute(WIND).getBaseValue() > 0) {
+					livingEntity.getAttribute(WIND).setBaseValue(livingEntity.getAttribute(WIND).getValue() - 1);
+				} else if (livingEntity.getAttribute(WIND).getValue() < 0) {
+					livingEntity.getAttribute(WIND).setBaseValue(0);
 				}
-			}
-		}
 
-		@SubscribeEvent
-		public void addLivingDamageEvent(LivingDamageEvent.Post event) {
+				if (livingEntity.level().isClientSide()) {
+					float X = 0;
+					float Z = 0;
 
-			if (event.getSource().getEntity() instanceof LivingEntity attacker && attacker.getItemBySlot(EquipmentSlot.FEET).getItem() instanceof RangerChangerItem && attacker.getAttribute(AttributeRegistry.ABILITY_METER).getBaseValue() < 300) {
-				attacker.getAttribute(AttributeRegistry.ABILITY_METER).setBaseValue(attacker.getAttribute(AttributeRegistry.ABILITY_METER).getBaseValue() + 1);
-			}
+					if (livingEntity instanceof Mob mob) {
+						if (livingEntity.getDeltaMovement().x != 0 || livingEntity.getDeltaMovement().z != 0) {
+							X = mob.getViewXRot(1);
+							Vec3 look = livingEntity.getLookAngle();
+							if (look.x > 0 & livingEntity.getDeltaMovement().x > 0) Z = 1;
+							else if (look.z > 0 & livingEntity.getDeltaMovement().z > 0) Z = 1;
+							else if (look.x < 0 & livingEntity.getDeltaMovement().x < 0) Z = 1;
+							else if (look.z < 0 & livingEntity.getDeltaMovement().z < 0) Z = 1;
+							else Z = -1;
+						}
+						livingEntity.getAttribute(BALL_ROT_OLD).setBaseValue(livingEntity.getAttribute(BALL_ROT).getBaseValue());
+						livingEntity.getAttribute(WHEEL_ROT_OLD).setBaseValue(livingEntity.getAttribute(WHEEL_ROT).getBaseValue());
+						livingEntity.getAttribute(CAPE_ROT_OLD).setBaseValue(livingEntity.getAttribute(CAPE_ROT).getBaseValue());
 
-			if (event.getSource().getEntity() instanceof LivingEntity _livEnt) {
-				if (event.getSource().is(DamageTypes.PLAYER_ATTACK) || event.getSource().is(DamageTypes.MOB_ATTACK) || event.getSource().is(DamageTypes.MOB_ATTACK_NO_AGGRO)) {
+						if (livingEntity.getItemBySlot(EquipmentSlot.FEET).getItem() instanceof RangerChangerItem belt) {
+							if (belt.hasCape(livingEntity.getItemBySlot(EquipmentSlot.FEET))) {
+								float cape = (float) livingEntity.getAttribute(CAPE_ROT).getBaseValue();
+								float ball = 0;
 
-					if (_livEnt.hasEffect(EffectCore.FIREPUNCH)) {
-						if (_livEnt.getMainHandItem().isEmpty()) {
-							event.getEntity().igniteForSeconds(_livEnt.getEffect(EffectCore.FIREPUNCH).getAmplifier()+1);
+								if (Z > 0 & cape > -0.7 & !livingEntity.isSwimming())
+									cape = cape - 0.01f - (livingEntity.getSpeed() / 10);
+								else if (Z > 0 & cape > -0.7 & !livingEntity.isSwimming()) {
+									cape = 0;
+								} else if (X == 0 & Z < 0 & cape < 0) {
+									cape = cape + 0.2f;
+								} else if (X == 0 & Z == 0 & cape < 0 & X == 0 || X == 0 & Z == 0 & cape < -0.7
+										|| X == 0 & cape < 0 & livingEntity.isSwimming()) {
+									cape = cape + 0.02f;
+								}
+								if (X > 0) {
+									ball = 0.2f;
+									if (Z == 0 & cape > -0.7)
+										cape = cape - 0.02f - (livingEntity.getSpeed() / 10);
+								}
+								if (X < 0) {
+									ball = -0.2f;
+									if (Z == 0 & cape > -0.7)
+										cape = cape - 0.02f - (livingEntity.getSpeed() / 10);
+								}
+
+								livingEntity.getAttribute(Attributes.BALL_ROT).setBaseValue(ball);
+								livingEntity.getAttribute(Attributes.CAPE_ROT).setBaseValue(cape);
+							}
+							if (RangerChangerItem.getFormItem(livingEntity.getItemBySlot(EquipmentSlot.FEET), 1).getIsBike()) {
+								float wheel = 0;
+								if (Z > 0) wheel = -0.1f;
+								if (Z < 0) wheel = 0.1f;
+								livingEntity.getAttribute(WHEEL_ROT).setBaseValue(livingEntity.getAttribute(WHEEL_ROT).getBaseValue() + wheel);
+								float ball = 0;
+								if (X > 0) {
+									ball = 0.5f;
+								}
+								if (X < 0) {
+									ball = -0.5f;
+								}
+								livingEntity.getAttribute(BALL_ROT).setBaseValue(ball);
+								livingEntity.getAttribute(WHEEL_ROT).setBaseValue(livingEntity.getAttribute(WHEEL_ROT).getBaseValue() + wheel);
+							}
 						}
 					}
+				}
+				if (livingEntity.getAttribute(IS_TRANSFORMING).getBaseValue() != 0)
+					livingEntity.getAttribute(IS_TRANSFORMING).setBaseValue(livingEntity.getAttribute(IS_TRANSFORMING).getBaseValue() - 1);
+				if (livingEntity.getAttribute(IS_TRANSFORMING).getBaseValue() <= 0)
+					livingEntity.getAttribute(IS_TRANSFORMING).setBaseValue(0);
 
-					if (_livEnt.hasEffect(EffectCore.THUNDERPUNCH)) {
-						if (_livEnt.getMainHandItem().getItem() instanceof DenziPunchItem) {
-							LightningBolt thunder = new LightningBolt(EntityType.LIGHTNING_BOLT,_livEnt.level());
-							thunder.setPos(   event.getEntity().getX(),   event.getEntity().getY(),   event.getEntity().getZ());
-							event.getEntity().level().addFreshEntity(thunder);
-						}
-						if (_livEnt.getMainHandItem().isEmpty()) {
-							LightningBolt thunder = new LightningBolt(EntityType.LIGHTNING_BOLT,_livEnt.level());
-							thunder.setPos(   event.getEntity().getX(),   event.getEntity().getY(),   event.getEntity().getZ());
-							event.getEntity().level().addFreshEntity(thunder);
-						}
-					}
-
-					if (_livEnt.hasEffect(EffectCore.EXPLOSIONPUNCH)) {
-						if (_livEnt.getMainHandItem().isEmpty()) {
-							boolean flag = event.getEntity().level().getLevelData().getGameRules().getRule(GameRules.RULE_MOBGRIEFING).get();
-							event.getEntity().level().explode(null, event.getEntity().getX(), event.getEntity().getY(), event.getEntity().getZ(), _livEnt.getEffect(EffectCore.EXPLOSIONPUNCH).getAmplifier(), flag, Level.ExplosionInteraction.MOB);
-						}
-					}
-
-					if (event.getEntity().hasEffect(EffectCore.REFLECT)) {
-						event.getSource().getEntity().hurt(event.getSource(), (event.getOriginalDamage()) * (1 + event.getEntity().getEffect(EffectCore.REFLECT).getAmplifier() + 1));
-					}
-
-					if (_livEnt.hasEffect(EffectCore.FIRESLASH)) {
-						if (_livEnt.getMainHandItem().getItem() instanceof SwordItem) {
-							event.getEntity().igniteForSeconds(_livEnt.getEffect(EffectCore.FIRESLASH).getAmplifier()+1);
-						}
-					}
-
-				} else if (event.getSource().is(DamageTypes.ARROW) || event.getSource().is(DamageTypes.MOB_PROJECTILE)) {
-					if (_livEnt.hasEffect(EffectCore.FIRESLASH)) {
-						event.getEntity().setRemainingFireTicks(25*(Objects.requireNonNull(_livEnt.getEffect(EffectCore.FIRESLASH)).getAmplifier() + 1));
-					}
-
-					if (_livEnt.hasEffect(EffectCore.EXPLOSIONSHOT)) {
-						boolean flag = event.getEntity().level().getLevelData().getGameRules().getRule(GameRules.RULE_MOBGRIEFING).get();
-						event.getEntity().level().explode(null, event.getEntity().getX(), event.getEntity().getY(), event.getEntity().getZ(), _livEnt.getEffect(EffectCore.EXPLOSIONSHOT).getAmplifier(), flag, Level.ExplosionInteraction.MOB);
-					}
-
-					if (_livEnt.hasEffect(EffectCore.THUNDERSHOT)) {
-
-						LightningBolt thunder = new LightningBolt(EntityType.LIGHTNING_BOLT,_livEnt.level());
-						thunder.setPos(   event.getEntity().getX(),   event.getEntity().getY(),   event.getEntity().getZ());
-						event.getEntity().level().addFreshEntity(thunder);
+				if (!(event.getEntity() instanceof Player) && !livingEntity.level().isClientSide()
+						&& livingEntity.getAttribute(Attributes.CLIMBING).getValue() != 0) {
+					if (livingEntity.horizontalCollision) {
+						Vec3 initialVec = livingEntity.getDeltaMovement();
+						Vec3 climbVec = new Vec3(initialVec.x, 0.1D * (livingEntity.getAttribute(Attributes.CLIMBING).getValue()), initialVec.z);
+						livingEntity.setDeltaMovement(climbVec.scale(0.97D));
 					}
 				}
 			}

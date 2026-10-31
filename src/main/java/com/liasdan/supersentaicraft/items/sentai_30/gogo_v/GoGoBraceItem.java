@@ -21,9 +21,9 @@ public class GoGoBraceItem extends RangerChangerItem{
 	}
 	
 	@Override
-	public String GET_TEXT(ItemStack itemstack, EquipmentSlot equipmentSlot, LivingEntity rider, String riderName)
+	public String getText(ItemStack itemstack, EquipmentSlot equipmentSlot, LivingEntity rider, String riderName)
 	{
-		String belt = ((RangerChangerItem)itemstack.getItem()).BELT_TEXT;
+		String belt = ((RangerChangerItem)itemstack.getItem()).beltText;
 		
 		boolean fly = !rider.onGround();
 		
@@ -37,19 +37,19 @@ public class GoGoBraceItem extends RangerChangerItem{
 						rider.getMainHandItem().getItem() == GoGoVItems.FIVE_LASER_GREEN.get() |
 						rider.getMainHandItem().getItem() == GoGoVItems.FIVE_LASER_YELLOW.get() |
 						rider.getMainHandItem().getItem() == GoGoVItems.FIVE_LASER_PINK.get()) {
-					belt = get_Form_Item(itemstack, 1).getBeltTex() + "_empty";
-				} else if (((RangerChangerItem) itemstack.getItem()).BELT_TEXT == null) {
-					belt = get_Form_Item(itemstack, 1).getBeltTex();
+					belt = getFormItem(itemstack, 1).getBeltTex() + "_empty";
+				} else if (((RangerChangerItem) itemstack.getItem()).beltText == null) {
+					belt = getFormItem(itemstack, 1).getBeltTex();
 				}
 				return "belts/" + belt;
 			}
 		}
-		else return riderName+get_Form_Item(itemstack,1).getFormName(fly);
+		else return riderName+getFormItem(itemstack,1).getFormName(fly);
 	}
 
 	@Override
 	public ResourceLocation getBeltModelResource(ItemStack itemstack, RangerArmorItem animatable, EquipmentSlot slot, LivingEntity rider) {
 		if (!isTransformed(rider)) return ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "geo/left_brace.geo.json");
-		return ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "geo/"+get_Form_Item(itemstack, 1).getBeltModel());
+		return ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, getFormItem(itemstack, 1).getBeltModel());
 	}
 }

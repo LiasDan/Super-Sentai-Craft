@@ -3,6 +3,7 @@ package com.liasdan.supersentaicraft.blocks;
 import java.util.function.Supplier;
 
 import com.liasdan.supersentaicraft.SuperSentaiCraftCore;
+import com.liasdan.supersentaicraft.blocks.base_blocks.BaseBlockDropExperience;
 import com.liasdan.supersentaicraft.blocks.custom.DaigoyouBlock;
 import com.liasdan.supersentaicraft.blocks.custom.LifeBird;
 import com.liasdan.supersentaicraft.blocks.machine.BoonboomCarProgrammer;
@@ -94,10 +95,10 @@ public class RangerBlocks {
 					.strength(5.0F, 6.0F).sound(SoundType.METAL).dynamicShape().lightLevel((p_152632_) -> {
 						return 10;}),Block.box(1, 0, 2, 14,16, 14)).AddToTabList(RangerTabs.BLOCKS));
 
-	public static final DeferredBlock<Block> BOONBOOM_CAR_PROGRAMMER = registerBlock("boonboom_car_programmer",
+	public static final DeferredBlock<BoonboomCarProgrammer> BOONBOOM_CAR_PROGRAMMER = registerBlock("boonboom_car_programmer",
 			() -> new BoonboomCarProgrammer(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.IRON_XYLOPHONE)
 					.strength(5.0F, 6.0F).sound(SoundType.METAL).dynamicShape().lightLevel((p_152632_) -> {
-						return 10;}),Block.box(1, 0, 2, 14,16, 14)).AddToTabList(RangerTabs.BLOCKS));
+						return 10;})).AddToTabList(RangerTabs.BLOCKS));
 
 	private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block) {
 		DeferredBlock<T> toReturn = BLOCKS.register(name, block);

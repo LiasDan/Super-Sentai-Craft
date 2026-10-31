@@ -29,34 +29,19 @@ public class RangerArmorRenderer extends GeoArmorRenderer<RangerArmorItem> {
 
 	public RangerArmorRenderer(EquipmentSlot equipmentSlot) {
 
-		super(new RangerArmorModel());
-		if (equipmentSlot == EquipmentSlot.FEET) {
+		super(new RangerArmorModel<>());
+		if (equipmentSlot != EquipmentSlot.FEET) {
 			addRenderLayer(new AutoGlowingGeoLayer<>(this) {
 				@Nullable
 				protected RenderType getRenderType(RangerArmorItem animatable, @Nullable MultiBufferSource bufferSource) {
-					if (this.getRenderer() instanceof RangerArmorRenderer renderer2) {
+					if (getRenderer() instanceof RangerArmorRenderer renderer2) {
 						LivingEntity RIDER = renderer2.GetEntity();
 						if (RIDER != null && RIDER.getItemBySlot(EquipmentSlot.FEET).getItem() instanceof RangerChangerItem belt) {
-							if (renderer.getTextureLocation(animatable).getPath().equals((ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "textures/armor/blank.png")).getPath()))
+							if (renderer.getTextureLocation(animatable).getPath().equals((ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "textures/armor/blank.png")).getPath())) {
 								return null;
-							return belt.getGlowForSlot(RIDER.getItemBySlot(EquipmentSlot.FEET), equipmentSlot, RIDER) ? AutoGlowingTexture.getRenderType(getTextureResource(animatable)) : null;
-
-						}
-					}
-					return null;
-				}
-			});
-		}else{
-			addRenderLayer(new AutoGlowingGeoLayer<>(this) {
-				@Nullable
-				protected RenderType getRenderType(RangerArmorItem animatable, @Nullable MultiBufferSource bufferSource) {
-					if (this.getRenderer() instanceof RangerArmorRenderer renderer2) {
-						LivingEntity RIDER = renderer2.GetEntity();
-						if (RIDER != null && RIDER.getItemBySlot(EquipmentSlot.FEET).getItem() instanceof RangerChangerItem belt) {
-							if (renderer.getTextureLocation(animatable).getPath().equals((ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "textures/armor/blank.png")).getPath()))
-								return null;
+							}
 							ResourceLocation path = appendToPath(model.getTextureResource(animatable, renderer2), "_glowmask");
-							return belt.getGlowForSlot(RIDER.getItemBySlot(EquipmentSlot.FEET), renderer2.getCurrentSlot(), RIDER) ? (RenderType) ENTITY_TRANSLUCENT_EMISSIVE.apply(path, false) : null;
+							return belt.getGlowForSlot(RIDER.getItemBySlot(EquipmentSlot.FEET), renderer2.getCurrentSlot(), RIDER) ? RenderType.breezeEyes(path) : null;
 						}
 					}
 					return null;
@@ -67,12 +52,6 @@ public class RangerArmorRenderer extends GeoArmorRenderer<RangerArmorItem> {
 		if (equipmentSlot == EquipmentSlot.HEAD || equipmentSlot == EquipmentSlot.FEET) {
 			addRenderLayer(new RangerRenderLayer<>(this));
 		}
-		addRenderLayer(new AutoGlowingGeoLayer<>(this) {
-			@Nullable
-			protected RenderType getRenderType(RangerArmorItem animatable, @Nullable MultiBufferSource bufferSource) {
-				return null;
-			}
-		});
 	}
 
 	public GeoArmorRenderer<RangerArmorItem> addRenderLayer(GeoRenderLayer<RangerArmorItem> renderLayer) {
@@ -105,11 +84,39 @@ public class RangerArmorRenderer extends GeoArmorRenderer<RangerArmorItem> {
 	@Override
 	protected void applyBaseTransformations(HumanoidModel<?> baseModel) {
 		super.applyBaseTransformations(baseModel);
-		if (this.body != null) {
-			ModelPart bodyPart = baseModel.body;
+		if (body != null) {
+			if (head != null) {
+				head.setScaleX(baseModel.head.xScale);
+				head.setScaleY(baseModel.head.yScale);
+				head.setScaleZ(baseModel.head.zScale);
+			}
+			if (body != null) {
+				body.setScaleX(baseModel.body.xScale);
+				body.setScaleY(baseModel.body.yScale);
+				body.setScaleZ(baseModel.body.zScale);
+			}
+			if (leftArm != null) {
+				leftArm.setScaleX(baseModel.leftArm.xScale);
+				leftArm.setScaleY(baseModel.leftArm.yScale);
+				leftArm.setScaleZ(baseModel.leftArm.zScale);
+			}   if (rightArm != null){
+				rightArm.setScaleX(baseModel.rightArm.xScale);
+				rightArm.setScaleY(baseModel.rightArm.yScale);
+				rightArm.setScaleZ(baseModel.rightArm.zScale);
+			} if (leftLeg != null){
+				leftLeg.setScaleX(baseModel.leftLeg.xScale);
+				leftLeg.setScaleY(baseModel.leftLeg.yScale);
+				leftLeg.setScaleZ(baseModel.leftLeg.zScale);
+			}
+			if (rightLeg != null){
+				rightLeg.setScaleX(baseModel.rightLeg.xScale);
+				rightLeg.setScaleY(baseModel.rightLeg.yScale);
+				rightLeg.setScaleZ(baseModel.rightLeg.zScale);
+			}
 
-			RenderUtil.matchModelPartRot(bodyPart, this.body);
-			this.body.updatePosition(bodyPart.x, -bodyPart.y, bodyPart.z);
+			ModelPart bodyPart = baseModel.body;
+			RenderUtil.matchModelPartRot(bodyPart, body);
+			body.updatePosition(bodyPart.x, -bodyPart.y, bodyPart.z);
 		}
 	}
 
@@ -118,9 +125,7 @@ public class RangerArmorRenderer extends GeoArmorRenderer<RangerArmorItem> {
 		if (GetEntity()!=null){
 			if (!GetEntity().isInvisible()||GetEntity() instanceof ArmorStand) {
 				if (currentSlot == EquipmentSlot.FEET) {
-					setBoneVisible(this.body, true);
-					setBoneVisible(this.leftArm, true);
-					setBoneVisible(this.rightArm, true);
+					setAllVisible(true);
 				} else if (GetEntity().getItemBySlot(EquipmentSlot.FEET).getItem() instanceof RangerChangerItem BELT && BELT.isTransformed(GetEntity())) {
 					setBoneVisible(this.head, BELT.getPartsForSlot(GetEntity().getItemBySlot(EquipmentSlot.FEET),currentSlot,"head"));
 					setBoneVisible(this.body, BELT.getPartsForSlot(GetEntity().getItemBySlot(EquipmentSlot.FEET),currentSlot,"body"));

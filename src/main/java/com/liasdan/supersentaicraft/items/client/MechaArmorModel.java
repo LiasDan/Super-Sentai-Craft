@@ -4,7 +4,7 @@ import com.liasdan.supersentaicraft.SuperSentaiCraftCore;
 import com.liasdan.supersentaicraft.items.others.MechaArmorItem;
 import com.liasdan.supersentaicraft.items.others.MechaGattaiItem;
 
-import com.liasdan.supersentaicraft.world.attribute.AttributeRegistry;
+import com.liasdan.supersentaicraft.world.attribute.Attributes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
@@ -49,7 +49,7 @@ public class MechaArmorModel extends GeoModel<MechaArmorItem> {
 			EquipmentSlot slot = riderRenderer.getCurrentSlot();
 			ItemStack BELT = RIDER.getItemBySlot(EquipmentSlot.HEAD);
 			if (BELT.getItem() instanceof MechaGattaiItem DRIVER && (slot == EquipmentSlot.HEAD || DRIVER.isTransformed(RIDER))) {
-				return ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "textures/armor/mecha/" + DRIVER.GET_TEXT(BELT, slot, RIDER, DRIVER.Rider) + ".png");
+				return ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "textures/armor/mecha/" + DRIVER.getText(BELT, slot, RIDER, DRIVER.Rider) + ".png");
 			}
 		}
 		return ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "textures/armor/mecha/blank.png");
@@ -72,15 +72,15 @@ public class MechaArmorModel extends GeoModel<MechaArmorItem> {
 		Entity entity = state.getData(DataTickets.ENTITY);
 		if (entity instanceof LivingEntity RIDER) {
 
-			double GetTransformingOld =  RIDER.getAttribute(AttributeRegistry.IS_TRANSFORMING_OLD).getBaseValue();
-			double GetTransforming = RIDER.getAttribute(AttributeRegistry.IS_TRANSFORMING).getBaseValue();
+			double GetTransformingOld =  RIDER.getAttribute(Attributes.IS_TRANSFORMING_OLD).getBaseValue();
+			double GetTransforming = RIDER.getAttribute(Attributes.IS_TRANSFORMING).getBaseValue();
 
-			double GetBallOld =  RIDER.getAttribute(AttributeRegistry.BALL_ROT_OLD).getBaseValue();
-			double GetBall = RIDER.getAttribute(AttributeRegistry.BALL_ROT).getBaseValue();
-			double GetWheelOld =  RIDER.getAttribute(AttributeRegistry.WHEEL_ROT_OLD).getBaseValue();
-			double GetWheel = RIDER.getAttribute(AttributeRegistry.WHEEL_ROT).getBaseValue();
-			double GetCapeOld =  RIDER.getAttribute(AttributeRegistry.CAPE_ROT_OLD).getBaseValue();
-			double GetCape = RIDER.getAttribute(AttributeRegistry.CAPE_ROT).getBaseValue();
+			double GetBallOld =  RIDER.getAttribute(Attributes.BALL_ROT_OLD).getBaseValue();
+			double GetBall = RIDER.getAttribute(Attributes.BALL_ROT).getBaseValue();
+			double GetWheelOld =  RIDER.getAttribute(Attributes.WHEEL_ROT_OLD).getBaseValue();
+			double GetWheel = RIDER.getAttribute(Attributes.WHEEL_ROT).getBaseValue();
+			double GetCapeOld =  RIDER.getAttribute(Attributes.CAPE_ROT_OLD).getBaseValue();
+			double GetCape = RIDER.getAttribute(Attributes.CAPE_ROT).getBaseValue();
 
 			Float  Transforming = (float) Mth.lerp(state.getPartialTick(),GetTransformingOld,GetTransforming);
 			Float  wheel= (float) Mth.lerp(state.getPartialTick(),GetWheelOld,GetWheel);

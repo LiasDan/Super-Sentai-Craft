@@ -4,7 +4,7 @@ import com.liasdan.supersentaicraft.SuperSentaiCraftCore;
 import com.liasdan.supersentaicraft.items.sentai_50.GozyugerItems;
 import com.liasdan.supersentaicraft.items.others.RangerArmorItem;
 import com.liasdan.supersentaicraft.items.others.RangerChangerItem;
-import com.liasdan.supersentaicraft.world.attribute.AttributeRegistry;
+import com.liasdan.supersentaicraft.world.attribute.Attributes;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -22,9 +22,9 @@ public class TegaSwordItem extends RangerChangerItem{
 	}
 	
 	@Override
-	public String GET_TEXT(ItemStack itemstack, EquipmentSlot equipmentSlot, LivingEntity rider, String rangerName)
+	public String getText(ItemStack itemstack, EquipmentSlot equipmentSlot, LivingEntity rider, String rangerName)
 	{
-		String belt = ((RangerChangerItem)itemstack.getItem()).BELT_TEXT;
+		String belt = ((RangerChangerItem)itemstack.getItem()).beltText;
 		
 		boolean fly = !rider.onGround();
 		
@@ -33,33 +33,33 @@ public class TegaSwordItem extends RangerChangerItem{
 				return "blank";
 			}
 			else {
-				if (((RangerChangerItem) itemstack.getItem()).BELT_TEXT == null) {
-					belt = get_Form_Item(itemstack, 1).getBeltTex();
+				if (((RangerChangerItem) itemstack.getItem()).beltText == null) {
+					belt = getFormItem(itemstack, 1).getBeltTex();
 				}
 				return "belts/" + belt;
 			}
 		}
 		else if (equipmentSlot == EquipmentSlot.HEAD) {
-			if (get_Form_Item(itemstack,1) == GozyugerItems.WILD_GOZYU_WOLF_RING.get()) return "blank";
-			if (get_Form_Item(itemstack,1) == GozyugerItems.RYOU_TEGA_SWORD_RING.get()) return "blank";
-			if (get_Form_Item(itemstack,2) == GozyugerItems.RYOU_TEGA_SWORD_RING_OTHERS.get()) return "gozyu_tega_sword";
+			if (getFormItem(itemstack,1) == GozyugerItems.WILD_GOZYU_WOLF_RING.get()) return "blank";
+			if (getFormItem(itemstack,1) == GozyugerItems.RYOU_TEGA_SWORD_RING.get()) return "blank";
+			if (getFormItem(itemstack,2) == GozyugerItems.RYOU_TEGA_SWORD_RING_OTHERS.get()) return "gozyu_tega_sword";
             if (this == GozyugerItems.LEON_TEGA_SWORD.get())
-                if (get_Form_Item(itemstack,1) == GozyugerItems.GOZYU_LEON_RING.get()) return rangerName+"_armor";
+                if (getFormItem(itemstack,1) == GozyugerItems.GOZYU_LEON_RING.get()) return rangerName+"_armor";
                 else return rangerName+"_armor2";
 			else return rangerName+"_armor";
         }
 
-		else return get_Form_Item(itemstack,1).getRangerName(rangerName)+get_Form_Item(itemstack,1).getFormName(fly);
+		else return getFormItem(itemstack,1).getRiderName(rangerName)+getFormItem(itemstack,1).getFormName(fly);
 	}
 
 	public ResourceLocation getModelResource(ItemStack itemstack,RangerArmorItem animatable, EquipmentSlot slot, LivingEntity rider) {
 		int num = 1;
 		if (slot == EquipmentSlot.HEAD)num=2;
 
-		if (get_Form_Item(itemstack, 1).HasWingsIfFlying() && rider.getAttribute(AttributeRegistry.WINGS_OUT).getBaseValue()==1){
-			return ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "geo/"+get_Form_Item(itemstack, num).get_FlyingModel(this.Rider));
+		if (getFormItem(itemstack, 1).hasWingsIfFlying() && rider.getAttribute(Attributes.WINGS_OUT).getBaseValue()==1){
+			return ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "geo/" +getFormItem(itemstack, num).getFlyingModel(this.riderName));
 		}else
-			return ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "geo/"+get_Form_Item(itemstack, num).get_Model(this.Rider));
+			return ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "geo/" +getFormItem(itemstack, num).getModel(this.riderName));
 
 	}
 

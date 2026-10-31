@@ -38,7 +38,7 @@ public class GoseiCardItem extends BaseItem {
         ItemStack itemstack = player.getItemInHand(usedHand);
 
         if (!level.isClientSide() && player.getItemBySlot(EquipmentSlot.FEET).getItem() instanceof RangerChangerItem belt && belt.isTransformed(player)) {
-            if (ranger.equals(((RangerChangerItem) player.getItemBySlot(EquipmentSlot.FEET).getItem()).Rider)) {
+            if (ranger.equals(((RangerChangerItem) player.getItemBySlot(EquipmentSlot.FEET).getItem()).riderName)) {
                 switch (weapons) {
                     case "skick_sword":
                         ItemStack item = new ItemStack(GoseigerItems.SKICK_SWORD.get(), 1);

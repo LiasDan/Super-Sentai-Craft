@@ -31,7 +31,7 @@ public class GozyugerItems {
 			() -> new BaseItem(new Item.Properties()).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> GOZYU_WOLF_RING = ITEMS.register("gozyu_wolf_ring",
-            () -> new RangerFormChangeItem(new Item.Properties(),0,"","gozyu_wolf","gozyuger_belt",
+            () -> new RangerFormChangeItem(new Item.Properties(),"","gozyu_wolf","gozyuger_belt",
             		new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2,true,false))
@@ -45,10 +45,10 @@ public class GozyugerItems {
 							player.getX(), player.getY()+1,
 							player.getZ(), 30, 0, 0, 0, 1);
 				}
-			}.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).ChangeBeltModel("gozyuger_belt.geo.json").AddToTabList(RangerTabs.GOZYUGER));
+			}.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).changeBeltModel("gozyuger_belt.geo.json").AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> GOZYU_LEON_RING = ITEMS.register("gozyu_leon_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","gozyu_leon","gozyuger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","gozyu_leon","gozyuger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(EffectCore.SHOTBOOST, 40, 2,true,false))
@@ -62,10 +62,10 @@ public class GozyugerItems {
 							player.getX(), player.getY()+1,
 							player.getZ(), 30, 0, 0, 0, 1);
 				}
-			}.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).ChangeBeltModel("gozyuger_belt.geo.json").AddToTabList(RangerTabs.GOZYUGER));
+			}.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).changeBeltModel("gozyuger_belt.geo.json").AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> GOZYU_TYRANNO_RING = ITEMS.register("gozyu_tyranno_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","gozyu_tyranno","gozyuger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","gozyu_tyranno","gozyuger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false))
@@ -79,10 +79,10 @@ public class GozyugerItems {
 							player.getX(), player.getY()+1,
 							player.getZ(), 30, 0, 0, 0, 1);
 				}
-			}.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).ChangeBeltModel("gozyuger_belt.geo.json").AddToTabList(RangerTabs.GOZYUGER));
+			}.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).changeBeltModel("gozyuger_belt.geo.json").AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> GOZYU_EAGLE_RING = ITEMS.register("gozyu_eagle_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","gozyu_eagle","gozyuger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","gozyu_eagle","gozyuger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false),
@@ -97,10 +97,10 @@ public class GozyugerItems {
 							player.getX(), player.getY()+1,
 							player.getZ(), 100, 0, 0, 0, 1);
 				}
-			}.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).ChangeBeltModel("gozyuger_belt.geo.json").AddToTabList(RangerTabs.GOZYUGER));
+			}.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).changeBeltModel("gozyuger_belt.geo.json").AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> GOZYU_UNICORN_RING = ITEMS.register("gozyu_unicorn_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","gozyu_unicorn","gozyuger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","gozyu_unicorn","gozyuger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false))
@@ -113,39 +113,39 @@ public class GozyugerItems {
 							player.getX(), player.getY()+1,
 							player.getZ(), 100, 0, 0, 0, 1);
 				}
-			}.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).ChangeBeltModel("gozyuger_belt.geo.json").AddToTabList(RangerTabs.GOZYUGER));
+			}.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).changeBeltModel("gozyuger_belt.geo.json").AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> GOZYU_POLAR_RING_2 = ITEMS.register("gozyu_polar_ring2",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","gozyu_polar","gozyu_polar_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","gozyu_polar","gozyu_polar_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
-					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false)).ChangeBeltModel("gozyuger_belt.geo.json"));
+					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false)).changeBeltModel("gozyuger_belt.geo.json"));
 
 	public static final DeferredItem<Item> GOZYU_POLAR_RING = ITEMS.register("gozyu_polar_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_robe","gozyu_polar","gozyu_polar_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_robe","gozyu_polar","gozyu_polar_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false))
-			.addSwitchForm(GOZYU_POLAR_RING_2.get()).ChangeBeltModel("gozyuger_belt.geo.json").AddToTabList(RangerTabs.GOZYUGER));
+			.addSwitchForm(GOZYU_POLAR_RING_2.get()).changeBeltModel("gozyuger_belt.geo.json").AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> TEGA_JUNE_RING = ITEMS.register("tega_june_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","ring_hunter_garyudo","blank",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","ring_hunter_garyudo","blank",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2,true,false))
-	 		.HasCape().AddToTabList(RangerTabs.GOZYUGER));
+	 		.hasCape().AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> TEGA_JUNE_RING_GARYUDO = ITEMS.register("tega_june_ring_garyudo",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_tega_june","ring_hunter_garyudo","blank",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_tega_june","ring_hunter_garyudo","blank",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 3,true,false))
-			.HasCape());
+			.hasCape());
 
 	public static final DeferredItem<Item> WILD_GOZYU_WOLF_RING = ITEMS.register("wild_gozyu_wolf_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_wild","gozyu_wolf","gozyuger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_wild","gozyu_wolf","gozyuger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 3,true,false),
@@ -164,7 +164,7 @@ public class GozyugerItems {
 			}.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> RYOU_TEGA_SWORD_RING_OTHERS = ITEMS.register("ryou_tega_sword_ring_others",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 5,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 5,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 5,true,false),
@@ -182,10 +182,10 @@ public class GozyugerItems {
 							player.getX(), player.getY()+1,
 							player.getZ(), 100, 0, 0, 0, 1);
 				}
-			}.BackToBase().ChangeSlot(2).HasCape().AddCompatibilityList(GOZYUGER2));
+			}.resetFormToBase().changeSlot(2).hasCape().addCompatibilityList(GOZYUGER2));
 
 	public static final DeferredItem<Item> RYOU_TEGA_SWORD_RING = ITEMS.register("ryou_tega_sword_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_tega_sword","gozyu_wolf","gozyuger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_tega_sword","gozyu_wolf","gozyuger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 5,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 5,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 5,true,false),
@@ -203,10 +203,10 @@ public class GozyugerItems {
 							player.getX(), player.getY()+1,
 							player.getZ(), 100, 0, 0, 0, 1);
 				}
-			}.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).HasCape().addAlternative(RYOU_TEGA_SWORD_RING_OTHERS.get()).AddToTabList(RangerTabs.GOZYUGER));
+			}.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).hasCape().addAlternative(RYOU_TEGA_SWORD_RING_OTHERS.get()).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> TEGA_NAGURE_RING_2 = ITEMS.register("tega_nagure_ring2",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_tega_nagure","gozyu_polar","gozyu_polar_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_tega_nagure","gozyu_polar","gozyu_polar_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 5,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 5,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 5,true,false),
@@ -214,10 +214,10 @@ public class GozyugerItems {
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false),
 					new MobEffectInstance(EffectCore.FLYING, 40, 0,true,false),
 					new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 0,true,false),
-					new MobEffectInstance(MobEffects.WATER_BREATHING, 40, 0,true,false)).ChangeBeltModel("gozyuger_belt.geo.json"));
+					new MobEffectInstance(MobEffects.WATER_BREATHING, 40, 0,true,false)).changeBeltModel("gozyuger_belt.geo.json"));
 
 	public static final DeferredItem<Item> TEGA_NAGURE_RING = ITEMS.register("tega_nagure_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_tega_nagure_robe","gozyu_polar","gozyu_polar_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_tega_nagure_robe","gozyu_polar","gozyu_polar_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 5,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 5,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 5,true,false),
@@ -226,324 +226,324 @@ public class GozyugerItems {
 					new MobEffectInstance(EffectCore.FLYING, 40, 0,true,false),
 					new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 0,true,false),
 					new MobEffectInstance(MobEffects.WATER_BREATHING, 40, 0,true,false))
-					.addSwitchForm(TEGA_NAGURE_RING_2.get()).ChangeBeltModel("gozyuger_belt.geo.json").AddToTabList(RangerTabs.GOZYUGER));
+					.addSwitchForm(TEGA_NAGURE_RING_2.get()).changeBeltModel("gozyuger_belt.geo.json").AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> GORANGER_RING_GOZYU = ITEMS.register("goranger_ring_gozyu",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","universe_senshi","gozyuger_belt_01",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","universe_senshi","gozyuger_belt_01",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(EffectCore.BOOST, 40, 2,true,false))
-			.ChangeRangerName("akaranger").ChangeBeltModel("gozyuger_belt.geo.json").HasCape());
+			.changeRiderName("akaranger").changeBeltModel("gozyuger_belt.geo.json").hasCape());
 
 	public static final DeferredItem<Item> GORANGER_RING = ITEMS.register("goranger_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_01",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_01",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(EffectCore.BOOST, 40, 2,true,false))
-			.ChangeRangerName("akaranger_gozyu").ChangeBeltModel("gozyuger_belt.geo.json").HasCape()
-			.addAlternative(GORANGER_RING_GOZYU.get()).AddCompatibilityList(GOZYUGER).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("akaranger_gozyu").changeBeltModel("gozyuger_belt.geo.json").hasCape()
+			.addAlternative(GORANGER_RING_GOZYU.get()).addCompatibilityList(GOZYUGER).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> JAKQ_RING = ITEMS.register("jakq_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_02",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_02",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false))
-			.ChangeRangerName("spade_ace").ChangeBeltModel("gozyuger_belt.geo.json").HasCape().AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("spade_ace").changeBeltModel("gozyuger_belt.geo.json").hasCape().addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> BATTLE_FEVER_RING_KILLER = ITEMS.register("battle_fever_ring_killer",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_killer","universe_senshi","gozyuger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_killer","universe_senshi","gozyuger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 3,true,false))
-			.ChangeRangerName("battle_japan"));
+			.changeRiderName("battle_japan"));
 
 	public static final DeferredItem<Item> BATTLE_FEVER_RING_GOZYU = ITEMS.register("battle_fever_ring_gozyu",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","universe_senshi","gozyuger_belt_03",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","universe_senshi","gozyuger_belt_03",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false))
-			.ChangeRangerName("battle_japan").ChangeBeltModel("gozyuger_belt.geo.json").addSwitchForm(BATTLE_FEVER_RING_KILLER.get()));
+			.changeRiderName("battle_japan").changeBeltModel("gozyuger_belt.geo.json").addSwitchForm(BATTLE_FEVER_RING_KILLER.get()));
 
 	public static final DeferredItem<Item> BATTLE_FEVER_RING = ITEMS.register("battle_fever_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_03",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_03",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false))
-			.ChangeRangerName("battle_japan").ChangeBeltModel("gozyuger_belt.geo.json").addAlternative(BATTLE_FEVER_RING_GOZYU.get())
-			.AddCompatibilityList(GOZYUGER).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("battle_japan").changeBeltModel("gozyuger_belt.geo.json").addAlternative(BATTLE_FEVER_RING_GOZYU.get())
+			.addCompatibilityList(GOZYUGER).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> DENZIMAN_RING = ITEMS.register("denziman_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_04",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_04",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 2,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false))
-			.ChangeRangerName("denzi_red").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("denzi_red").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> SUN_VULCAN_RING = ITEMS.register("sun_vulcan_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_05",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_05",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(EffectCore.FLYING, 40, 2,true,false),
 					new MobEffectInstance(EffectCore.SLASH, 40, 2,true,false))
-			.ChangeRangerName("vul_eagle").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("vul_eagle").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> GOGGLE_V_RING = ITEMS.register("goggle_v_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_06",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_06",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false))
-			.ChangeRangerName("goggle_red").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("goggle_red").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> DYNAMAN_RING = ITEMS.register("dynaman_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_07",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_07",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false))
-			.ChangeRangerName("dyna_red").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("dyna_red").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> BIOMAN_RING = ITEMS.register("bioman_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_08",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_08",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false),
 					new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 0,true,false),
 					new MobEffectInstance(EffectCore.SLASH, 40, 2,true,false))
-			.ChangeRangerName("red_one").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("red_one").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> CHANGEMAN_RING = ITEMS.register("changeman_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_09",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_09",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false))
-			.ChangeRangerName("change_dragon").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("change_dragon").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> FLASHMAN_RING = ITEMS.register("flashman_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_10",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_10",
                     new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 3,true,false),
                     new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 3,true,false))
-            .ChangeRangerName("red_flash").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+            .changeRiderName("red_flash").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> MASKMAN_RING = ITEMS.register("maskman_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_11",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_11",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 2,true,false))
-			.ChangeRangerName("red_mask").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("red_mask").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> LIVEMAN_RING = ITEMS.register("liveman_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_12",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_12",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2,true,false))
-			.ChangeRangerName("red_falcon").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("red_falcon").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> TURBORANGER_RING = ITEMS.register("turboranger_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_13",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_13",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false))
-			.ChangeRangerName("red_turbo").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS)	.AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("red_turbo").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS)	.AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> FIVEMAN_RING = ITEMS.register("fiveman_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_14",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_14",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false))
-			.ChangeRangerName("five_red").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("five_red").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> JETMAN_RING = ITEMS.register("jetman_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_15",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_15",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false),
 					new MobEffectInstance(EffectCore.FLYING, 40, 2,true,false))
-			.ChangeRangerName("red_hawk").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("red_hawk").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> ZYURANGER_RING = ITEMS.register("zyuranger_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_16",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_16",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 0,true,false))
-			.ChangeRangerName("tyranno_ranger").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("tyranno_ranger").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> DAIRANGER_RING = ITEMS.register("dairanger_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_17",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_17",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 0,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false),
 					new MobEffectInstance(EffectCore.FIREPUNCH, 40, 2,true,false))
-			.ChangeRangerName("ryuu_ranger").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("ryuu_ranger").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> KAKURANGER_RING = ITEMS.register("kakuranger_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_18",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_18",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false),
 					new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 0,true,false),
 					new MobEffectInstance(EffectCore.NINJA_SMOKE, 40, 0,true,false))
-			.ChangeRangerName("ninja_red").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("ninja_red").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> OHRANGER_RING = ITEMS.register("ohranger_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_19",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_19",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false))
-			.ChangeRangerName("oh_red").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("oh_red").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> CARRANGER_RING = ITEMS.register("carranger_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_20",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_20",
             		new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false))
-			.ChangeRangerName("red_racer").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("red_racer").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> CARRANGER_RING_BOUSOU = ITEMS.register("carranger_ring_bousou",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_bousou","universe_senshi","gozyuger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_bousou","universe_senshi","gozyuger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false))
-			.ChangeRangerName("red_racer").AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("red_racer").AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> MEGARANGER_RING = ITEMS.register("megaranger_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_21",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_21",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 0,true,false))
-			.ChangeRangerName("mega_red").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("mega_red").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> GINGAMAN_RING = ITEMS.register("gingaman_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_22",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_22",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2,true,false),
 					new MobEffectInstance(EffectCore.SLASH, 40, 2,true,false))
-			.ChangeRangerName("ginga_red").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("ginga_red").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> GOGO_V_RING = ITEMS.register("gogo_v_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_23",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_23",
                     new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 3,true,false),
                     new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
                     new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 0,true,false))
-            .ChangeRangerName("go_red").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+            .changeRiderName("go_red").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> TIMERANGER_RING = ITEMS.register("timeranger_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_24",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_24",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false))
-			.ChangeRangerName("time_red").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("time_red").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> GAORANGER_RING = ITEMS.register("gaoranger_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_25",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_25",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false))
-			.ChangeRangerName("gao_red").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("gao_red").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> HURRICANEGER_RING = ITEMS.register("hurricaneger_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_26",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_26",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false))
-			.ChangeRangerName("hurricane_red").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("hurricane_red").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> ABARANGER_RING = ITEMS.register("abaranger_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_27",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_27",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false),
 					new MobEffectInstance(EffectCore.PUNCH, 40, 2,true,false))
-			.ChangeRangerName("aba_red").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("aba_red").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> DEKARANGER_RING_ARMED = ITEMS.register("dekaranger_ring_armed",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_premier","universe_senshi","gozyuger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_premier","universe_senshi","gozyuger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false))
-			.ChangeRangerName("deka_red"));
+			.changeRiderName("deka_red"));
 
 	public static final DeferredItem<Item> DEKARANGER_RING_GOZYU = ITEMS.register("dekaranger_ring_gozyu",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","universe_senshi","gozyuger_belt_28",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","universe_senshi","gozyuger_belt_28",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false))
-			.ChangeRangerName("deka_red").ChangeBeltModel("gozyuger_belt.geo.json").addSwitchForm(DEKARANGER_RING_ARMED.get()));
+			.changeRiderName("deka_red").changeBeltModel("gozyuger_belt.geo.json").addSwitchForm(DEKARANGER_RING_ARMED.get()));
 
 	public static final DeferredItem<Item> DEKARANGER_RING = ITEMS.register("dekaranger_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_28",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_28",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false))
-			.ChangeRangerName("deka_red").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGER).addAlternative(DEKARANGER_RING_GOZYU.get()).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("deka_red").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGER).addAlternative(DEKARANGER_RING_GOZYU.get()).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> MAGIRANGER_RING = ITEMS.register("magiranger_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_29",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_29",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false))
-			.ChangeRangerName("magi_red").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("magi_red").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> BOUKENGER_RING = ITEMS.register("boukenger_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","don_momotarou","gozyuger_belt_30",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","don_momotarou","gozyuger_belt_30",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2,true,false))
-			.ChangeRangerName("bouken_red").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("bouken_red").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> GEKIRANGER_RING = ITEMS.register("gekiranger_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_31",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_31",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2,true,false))
-			.ChangeRangerName("geki_red").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("geki_red").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> GO_ONGER_RING = ITEMS.register("go_onger_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_32",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_32",
                     new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
                     new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
                     new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 3,true,false),
                     new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false),
                     new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false))
-            .ChangeRangerName("go_on_red").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+            .changeRiderName("go_on_red").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> SHINKENGER_RING = ITEMS.register("shinkenger_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_33",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_33",
                     new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
                     new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
                     new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 2,true,false),
                     new MobEffectInstance(EffectCore.SLASH, 40, 2,true,false),
                     new MobEffectInstance(EffectCore.FIRESLASH, 40, 2,true,false))
-            .ChangeRangerName("shinken_red").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+            .changeRiderName("shinken_red").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
     public static final DeferredItem<Item> SHINKENGER_RING_BOOSTED = ITEMS.register("shinkenger_ring_boosted",
-            () -> new RangerFormChangeItem(new Item.Properties(),0,"","universe_senshi","gozyuger_belt_33_1",
+            () -> new RangerFormChangeItem(new Item.Properties(),"","universe_senshi","gozyuger_belt_33_1",
                     new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 2,true,false),
                     new MobEffectInstance(EffectCore.FIRESLASH, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 4,true,false),
@@ -551,79 +551,79 @@ public class GozyugerItems {
             		new MobEffectInstance(MobEffects.JUMP, 40, 3,true,false),
             		new MobEffectInstance(EffectCore.SLASH, 40, 4,true,false),
             		new MobEffectInstance(EffectCore.FLYING, 40, 4,true,false))
-            .ChangeRangerName("shinken_red_super").ChangeBeltModel("gozyuger_belt.geo.json").AddToTabList(RangerTabs.GOZYUGER));
+            .changeRiderName("shinken_red_super").changeBeltModel("gozyuger_belt.geo.json").AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> GOSEIGER_RING = ITEMS.register("goseiger_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_34",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_34",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false))
-			.ChangeRangerName("gosei_red").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("gosei_red").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> GOKAIGER_RING = ITEMS.register("gokaiger_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_35",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_35",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false))
-			.ChangeRangerName("gokai_red").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("gokai_red").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> GO_BUSTERS_RING = ITEMS.register("go_busters_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_36",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_36",
                     new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
                     new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
                     new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 4,true,false))
-            .ChangeRangerName("red_buster").ChangeBeltModel("gozyuger_belt1.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+            .changeRiderName("red_buster").changeBeltModel("gozyuger_belt1.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> KYORYUGER_RING = ITEMS.register("kyoryuger_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_37",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_37",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 3,true,false),
 					new MobEffectInstance(EffectCore.SHOTBOOST, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 0,true,false))
-			.ChangeRangerName("kyoryu_red_gozyu").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("kyoryu_red_gozyu").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> TOQGER_RING = ITEMS.register("toqger_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_38",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_38",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false))
-			.ChangeRangerName("toq_1gou").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("toq_1gou").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> NINNINGER_RING = ITEMS.register("ninninger_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_39",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_39",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false))
-			.ChangeRangerName("aka_ninger").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("aka_ninger").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> ZYUOHGER_RING_GORILLA = ITEMS.register("zyuohger_ring_gorilla",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","gozyu_leon","gozyuger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","gozyu_leon","gozyuger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 5,true,false),
-					new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 400, 2,true,false)).ChangeRangerName("zyuoh_gorilla"));
+					new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 400, 2,true,false)).changeRiderName("zyuoh_gorilla"));
 
 	public static final DeferredItem<Item> ZYUOHGER_RING = ITEMS.register("zyuohger_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_40",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_40",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 2,true,false),
 					new MobEffectInstance(EffectCore.FLYING, 40, 2,true,false))
-			.addSwitchForm(ZYUOHGER_RING_GORILLA.get()).ifFlyingModelResource(null)
-			.ChangeRangerName("zyuoh_eagle").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+			.addSwitchForm(ZYUOHGER_RING_GORILLA.get()).hasFlyingWings(null)
+			.changeRiderName("zyuoh_eagle").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> KYURANGER_RING = ITEMS.register("kyuranger_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_41",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_41",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.LUCK, 40, 2,true,false))
-			.ChangeRangerName("shishi_red").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("shishi_red").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> LUPINRANGER_RING_SUPER = ITEMS.register("lupinranger_ring_super",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_super","universe_senshi","gozyuger_belt_42_1",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_super","universe_senshi","gozyuger_belt_42_1",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 5,true,false),
 					new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 0,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 5,true,false),
@@ -633,19 +633,19 @@ public class GozyugerItems {
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false),
 					new MobEffectInstance(EffectCore.SHOTBOOST, 40, 5,true,false),
 					new MobEffectInstance(EffectCore.FLYING, 40, 0,true,false))
-			.ChangeRangerName("lupin_red").ChangeBeltModel("gozyuger_belt.geo.json").HasCape().AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("lupin_red").changeBeltModel("gozyuger_belt.geo.json").hasCape().AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> LUPINRANGER_RING = ITEMS.register("lupinranger_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_42",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_42",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false),
 					new MobEffectInstance(EffectCore.SHOTBOOST, 40, 2,true,false))
-			.ChangeRangerName("lupin_red").ChangeBeltModel("gozyuger_belt.geo.json").HasCape().AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("lupin_red").changeBeltModel("gozyuger_belt.geo.json").hasCape().addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> PATRANGER_RING_SUPER = ITEMS.register("patranger_ring_super",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_super","universe_senshi","gozyuger_belt_43_1",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_super","universe_senshi","gozyuger_belt_43_1",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 5,true,false),
 					new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 0,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
@@ -653,106 +653,106 @@ public class GozyugerItems {
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 5,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false),
 					new MobEffectInstance(EffectCore.SHOTBOOST, 40, 5,true,false))
-			.ChangeRangerName("patren_1gou").ChangeBeltModel("gozyuger_belt.geo.json").AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("patren_1gou").changeBeltModel("gozyuger_belt.geo.json").AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> PATRANGER_RING = ITEMS.register("patranger_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_43",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_43",
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 1,true,false),
 					new MobEffectInstance(EffectCore.SHOTBOOST, 40, 2,true,false))
-			.ChangeRangerName("patren_1gou").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("patren_1gou").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> RYUSOULGER_RING = ITEMS.register("ryusoulger_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_44",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_44",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2,true,false),
 					new MobEffectInstance(EffectCore.SLASH, 40, 2,true,false))
-			.ChangeRangerName("ryusoul_red").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("ryusoul_red").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
     public static final DeferredItem<Item> KIRAMEIGER_RING_GOZYU = ITEMS.register("kirameiger_ring_gozyu",
-            () -> new RangerFormChangeItem(new Item.Properties(),0,"","universe_senshi","gozyuger_belt_45",
+            () -> new RangerFormChangeItem(new Item.Properties(),"","universe_senshi","gozyuger_belt_45",
                     new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
                     new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
                     new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false),
                     new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false))
-            .ChangeRangerName("kiramei_red").ChangeBeltModel("gozyuger_belt.geo.json"));
+            .changeRiderName("kiramei_red").changeBeltModel("gozyuger_belt.geo.json"));
 
     public static final DeferredItem<Item> KIRAMEIGER_RING = ITEMS.register("kirameiger_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_45",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_45",
                     new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
                     new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
                     new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false),
                     new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false))
-            .ChangeRangerName("kiramei_red_gozyu").ChangeBeltModel("gozyuger_belt.geo.json")
-			.addAlternative(KIRAMEIGER_RING_GOZYU.get()).AddCompatibilityList(GOZYUGER).AddToTabList(RangerTabs.GOZYUGER));
+            .changeRiderName("kiramei_red_gozyu").changeBeltModel("gozyuger_belt.geo.json")
+			.addAlternative(KIRAMEIGER_RING_GOZYU.get()).addCompatibilityList(GOZYUGER).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> ZENKAIGER_RING_BLACK = ITEMS.register("zenkaiger_ring_black",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","universe_senshi","gozyuger_belt_46",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","universe_senshi","gozyuger_belt_46",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false))
-			.ChangeRangerName("zenkaizer_black").ChangeBeltModel("gozyuger_belt.geo.json"));
+			.changeRiderName("zenkaizer_black").changeBeltModel("gozyuger_belt.geo.json"));
 
 	public static final DeferredItem<Item> ZENKAIGER_RING_GOZYU = ITEMS.register("zenkaiger_ring_gozyu",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","universe_senshi","gozyuger_belt_46",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","universe_senshi","gozyuger_belt_46",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false))
-			.ChangeRangerName("zenkaizer").ChangeBeltModel("gozyuger_belt.geo.json").addSwitchForm(ZENKAIGER_RING_BLACK.get()));
+			.changeRiderName("zenkaizer").changeBeltModel("gozyuger_belt.geo.json").addSwitchForm(ZENKAIGER_RING_BLACK.get()));
 
 	public static final DeferredItem<Item> ZENKAIGER_RING = ITEMS.register("zenkaiger_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_46",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_46",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false))
-			.ChangeRangerName("zenkaizer").ChangeBeltModel("gozyuger_belt.geo.json").addAlternative(ZENKAIGER_RING_GOZYU.get()).AddCompatibilityList(GOZYUGER).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("zenkaizer").changeBeltModel("gozyuger_belt.geo.json").addAlternative(ZENKAIGER_RING_GOZYU.get()).addCompatibilityList(GOZYUGER).AddToTabList(RangerTabs.GOZYUGER));
 
     public static final DeferredItem<Item> DONBROTHERS_RING_GOZYU2 = ITEMS.register("donbrothers_ring_gozyu2",
-            () -> new RangerFormChangeItem(new Item.Properties(),0,"_pm","universe_senshi","gozyuger_belt_47",
+            () -> new RangerFormChangeItem(new Item.Properties(),"_pm","universe_senshi","gozyuger_belt_47",
                     new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
                     new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
                     new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2,true,false))
-            .ChangeRangerName("don_momotarou").ChangeBeltModel("gozyuger_belt.geo.json"));
+            .changeRiderName("don_momotarou").changeBeltModel("gozyuger_belt.geo.json"));
 
     public static final DeferredItem<Item> DONBROTHERS_RING_GOZYU = ITEMS.register("donbrothers_ring_gozyu",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","universe_senshi","gozyuger_belt_47",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","universe_senshi","gozyuger_belt_47",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2,true,false))
-			.ChangeRangerName("don_momotarou").ChangeBeltModel("gozyuger_belt.geo.json").addSwitchForm(DONBROTHERS_RING_GOZYU2.get()));
+			.changeRiderName("don_momotarou").changeBeltModel("gozyuger_belt.geo.json").addSwitchForm(DONBROTHERS_RING_GOZYU2.get()));
 
 	public static final DeferredItem<Item> DONBROTHERS_RING = ITEMS.register("donbrothers_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_47",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_47",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false),
 					new MobEffectInstance(EffectCore.SLASH, 40, 2,true,false))
-			.ChangeRangerName("don_momotarou_gozyu").ChangeBeltModel("gozyuger_belt.geo.json")
-			.addAlternative(DONBROTHERS_RING_GOZYU.get()).AddCompatibilityList(GOZYUGER).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("don_momotarou_gozyu").changeBeltModel("gozyuger_belt.geo.json")
+			.addAlternative(DONBROTHERS_RING_GOZYU.get()).addCompatibilityList(GOZYUGER).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> KING_OHGER_RING = ITEMS.register("king_ohger_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_48",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_48",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2,true,false))
-			.ChangeRangerName("kuwagata_ohger").ChangeBeltModel("gozyuger_belt.geo.json").ChangeModel("king_ohger.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("kuwagata_ohger").changeBeltModel("gozyuger_belt.geo.json").changeModel("king_ohger.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 
 	public static final DeferredItem<Item> BOONBOOMGER_RING = ITEMS.register("boonboomger_ring",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","","gozyuger_belt_49",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","","gozyuger_belt_49",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2,true,false))
-			.ChangeRangerName("bun_red").ChangeBeltModel("gozyuger_belt.geo.json").AddCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
+			.changeRiderName("bun_red").changeBeltModel("gozyuger_belt.geo.json").addCompatibilityList(GOZYUGERS).AddToTabList(RangerTabs.GOZYUGER));
 	
 	public static final DeferredItem<Item> GOZYUGER_HELMET = ITEMS.register("gozyuger_head",
             () -> new RangerArmorItem(ArmorMaterials.DIAMOND, ArmorItem.Type.HELMET, new Item.Properties()).AddToTabList(RangerTabs.GOZYUGER).ChangeRepairItem(GOZYUGER_RING.get()));
@@ -763,19 +763,19 @@ public class GozyugerItems {
     
     public static final DeferredItem<Item> WOLF_TEGA_SWORD = ITEMS.register("wolf_tega_sword",
     		() -> new TegaSwordItem(ArmorMaterials.DIAMOND,"gozyu_wolf",GOZYU_WOLF_RING,GOZYUGER_HELMET,GOZYUGER_CHESTPLATE,GOZYUGER_LEGGINGS,new Item.Properties())
-					.Add_Extra_Base_Form_Items(OtherItems.BLANK_FORM).AddToTabList(RangerTabs.GOZYUGER).ChangeRepairItem(GOZYUGER_RING.get()));
+					.addExtraBaseFormItems(OtherItems.BLANK_FORM).AddToTabList(RangerTabs.GOZYUGER).ChangeRepairItem(GOZYUGER_RING.get()));
 	public static final DeferredItem<Item> LEON_TEGA_SWORD = ITEMS.register("leon_tega_sword",
 			() -> new TegaSwordItem(ArmorMaterials.DIAMOND,"gozyu_leon",GOZYU_LEON_RING,GOZYUGER_HELMET,GOZYUGER_CHESTPLATE,GOZYUGER_LEGGINGS,new Item.Properties())
-					.Add_Extra_Base_Form_Items(OtherItems.BLANK_FORM).AddToTabList(RangerTabs.GOZYUGER).ChangeRepairItem(GOZYUGER_RING.get()));
+					.addExtraBaseFormItems(OtherItems.BLANK_FORM).AddToTabList(RangerTabs.GOZYUGER).ChangeRepairItem(GOZYUGER_RING.get()));
 	public static final DeferredItem<Item> TYRANNO_TEGA_SWORD = ITEMS.register("tyranno_tega_sword",
 			() -> new TegaSwordItem(ArmorMaterials.DIAMOND,"gozyu_tyranno",GOZYU_TYRANNO_RING,GOZYUGER_HELMET,GOZYUGER_CHESTPLATE,GOZYUGER_LEGGINGS,new Item.Properties())
-					.Add_Extra_Base_Form_Items(OtherItems.BLANK_FORM).AddToTabList(RangerTabs.GOZYUGER).ChangeRepairItem(GOZYUGER_RING.get()));
+					.addExtraBaseFormItems(OtherItems.BLANK_FORM).AddToTabList(RangerTabs.GOZYUGER).ChangeRepairItem(GOZYUGER_RING.get()));
 	public static final DeferredItem<Item> EAGLE_TEGA_SWORD = ITEMS.register("eagle_tega_sword",
 			() -> new TegaSwordItem(ArmorMaterials.DIAMOND,"gozyu_eagle",GOZYU_EAGLE_RING,GOZYUGER_HELMET,GOZYUGER_CHESTPLATE,GOZYUGER_LEGGINGS,new Item.Properties())
-					.Add_Extra_Base_Form_Items(OtherItems.BLANK_FORM).AddToTabList(RangerTabs.GOZYUGER).ChangeRepairItem(GOZYUGER_RING.get()));
+					.addExtraBaseFormItems(OtherItems.BLANK_FORM).AddToTabList(RangerTabs.GOZYUGER).ChangeRepairItem(GOZYUGER_RING.get()));
 	public static final DeferredItem<Item> UNICORN_TEGA_SWORD = ITEMS.register("unicorn_tega_sword",
 			() -> new TegaSwordItem(ArmorMaterials.DIAMOND,"gozyu_unicorn",GOZYU_UNICORN_RING,GOZYUGER_HELMET,GOZYUGER_CHESTPLATE,GOZYUGER_LEGGINGS,new Item.Properties())
-					.Add_Extra_Base_Form_Items(OtherItems.BLANK_FORM).AddToTabList(RangerTabs.GOZYUGER).ChangeRepairItem(GOZYUGER_RING.get()));
+					.addExtraBaseFormItems(OtherItems.BLANK_FORM).AddToTabList(RangerTabs.GOZYUGER).ChangeRepairItem(GOZYUGER_RING.get()));
 
 	public static final DeferredItem<Item> POLAR_GOODE_BURN = ITEMS.register("polar_goode_burn",
 			() -> new RangerChangerItem(ArmorMaterials.DIAMOND,"gozyu_polar",GOZYU_POLAR_RING,GOZYUGER_HELMET,GOZYUGER_CHESTPLATE,GOZYUGER_LEGGINGS,new Item.Properties())

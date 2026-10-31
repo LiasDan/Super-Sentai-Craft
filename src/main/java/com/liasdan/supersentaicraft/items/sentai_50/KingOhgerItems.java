@@ -34,94 +34,94 @@ public class KingOhgerItems {
             () -> new BaseDropItem(new Item.Properties(), ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "items/empty_shugod_soul")).AddToTabList(RangerTabs.KING_OHGER));
 
 	public static final DeferredItem<Item> GOD_KUWAGATA_SOUL_RI = ITEMS.register("god_kuwagata_soul_ri",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_ryouga_issen","kuwagata_ohger","king_ohger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_ryouga_issen","kuwagata_ohger","king_ohger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 3,true,false))
-			.IsGlowing().ChangeBeltModel("rangerbeltweapon.geo.json").AddNeedItemList(SHUGODOM));
+			.isGlowing().changeBeltModel("rangerbeltweapon.geo.json").addNeedItemList(SHUGODOM));
 
 	public static final DeferredItem<Item> GOD_KUWAGATA_SOUL = ITEMS.register("god_kuwagata_soul",
-            () -> new RangerFormChangeItem(new Item.Properties(),0,"","kuwagata_ohger","king_ohger_belt",
+            () -> new RangerFormChangeItem(new Item.Properties(),"","kuwagata_ohger","king_ohger_belt",
             		new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false))
-			.addShiftForm(GOD_KUWAGATA_SOUL_RI.get()).ChangeModel("king_ohger.geo.json").ChangeBeltModel("rangerbeltweapon.geo.json").AddToTabList(RangerTabs.KING_OHGER));
+			.addShiftForm(GOD_KUWAGATA_SOUL_RI.get()).changeModel("king_ohger.geo.json").changeBeltModel("rangerbeltweapon.geo.json").AddToTabList(RangerTabs.KING_OHGER));
 
 	public static final DeferredItem<Item> GOD_TONBO_SOUL_RI = ITEMS.register("god_tonbo_soul_ri",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_ryouga_issen","tonbo_ohger","king_ohger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_ryouga_issen","tonbo_ohger","king_ohger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false),
 					new MobEffectInstance(EffectCore.SHOTBOOST, 40, 3,true,false),
 					new MobEffectInstance(EffectCore.FLYING, 40, 3,true,false),
 					new MobEffectInstance(EffectCore.THUNDERSHOT, 40, 3,true,false))
-			.IsGlowing().ChangeBeltModel("rangerbeltweapon.geo.json").AddNeedItemList(NKOSOPA));
+			.isGlowing().changeBeltModel("rangerbeltweapon.geo.json").addNeedItemList(NKOSOPA));
 
 	public static final DeferredItem<Item> GOD_TONBO_SOUL = ITEMS.register("god_tonbo_soul",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","tonbo_ohger","king_ohger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","tonbo_ohger","king_ohger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false),
 					new MobEffectInstance(EffectCore.SHOTBOOST, 40, 2,true,false))
-			.addShiftForm(GOD_TONBO_SOUL_RI.get()).ChangeModel("king_ohger.geo.json").ChangeBeltModel("rangerbeltweapon.geo.json").AddToTabList(RangerTabs.KING_OHGER));
+			.addShiftForm(GOD_TONBO_SOUL_RI.get()).changeModel("king_ohger.geo.json").changeBeltModel("rangerbeltweapon.geo.json").AddToTabList(RangerTabs.KING_OHGER));
 
 	public static final DeferredItem<Item> GOD_KAMAKIRI_SOUL_RI = ITEMS.register("god_kamakiri_soul_ri",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_ryouga_issen","kamakiri_ohger","king_ohger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_ryouga_issen","kamakiri_ohger","king_ohger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 3,true,false),
 					new MobEffectInstance(EffectCore.SLASH, 40, 3,true,false))
-			.IsGlowing().ChangeBeltModel("rangerbeltweapon.geo.json").AddNeedItemList(ISHABANA));
+			.isGlowing().changeBeltModel("rangerbeltweapon.geo.json").addNeedItemList(ISHABANA));
 
 	public static final DeferredItem<Item> GOD_KAMAKIRI_SOUL = ITEMS.register("god_kamakiri_soul",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","kamakiri_ohger","king_ohger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","kamakiri_ohger","king_ohger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2,true,false),
 					new MobEffectInstance(EffectCore.SLASH, 40, 2,true,false))
-			.addShiftForm(GOD_KAMAKIRI_SOUL_RI.get()).ChangeModel("king_ohger.geo.json").ChangeBeltModel("rangerbeltweapon.geo.json").AddToTabList(RangerTabs.KING_OHGER));
+			.addShiftForm(GOD_KAMAKIRI_SOUL_RI.get()).changeModel("king_ohger.geo.json").changeBeltModel("rangerbeltweapon.geo.json").AddToTabList(RangerTabs.KING_OHGER));
 
 	public static final DeferredItem<Item> GOD_PAPILLON_SOUL_RI = ITEMS.register("god_papillon_soul_ri",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_ryouga_issen","papillon_ohger","king_ohger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_ryouga_issen","papillon_ohger","king_ohger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 3,true,false),
 					new MobEffectInstance(EffectCore.FLYING, 40, 0,true,false))
-			.IsGlowing().ChangeBeltModel("rangerbeltweapon.geo.json").AddNeedItemList(GOKKAN));
+			.isGlowing().changeBeltModel("rangerbeltweapon.geo.json").addNeedItemList(GOKKAN));
 
 	public static final DeferredItem<Item> GOD_PAPILLON_SOUL = ITEMS.register("god_papillon_soul",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","papillon_ohger","king_ohger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","papillon_ohger","king_ohger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false))
-			.addShiftForm(GOD_PAPILLON_SOUL_RI.get()).ChangeModel("king_ohger.geo.json").ChangeBeltModel("rangerbeltweapon.geo.json").AddToTabList(RangerTabs.KING_OHGER));
+			.addShiftForm(GOD_PAPILLON_SOUL_RI.get()).changeModel("king_ohger.geo.json").changeBeltModel("rangerbeltweapon.geo.json").AddToTabList(RangerTabs.KING_OHGER));
 
 	public static final DeferredItem<Item> GOD_HACHI_SOUL_RI = ITEMS.register("god_hachi_soul_ri",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_ryouga_issen","hachi_ohger","king_ohger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_ryouga_issen","hachi_ohger","king_ohger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 3,true,false),
 					new MobEffectInstance(EffectCore.FIRESLASH, 40, 3,true,false))
-			.IsGlowing().ChangeBeltModel("rangerbeltweapon.geo.json").AddNeedItemList(TOUFU));
+			.isGlowing().changeBeltModel("rangerbeltweapon.geo.json").addNeedItemList(TOUFU));
 
 	public static final DeferredItem<Item> GOD_HACHI_SOUL = ITEMS.register("god_hachi_soul",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","hachi_ohger","king_ohger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","hachi_ohger","king_ohger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 3,true,false),
 					new MobEffectInstance(EffectCore.FIRESLASH, 40, 2,true,false))
-			.addShiftForm(GOD_HACHI_SOUL_RI.get()).ChangeModel("king_ohger.geo.json").ChangeBeltModel("rangerbeltweapon.geo.json").AddToTabList(RangerTabs.KING_OHGER));
+			.addShiftForm(GOD_HACHI_SOUL_RI.get()).changeModel("king_ohger.geo.json").changeBeltModel("rangerbeltweapon.geo.json").AddToTabList(RangerTabs.KING_OHGER));
 
 	public static final DeferredItem<Item> GOD_TARANTULA_SOUL_RI = ITEMS.register("god_tarantula_soul_ri",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_ryouga_issen","spider_kumonos","spider_kumonos_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_ryouga_issen","spider_kumonos","spider_kumonos_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.JUMP, 40, 5,true,false),
-					new MobEffectInstance(EffectCore.CLIMBING, 40, 3,true,false)).AddNeedItemList(BUG_NARAKU).IsGlowing());
+					new MobEffectInstance(EffectCore.CLIMBING, 40, 3,true,false)).addNeedItemList(BUG_NARAKU).isGlowing());
 
 	public static final DeferredItem<Item> GOD_TARANTULA_SOUL = ITEMS.register("god_tarantula_soul",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","spider_kumonos","spider_kumonos_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","spider_kumonos","spider_kumonos_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 3,true,false),
@@ -130,18 +130,18 @@ public class KingOhgerItems {
 			.addShiftForm(GOD_TARANTULA_SOUL_RI.get()).AddToTabList(RangerTabs.KING_OHGER));
 
 	public static final DeferredItem<Item> GOD_KUWAGATA_ZERO_SOUL_RI = ITEMS.register("god_kuwagata_zero_soul_ri",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_ryouga_issen","oh_kuwagata_ohger","oh_kuwagata_ohger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_ryouga_issen","oh_kuwagata_ohger","oh_kuwagata_ohger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 4,true,false))
-			.IsGlowing().ChangeModel("kuwagata_ohger_ryouga_issen.geo.json").ChangeBeltModel("rangerbeltweapon.geo.json").AddNeedItemList(SHUGODOM));
+			.isGlowing().changeModel("kuwagata_ohger_ryouga_issen.geo.json").changeBeltModel("rangerbeltweapon.geo.json").addNeedItemList(SHUGODOM));
 
 	public static final DeferredItem<Item> GOD_KUWAGATA_ZERO_SOUL = ITEMS.register("god_kuwagata_zero_soul",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","oh_kuwagata_ohger","oh_kuwagata_ohger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","oh_kuwagata_ohger","oh_kuwagata_ohger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 3,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 3,true,false))
-			.addShiftForm(GOD_KUWAGATA_ZERO_SOUL_RI.get()).ChangeModel("king_ohger.geo.json").ChangeBeltModel("rangerbeltweapon.geo.json").AddToTabList(RangerTabs.KING_OHGER));
+			.addShiftForm(GOD_KUWAGATA_ZERO_SOUL_RI.get()).changeModel("king_ohger.geo.json").changeBeltModel("rangerbeltweapon.geo.json").AddToTabList(RangerTabs.KING_OHGER));
 
 	public static final DeferredItem<Item> GOD_KABUTO_SOUL_CORRUPTED = ITEMS.register("god_kabuto_soul_corrupted",
 			() -> new BaseItem(new Item.Properties()).AddToTabList(RangerTabs.KING_OHGER));
@@ -154,40 +154,40 @@ public class KingOhgerItems {
 			() -> new BaseItem(new Item.Properties()).AddToTabList(RangerTabs.KING_OHGER));
 
 	public static final DeferredItem<Item> OHGER_CROWN_ZERO_RI = ITEMS.register("ohger_crown_zero_ri",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_king_ryouga_issen","oh_kuwagata_ohger","oh_kuwagata_ohger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_king_ryouga_issen","oh_kuwagata_ohger","oh_kuwagata_ohger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 4,true,false),
 					new MobEffectInstance(EffectCore.SLASH, 40, 4,true,false))
-			.ChangeModel("king_king_ohger_ryouga_issen.geo.json").ChangeBeltModel("rangerbeltweapon.geo.json").AddNeedItemList(SHUGODOM));
+			.changeModel("king_king_ohger_ryouga_issen.geo.json").changeBeltModel("rangerbeltweapon.geo.json").addNeedItemList(SHUGODOM));
 
 	public static final DeferredItem<Item> OHGER_CROWN_ZERO = ITEMS.register("ohger_crown_zero",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_king","oh_kuwagata_ohger","oh_kuwagata_ohger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_king","oh_kuwagata_ohger","oh_kuwagata_ohger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 4,true,false),
 					new MobEffectInstance(EffectCore.SLASH, 40, 4,true,false))
-			.ChangeModel("king_king_ohger.geo.json").ChangeBeltModel("rangerbeltweapon.geo.json"));
+			.changeModel("king_king_ohger.geo.json").changeBeltModel("rangerbeltweapon.geo.json"));
 
 	public static final DeferredItem<Item> OHGER_CROWN_RI = ITEMS.register("ohger_crown_ri",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_king_ryouga_issen","kuwagata_ohger","king_ohger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_king_ryouga_issen","kuwagata_ohger","king_ohger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 4,true,false),
 					new MobEffectInstance(EffectCore.SLASH, 40, 4,true,false))
-			.addAlternative(OHGER_CROWN_ZERO_RI.get()).ChangeModel("king_king_ohger_ryouga_issen.geo.json").ChangeBeltModel("rangerbeltweapon.geo.json").AddNeedItemList(SHUGODOM));
+			.addAlternative(OHGER_CROWN_ZERO_RI.get()).changeModel("king_king_ohger_ryouga_issen.geo.json").changeBeltModel("rangerbeltweapon.geo.json").addNeedItemList(SHUGODOM));
 
 	public static final DeferredItem<Item> OHGER_CROWN = ITEMS.register("ohger_crown",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"_king","kuwagata_ohger","king_ohger_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"_king","kuwagata_ohger","king_ohger_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 4,true,false),
 					new MobEffectInstance(EffectCore.SLASH, 40, 4,true,false))
-			.addShiftForm(OHGER_CROWN_RI.get()).addAlternative(OHGER_CROWN_ZERO.get()).ChangeModel("king_king_ohger.geo.json").ChangeBeltModel("rangerbeltweapon.geo.json").AddToTabList(RangerTabs.KING_OHGER));
+			.addShiftForm(OHGER_CROWN_RI.get()).addAlternative(OHGER_CROWN_ZERO.get()).changeModel("king_king_ohger.geo.json").changeBeltModel("rangerbeltweapon.geo.json").AddToTabList(RangerTabs.KING_OHGER));
 
 	public static final DeferredItem<Item> CHANGE_KUMONOS_KEY = ITEMS.register("change_kumonos_key",
 			() -> new KumonosKeyItem(new Item.Properties()).AddToTabList(RangerTabs.KING_OHGER));

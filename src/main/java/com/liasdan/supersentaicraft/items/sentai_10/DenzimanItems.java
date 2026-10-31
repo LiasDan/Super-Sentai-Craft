@@ -26,44 +26,44 @@ public class DenzimanItems {
 			() -> new BaseItem(new Item.Properties()).AddToTabList(RangerTabs.DENZIMAN));
 
 	public static final DeferredItem<Item> RED_DENZI_GEM = ITEMS.register("red_denzi_gem",
-            () -> new RangerFormChangeItem(new Item.Properties(),0,"","denzi_red","denzi_red_belt",
+            () -> new RangerFormChangeItem(new Item.Properties(),"","denzi_red","denzi_red_belt",
             		new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false),
-					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false)).ChangeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.DENZIMAN));
+					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false)).changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.DENZIMAN));
 
 	public static final DeferredItem<Item> BLUE_DENZI_GEM = ITEMS.register("blue_denzi_gem",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","denzi_blue","denzi_blue_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","denzi_blue","denzi_blue_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false),
-					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false)).ChangeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.DENZIMAN));
+					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false)).changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.DENZIMAN));
 
 	public static final DeferredItem<Item> YELLOW_DENZI_GEM = ITEMS.register("yellow_denzi_gem",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","denzi_yellow","denzi_yellow_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","denzi_yellow","denzi_yellow_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false),
-					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false)).ChangeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.DENZIMAN));
+					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false)).changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.DENZIMAN));
 
 	public static final DeferredItem<Item> GREEN_DENZI_GEM = ITEMS.register("green_denzi_gem",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","denzi_green","denzi_green_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","denzi_green","denzi_green_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false),
-					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false)).ChangeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.DENZIMAN));
+					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false)).changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.DENZIMAN));
 
 	public static final DeferredItem<Item> PINK_DENZI_GEM = ITEMS.register("pink_denzi_gem",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","denzi_pink","denzi_pink_belt",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","denzi_pink","denzi_pink_belt",
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false),
-					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false)).ChangeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.DENZIMAN));
+					new MobEffectInstance(MobEffects.JUMP, 40, 2,true,false)).changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.DENZIMAN));
 
 	public static final DeferredItem<Item> DENZIMAN_HELMET = ITEMS.register("denziman_head",
             () -> new RangerArmorItem(ArmorMaterials.DIAMOND, ArmorItem.Type.HELMET, new Item.Properties()).AddToTabList(RangerTabs.DENZIMAN).ChangeRepairItem(EMPTY_DENZI_RING.get()));
@@ -117,7 +117,7 @@ public class DenzimanItems {
 			() -> new BaseSwordItem(Tiers.DIAMOND, 5, -2.4F, new Item.Properties()).AddToTabList(RangerTabs.DENZIMAN).ChangeRepairItem(EMPTY_DENZI_RING.get()));
 
 	public static final DeferredItem<Item> DAI_DENZIN = ITEMS.register("dai_denzin",
-			() -> new RangerFormChangeItem(new Item.Properties(),0,"","dai_denzin", "blank",
+			() -> new RangerFormChangeItem(new Item.Properties(),"","dai_denzin", "blank",
 					new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 2,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 4,true,false),
 					new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 4,true,false),
@@ -133,7 +133,7 @@ public class DenzimanItems {
 
     public static final DeferredItem<Item> DAI_DENZIN_HELMET = ITEMS.register("dai_denzin_head",
             () -> new MechaGattaiItem(ArmorMaterials.NETHERITE,"dai_denzin",DAI_DENZIN,DAI_DENZIN_CHESTPLATE,DAI_DENZIN_LEGGINGS,DAI_DENZIN_BOOTS, new Item.Properties())
-					.Add_Extra_Base_Form_Items(OtherItems.BLANK_FORM).AddToTabList(RangerTabs.DENZIMAN).ChangeRepairItem(OtherItems.MECHA_GEAR.get()));
+					.addExtraBaseFormItems(OtherItems.BLANK_FORM).AddToTabList(RangerTabs.DENZIMAN).ChangeRepairItem(OtherItems.MECHA_GEAR.get()));
 
     public static final DeferredItem<SwordItem> DENZI_KEN = ITEMS.register("denzi_ken",
 			() -> new BaseSwordItem(Tiers.NETHERITE, 30, -2.4F, new Item.Properties()).AddToTabList(RangerTabs.DENZIMAN).ChangeRepairItem(OtherItems.MECHA_GEAR.get()));

@@ -27,62 +27,62 @@ public class GingamanItems {
     		() -> new BaseItem(new Item.Properties()).AddToTabList(RangerTabs.GINGAMAN));
 
 	public static final DeferredItem<Item> RED_GINGA_MEDAL = ITEMS.register("red_ginga_medal",
-            () -> new RangerFormChangeItem(new Item.Properties(),0,"","ginga_red","gingaman_belt",
+            () -> new RangerFormChangeItem(new Item.Properties(),"","ginga_red","gingaman_belt",
             		new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2,true,false),
             		new MobEffectInstance(EffectCore.SLASH, 40, 2,true,false))
-			.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).ChangeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GINGAMAN));
+			.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GINGAMAN));
     
 	public static final DeferredItem<Item> GREEN_GINGA_MEDAL = ITEMS.register("green_ginga_medal",
-            () -> new RangerFormChangeItem(new Item.Properties(),0,"","ginga_green","gingaman_belt",
+            () -> new RangerFormChangeItem(new Item.Properties(),"","ginga_green","gingaman_belt",
             		new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2,true,false),
             		new MobEffectInstance(EffectCore.SLASH, 40, 2,true,false),
             		new MobEffectInstance(EffectCore.FLYING, 40, 2,true,false))
-			.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).ChangeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GINGAMAN));
+			.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GINGAMAN));
     
 	public static final DeferredItem<Item> BLUE_GINGA_MEDAL = ITEMS.register("blue_ginga_medal",
-            () -> new RangerFormChangeItem(new Item.Properties(),0,"","ginga_blue","gingaman_belt",
+            () -> new RangerFormChangeItem(new Item.Properties(),"","ginga_blue","gingaman_belt",
             		new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2,true,false),
             		new MobEffectInstance(EffectCore.SLASH, 40, 2,true,false))
-			.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).ChangeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GINGAMAN));
+			.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GINGAMAN));
     
 	public static final DeferredItem<Item> YELLOW_GINGA_MEDAL = ITEMS.register("yellow_ginga_medal",
-            () -> new RangerFormChangeItem(new Item.Properties(),0,"","ginga_yellow","gingaman_belt",
+            () -> new RangerFormChangeItem(new Item.Properties(),"","ginga_yellow","gingaman_belt",
             		new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2,true,false),
             		new MobEffectInstance(EffectCore.SLASH, 40, 2,true,false))
-			.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).ChangeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GINGAMAN));
+			.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GINGAMAN));
     
 	public static final DeferredItem<Item> PINK_GINGA_MEDAL = ITEMS.register("pink_ginga_medal",
-            () -> new RangerFormChangeItem(new Item.Properties(),0,"","ginga_pink","gingaman_belt",
+            () -> new RangerFormChangeItem(new Item.Properties(),"","ginga_pink","gingaman_belt",
             		new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2,true,false),
             		new MobEffectInstance(EffectCore.SLASH, 40, 2,true,false))
-			.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).ChangeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GINGAMAN));
+			.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.GINGAMAN));
     
 	public static final DeferredItem<Item> BLACK_KNIGHT_CORE = ITEMS.register("black_knight_core",
-            () -> new RangerFormChangeItem(new Item.Properties().rarity(Rarity.UNCOMMON),0,"","black_knight","black_knight_belt",
+            () -> new RangerFormChangeItem(new Item.Properties().rarity(Rarity.UNCOMMON),"","black_knight","black_knight_belt",
             		new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2,true,false),
             		new MobEffectInstance(EffectCore.SLASH, 40, 2,true,false))
-            .HasCape().ChangeModel("black_knight.geo.json").ChangeBeltModel("black_knight_belt.geo.json").AddToTabList(RangerTabs.GINGAMAN));
+            .hasCape().changeModel("black_knight.geo.json").changeBeltModel("black_knight_belt.geo.json").AddToTabList(RangerTabs.GINGAMAN));
     
     public static final DeferredItem<Item> GINGA_NO_HIKARI = ITEMS.register("lights_of_ginga",
-            () -> new RangerFormChangeItem(new Item.Properties().rarity(Rarity.RARE),0,"_beast_armor_shine","ginga_red","beast_armor_shine_belt",
+            () -> new RangerFormChangeItem(new Item.Properties().rarity(Rarity.RARE),"_beast_armor_shine","ginga_red","beast_armor_shine_belt",
             		new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 4,true,false),
             		new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 4,true,false),
             		new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 4,true,false),
             		new MobEffectInstance(MobEffects.JUMP, 400, 3,true,false))
-            .ChangeSlot(2).ChangeBeltModel("rangerbeltextra.geo.json").ChangeModel("gingaman_juusoukou.geo.json")
-            .AddCompatibilityList(new String[] {"ginga_green","ginga_blue","ginga_yellow","ginga_pink"}).AddToTabList(RangerTabs.GINGAMAN));
+            .changeSlot(2).changeBeltModel("rangerbeltextra.geo.json").changeModel("gingaman_juusoukou.geo.json")
+            .addCompatibilityList(new String[] {"ginga_green","ginga_blue","ginga_yellow","ginga_pink"}).AddToTabList(RangerTabs.GINGAMAN));
     
     public static final DeferredItem<Item> GINGAMAN_HELMET = ITEMS.register("gingaman_head",
             () -> new RangerArmorItem(ArmorMaterials.DIAMOND, ArmorItem.Type.HELMET, new Item.Properties()).AddToTabList(RangerTabs.GINGAMAN).ChangeRepairItem(GINGAMAN_LOGO.get()));
@@ -93,19 +93,19 @@ public class GingamanItems {
     
     public static final DeferredItem<Item> RED_GINGA_BRACE = ITEMS.register("red_ginga_brace",
     		() -> new GingaBraceItem(ArmorMaterials.DIAMOND,"ginga_red",RED_GINGA_MEDAL,GINGAMAN_HELMET,GINGAMAN_CHESTPLATE,GINGAMAN_LEGGINGS,new Item.Properties())
-    		.Add_Extra_Base_Form_Items(OtherItems.BLANK_FORM).AddToTabList(RangerTabs.GINGAMAN).ChangeRepairItem(GINGAMAN_LOGO.get()));
+    		.addExtraBaseFormItems(OtherItems.BLANK_FORM).AddToTabList(RangerTabs.GINGAMAN).ChangeRepairItem(GINGAMAN_LOGO.get()));
     public static final DeferredItem<Item> GREEN_GINGA_BRACE = ITEMS.register("green_ginga_brace",
     		() -> new GingaBraceItem(ArmorMaterials.DIAMOND,"ginga_green",GREEN_GINGA_MEDAL,GINGAMAN_HELMET,GINGAMAN_CHESTPLATE,GINGAMAN_LEGGINGS,new Item.Properties())
-    		.Add_Extra_Base_Form_Items(OtherItems.BLANK_FORM).AddToTabList(RangerTabs.GINGAMAN).ChangeRepairItem(GINGAMAN_LOGO.get()));
+    		.addExtraBaseFormItems(OtherItems.BLANK_FORM).AddToTabList(RangerTabs.GINGAMAN).ChangeRepairItem(GINGAMAN_LOGO.get()));
     public static final DeferredItem<Item> BLUE_GINGA_BRACE = ITEMS.register("blue_ginga_brace",
     		() -> new GingaBraceItem(ArmorMaterials.DIAMOND,"ginga_blue",BLUE_GINGA_MEDAL,GINGAMAN_HELMET,GINGAMAN_CHESTPLATE,GINGAMAN_LEGGINGS,new Item.Properties())
-    		.Add_Extra_Base_Form_Items(OtherItems.BLANK_FORM).AddToTabList(RangerTabs.GINGAMAN).ChangeRepairItem(GINGAMAN_LOGO.get()));
+    		.addExtraBaseFormItems(OtherItems.BLANK_FORM).AddToTabList(RangerTabs.GINGAMAN).ChangeRepairItem(GINGAMAN_LOGO.get()));
     public static final DeferredItem<Item> YELLOW_GINGA_BRACE = ITEMS.register("yellow_ginga_brace",
     		() -> new GingaBraceItem(ArmorMaterials.DIAMOND,"ginga_yellow",YELLOW_GINGA_MEDAL,GINGAMAN_HELMET,GINGAMAN_CHESTPLATE,GINGAMAN_LEGGINGS,new Item.Properties())
-    		.Add_Extra_Base_Form_Items(OtherItems.BLANK_FORM).AddToTabList(RangerTabs.GINGAMAN).ChangeRepairItem(GINGAMAN_LOGO.get()));
+    		.addExtraBaseFormItems(OtherItems.BLANK_FORM).AddToTabList(RangerTabs.GINGAMAN).ChangeRepairItem(GINGAMAN_LOGO.get()));
     public static final DeferredItem<Item> PINK_GINGA_BRACE = ITEMS.register("pink_ginga_brace",
     		() -> new GingaBraceItem(ArmorMaterials.DIAMOND,"ginga_pink",PINK_GINGA_MEDAL,GINGAMAN_HELMET,GINGAMAN_CHESTPLATE,GINGAMAN_LEGGINGS,new Item.Properties())
-    		.Add_Extra_Base_Form_Items(OtherItems.BLANK_FORM).AddToTabList(RangerTabs.GINGAMAN).ChangeRepairItem(GINGAMAN_LOGO.get()));
+    		.addExtraBaseFormItems(OtherItems.BLANK_FORM).AddToTabList(RangerTabs.GINGAMAN).ChangeRepairItem(GINGAMAN_LOGO.get()));
 
     public static final DeferredItem<Item> BLACK_KNIGHT_BULL_RIOT = ITEMS.register("black_knight_bull_riot",
     		() -> new BullRiotItem(ArmorMaterials.DIAMOND,"black_knight",BLACK_KNIGHT_CORE,GINGAMAN_HELMET,GINGAMAN_CHESTPLATE,GINGAMAN_LEGGINGS,new Item.Properties().rarity(Rarity.UNCOMMON))

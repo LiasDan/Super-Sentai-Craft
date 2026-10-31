@@ -1,0 +1,115 @@
+package com.liasdan.supersentaicraft.client.renderer.armor.render_layer.render_layer_info;
+
+import com.liasdan.supersentaicraft.SuperSentaiCraftCore;
+import com.liasdan.supersentaicraft.items.others.RangerChangerItem;
+import com.liasdan.supersentaicraft.world.attribute.Attributes;
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import software.bernie.geckolib.cache.object.BakedGeoModel;
+import software.bernie.geckolib.cache.object.GeoBone;
+import software.bernie.geckolib.util.Color;
+
+import java.util.Objects;
+
+public class RenderLayerInfo {
+    private final String model;
+    private final RenderType renderType;
+    private final String GlowTexture;
+
+    public RenderLayerInfo(String texture, String model) {
+        if (!texture.contains("blank"))
+            renderType = RenderType.entityTranslucent(ResourceLocation
+                    .fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "textures/armor/" + texture + ".png"));
+        else renderType = null;
+        this.model = model;
+        GlowTexture = null;
+    }
+
+    public RenderLayerInfo(String texture, String model, String glowTexture) {
+        if (!texture.contains("blank"))
+            renderType = RenderType.entityTranslucent(ResourceLocation
+                    .fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "textures/armor/" + texture + ".png"));
+        else renderType = null;
+        this.model = model;
+        GlowTexture = glowTexture;
+    }
+
+    public RenderLayerInfo(RenderType texture, String model) {
+        renderType = texture;
+        this.model = model;
+        GlowTexture = null;
+    }
+
+    public void ApplyRenderLayer(BakedGeoModel model, ItemStack stack, LivingEntity entity, float partialTick, MultiBufferSource pBufferSource, PoseStack poseStack, int packedLight) {
+        GeoBone wizard_circle5 = model.getBone("wizard_circle5").orElse(null);
+        double GetTransforming = Objects.requireNonNull(entity.getAttribute(Attributes.IS_TRANSFORMING)).getBaseValue();
+
+        float Transforming = (float) Mth.lerp(1, GetTransforming, (GetTransforming - 1) - partialTick);
+
+        if (getModel().toLowerCase().contains("orichalcum")) {
+            Transforming = (float) Mth.lerp(1, GetTransforming + 15, ((GetTransforming + 15) - 1) - partialTick);
+        }
+
+        if (wizard_circle5 != null) {
+            if (RangerChangerItem.isTransforming(entity)) {
+                wizard_circle5.setScaleX(1.1f);
+                wizard_circle5.setScaleY(1.1f);
+                wizard_circle5.setScaleZ(1.1f);
+                wizard_circle5.setPosX(2.5f);
+                wizard_circle5.setPosZ(30 - Transforming);
+                wizard_circle5.setHidden(false);
+            } else {
+                wizard_circle5.setHidden(true);
+                wizard_circle5.setPosZ(0);
+            }
+        }
+    }
+
+    public RenderType getRenderType(float partialTick, LivingEntity RIDER) {
+        return renderType;
+    }
+
+    public String getGlowTexture() {
+        return GlowTexture;
+    }
+
+    public String getModel() {
+        return model;
+    }
+
+    public boolean isGlowing() {
+        return GlowTexture != null;
+    }
+
+    public float getX() {
+        return 0f;
+    }
+
+    public float getY() {
+        return 0f;
+    }
+
+    public float getZ() {
+        return 0f;
+    }
+
+    public float getScaleX() {
+        return 1f;
+    }
+
+    public float getScaleY() {return 1f;}
+
+    public float getScaleZ() {
+        return 1f;
+    }
+
+    public int getColor(float partialTick, LivingEntity RIDER) {
+        return Color.WHITE.getColor();
+    }
+
+}

@@ -1,0 +1,155 @@
+{
+  "type": "supersentaicraft:boonboom_car_programmer",
+  "primary_input": {
+    "item": "supersentaicraft:boonboom_trailer"
+  },
+  "outputs": [
+    {
+      "result": {
+        "count": 1,
+        "id": "supersentaicraft:boonboom_super_car"
+      },
+      "weight": 25
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "supersentaicraft:boonboom_offroad"
+      },
+      "weight": 25
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "supersentaicraft:boonboom_wagon"
+      },
+      "weight": 25
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "supersentaicraft:boonboom_patcar_1"
+      },
+      "weight": 25
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "supersentaicraft:boonboom_patcar_2"
+      },
+      "weight": 15
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "supersentaicraft:boonboom_shovel"
+      },
+      "weight": 25
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "supersentaicraft:boonboom_dozer"
+      },
+      "weight": 15
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "supersentaicraft:boonboom_racing"
+      },
+      "weight": 15
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "supersentaicraft:boonboom_classic"
+      },
+      "weight": 15
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "supersentaicraft:boonboom_marine"
+      },
+      "weight": 10
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "supersentaicraft:boonboom_safari"
+      },
+      "weight": 10
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "supersentaicraft:byunbyum_mach"
+      },
+      "weight": 20
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "supersentaicraft:boonboom_shoubousha"
+      },
+      "weight": 5
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "supersentaicraft:boonboom_leo_rescue"
+      },
+      "weight": 5
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "supersentaicraft:boonboom_super_car_bakuage"
+      },
+      "weight": 1
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "supersentaicraft:boonboom_offroad_ghost"
+      },
+      "weight": 1
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "supersentaicraft:boonboom_patcar_1_justice_white"
+      },
+      "weight": 1
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "supersentaicraft:boonboom_racing_cool_blue"
+      },
+      "weight": 1
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "supersentaicraft:boonboom_classic_cool_blue"
+      },
+      "weight": 1
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "supersentaicraft:boonboom_safari_wild_white"
+      },
+      "weight": 1
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "supersentaicraft:boonboom_suiso_car"
+      },
+      "weight": 1
+    }
+  ]
+}

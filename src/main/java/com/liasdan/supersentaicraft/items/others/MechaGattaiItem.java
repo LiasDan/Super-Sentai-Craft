@@ -6,7 +6,7 @@ import java.util.List;
 
 import com.liasdan.supersentaicraft.effect.EffectCore;
 import com.liasdan.supersentaicraft.entity.summon.BaseSummonEntity;
-import com.liasdan.supersentaicraft.world.attribute.AttributeRegistry;
+import com.liasdan.supersentaicraft.world.attribute.Attributes;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -16,14 +16,10 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.CustomData;
 import net.neoforged.neoforge.registries.DeferredItem;
-import org.jetbrains.annotations.NotNull;
 
 import com.google.common.collect.Lists;
 import com.liasdan.supersentaicraft.SuperSentaiCraftCore;
-import com.liasdan.supersentaicraft.items.client.MechaArmorRenderer;
-import com.liasdan.supersentaicraft.items.client.RangerArmorRenderer;
 
-import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -43,9 +39,9 @@ public class MechaGattaiItem extends MechaArmorItem {
 	public Item LEGS; 
 	public Item BOOTS;
 	public int Num_Base_Form_Item = 1;
-	public String BELT_TEXT;
+	public String beltText;
 
-	public Boolean Has_basic_belt_info = true;
+	public Boolean hasBasicBeltInfo = true;
 	public Boolean Show_belt_form_info = true;
 
 	public int Unlimited_Textures = 0;
@@ -73,7 +69,7 @@ public class MechaGattaiItem extends MechaArmorItem {
 
 	public static boolean isTransforming(LivingEntity player) {
 		if (!(player.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof MechaGattaiItem)) return false;
-		return player.getAttribute(AttributeRegistry.IS_TRANSFORMING).getBaseValue()!=0;
+		return player.getAttribute(Attributes.IS_TRANSFORMING).getBaseValue()!=0;
 	}
 
 	public static double getRenderType(ItemStack stack) {
@@ -97,7 +93,7 @@ public class MechaGattaiItem extends MechaArmorItem {
 	public void giveEffects(LivingEntity player) {
 		if (isTransformed(player)) {
 			for (int n = 0; n < Num_Base_Form_Item; n++) {
-				RangerFormChangeItem form = get_Form_Item(player.getItemBySlot(EquipmentSlot.HEAD), n + 1);
+				RangerFormChangeItem form = getFormItem(player.getItemBySlot(EquipmentSlot.HEAD), n + 1);
 				List<MobEffectInstance> potionEffectList = form.getPotionEffectList();
 				for (MobEffectInstance effect : potionEffectList) {
 					if ((effect.getEffect() != MobEffects.DAMAGE_BOOST&&
@@ -146,63 +142,63 @@ public class MechaGattaiItem extends MechaArmorItem {
 				form.putDouble("render_type", getRenderType(itemstack));
 			};
 			CustomData.update(DataComponents.CUSTOM_DATA, itemstack, data);
-			player.getAttribute(AttributeRegistry.IS_TRANSFORMING).setBaseValue(30);
-			player.getAttribute(AttributeRegistry.CAPE_ROT).setBaseValue(0);
-			player.getAttribute(AttributeRegistry.WHEEL_ROT).setBaseValue(0);
-			player.getAttribute(AttributeRegistry.BALL_ROT).setBaseValue(0);
+			player.getAttribute(Attributes.IS_TRANSFORMING).setBaseValue(30);
+			player.getAttribute(Attributes.CAPE_ROT).setBaseValue(0);
+			player.getAttribute(Attributes.WHEEL_ROT).setBaseValue(0);
+			player.getAttribute(Attributes.BALL_ROT).setBaseValue(0);
 		}
 	}
 
 	public void OnTransformation(ItemStack itemstack, LivingEntity player) {
 		if(isTransformed(player) && !player.level().isClientSide()) {
 			for (int n = 0; n < Num_Base_Form_Item; n++) {
-				RangerFormChangeItem form = get_Form_Item(itemstack, n + 1);
+				RangerFormChangeItem form = getFormItem(itemstack, n + 1);
 				form.OnTransformation(itemstack, player);
 			}
 		}
 	}
 
-	public MechaGattaiItem Add_Extra_Base_Form_Items(DeferredItem<Item> item) {
+	public MechaGattaiItem addExtraBaseFormItems(DeferredItem<Item> item) {
 		Extra_Base_Form_Item= Lists.newArrayList((RangerFormChangeItem)item.get());
 		Num_Base_Form_Item=2;
 		return this;
 	}
 
-	public MechaGattaiItem Override_belt_text(String belt) {
-		BELT_TEXT = belt;
+	public MechaGattaiItem Override_beltText(String belt) {
+		beltText = belt;
 		return this;
 	}
 
-	public MechaGattaiItem Add_Extra_Base_Form_Items(DeferredItem<Item> item,DeferredItem<Item> item2) {
+	public MechaGattaiItem addExtraBaseFormItems(DeferredItem<Item> item,DeferredItem<Item> item2) {
 		Extra_Base_Form_Item= Lists.newArrayList((RangerFormChangeItem)item.get(),(RangerFormChangeItem)item2.get());
 		Num_Base_Form_Item=3;
 		return this;
 	}
 
-	public MechaGattaiItem Add_Extra_Base_Form_Items(DeferredItem<Item> item,DeferredItem<Item> item2,DeferredItem<Item> item3) {
+	public MechaGattaiItem addExtraBaseFormItems(DeferredItem<Item> item,DeferredItem<Item> item2,DeferredItem<Item> item3) {
 		Extra_Base_Form_Item= Lists.newArrayList((RangerFormChangeItem)item.get(),(RangerFormChangeItem)item2.get(),(RangerFormChangeItem)item3.get());
 		Num_Base_Form_Item=4;
 		return this;
 	}
 
-	public MechaGattaiItem Add_Extra_Base_Form_Items(DeferredItem<Item> item,DeferredItem<Item> item2,DeferredItem<Item> item3,DeferredItem<Item> item4) {
+	public MechaGattaiItem addExtraBaseFormItems(DeferredItem<Item> item,DeferredItem<Item> item2,DeferredItem<Item> item3,DeferredItem<Item> item4) {
 		Extra_Base_Form_Item= Lists.newArrayList((RangerFormChangeItem)item.get(),(RangerFormChangeItem)item2.get(),(RangerFormChangeItem)item3.get(),(RangerFormChangeItem)item4.get());
 		Num_Base_Form_Item=5;
 		return this;
 	}
 
-	public String GET_TEXT(ItemStack itemstack, EquipmentSlot equipmentSlot, LivingEntity rider, String riderName)
+	public String getText(ItemStack itemstack, EquipmentSlot equipmentSlot, LivingEntity rider, String riderName)
 	{
-		boolean fly = rider.getAttribute(AttributeRegistry.WINGS_OUT).getBaseValue() == 1;
+		boolean fly = rider.getAttribute(Attributes.WINGS_OUT).getBaseValue() == 1;
 
 		if (equipmentSlot == EquipmentSlot.HEAD) {
-			String belt = ((MechaGattaiItem)itemstack.getItem()).BELT_TEXT;
-			if (((MechaGattaiItem)itemstack.getItem()).BELT_TEXT==null) {
-				belt = get_Form_Item(itemstack,1).getBeltTex();
+			String belt = ((MechaGattaiItem)itemstack.getItem()).beltText;
+			if (((MechaGattaiItem)itemstack.getItem()).beltText==null) {
+				belt = getFormItem(itemstack,1).getBeltTex();
 			}
 			return belt;
 		}
-		else return get_Form_Item(itemstack,1).getRangerName(riderName)+get_Form_Item(itemstack,1).getFormName(fly);
+		else return getFormItem(itemstack,1).getRiderName(riderName)+getFormItem(itemstack,1).getFormName(fly);
 
 	}
 
@@ -212,14 +208,14 @@ public class MechaGattaiItem extends MechaArmorItem {
 	}
 
 	public ResourceLocation getModelResource(ItemStack itemstack,MechaArmorItem animatable, EquipmentSlot slot, LivingEntity rider) {
-		if (get_Form_Item(itemstack, 1).HasWingsIfFlying() && rider.getAttribute(AttributeRegistry.WINGS_OUT).getBaseValue()==1){
-			return ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "geo/"+get_Form_Item(itemstack, 1).get_FlyingModel(this.Rider));
+		if (getFormItem(itemstack, 1).hasWingsIfFlying() && rider.getAttribute(Attributes.WINGS_OUT).getBaseValue()==1){
+			return ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "geo/"+getFormItem(itemstack, 1).getFlyingModel(this.Rider));
 		}
-		return ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "geo/"+get_Form_Item(itemstack, 1).get_Model(this.Rider));
+		return ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "geo/"+getFormItem(itemstack, 1).getModel(this.Rider));
 	}
 	
 	public ResourceLocation getBeltModelResource(ItemStack itemstack,MechaArmorItem animatable, EquipmentSlot slot, LivingEntity rider) {
-		return ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "geo/"+get_Form_Item(itemstack, 1).getBeltModel());
+		return ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "geo/"+getFormItem(itemstack, 1).getBeltModel());
 	}
 
 	public ResourceLocation getAnimationResource(ItemStack itemstack,MechaArmorItem animatable, EquipmentSlot slot) {
@@ -231,8 +227,8 @@ public class MechaGattaiItem extends MechaArmorItem {
 	}
 
 	public boolean getGlowForSlot(ItemStack itemstack,EquipmentSlot currentSlot, LivingEntity livingEntity) {
-		if (currentSlot == EquipmentSlot.HEAD) return get_Form_Item(itemstack, 1).get_Is_Belt_Glowing();
-		else if (isTransformed(livingEntity)) return get_Form_Item(itemstack, 1).get_Is_Glowing();
+		if (currentSlot == EquipmentSlot.HEAD) return getFormItem(itemstack, 1).getIsBeltGlowing();
+		else if (isTransformed(livingEntity)) return getFormItem(itemstack, 1).getIsGlowing();
 		return false;
 	}
 
@@ -290,7 +286,7 @@ public class MechaGattaiItem extends MechaArmorItem {
 
 
 
-	public static RangerFormChangeItem get_Form_Item(ItemStack itemstack,int SLOT)
+	public static RangerFormChangeItem getFormItem(ItemStack itemstack,int SLOT)
 	{
 		MechaGattaiItem belt = (MechaGattaiItem)itemstack.getItem();
 		RangerFormChangeItem Base_Form_Item = (SLOT>=2 ? belt.Extra_Base_Form_Item.get(SLOT-2) : belt.Base_Form_Item);
@@ -308,10 +304,10 @@ public class MechaGattaiItem extends MechaArmorItem {
 	@Override
 	public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
 
-		if (Has_basic_belt_info) {
+		if (hasBasicBeltInfo) {
 			if (Show_belt_form_info) {
 				{
-					Item formItem = this.get_Form_Item(stack, 1);
+					Item formItem = this.getFormItem(stack, 1);
 					tooltipComponents.add(Component.translatable(formItem.toString() + ".form"));
 				}
 			}
@@ -321,7 +317,7 @@ public class MechaGattaiItem extends MechaArmorItem {
 
 	public boolean HasCape(ItemStack itemstack) {
 		for (int n = 0; n < Num_Base_Form_Item; n++) {
-			if(get_Form_Item(itemstack, n + 1).get_has_cape())return true;
+			if(getFormItem(itemstack, n + 1).getHasCape())return true;
 		}
 		return false;
 	}
