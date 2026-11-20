@@ -33,8 +33,8 @@ public class RyusoulChangerItem extends RangerChangerItem{
 	@Override
 	public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
 
-		Item formItem = this.getFormItem(stack, 1);
-		Item formItem2 = this.getFormItem(stack, 2);
+		Item formItem = getFormItem(stack, 1);
+		Item formItem2 = getFormItem(stack, 2);
 
         if (formItem== LuPatRangerItems.VICTORY_STRIKER.get()) {
             if (this == RyusoulgerItems.RED_RYUSOUL_CHANGER.get()) tooltipComponents.add(Component.translatable("supersentaicraft:super_ryusoul_red.form"));
@@ -69,10 +69,25 @@ public class RyusoulChangerItem extends RangerChangerItem{
 			}
 			else {
 				if (rider.getMainHandItem().getItem() == RyusoulgerItems.RYUSOUL_KEN.get()) {
-					if (getFormItem(itemstack, 1).getBeltTex() == "lupinranger_belt") belt = "lupinranger_belt";
+					if (getFormItem(itemstack, 1) == LuPatRangerItems.VICTORY_STRIKER.get()) {
+						if (this == RyusoulgerItems.RED_RYUSOUL_CHANGER.get()) belt = "ryusoul_red_belt_empty";
+						if (this == RyusoulgerItems.BLUE_RYUSOUL_CHANGER.get()) belt = "ryusoul_blue_belt_empty";
+						if (this == RyusoulgerItems.PINK_RYUSOUL_CHANGER.get()) belt = "ryusoul_pink_belt_empty";
+						if (this == RyusoulgerItems.GREEN_RYUSOUL_CHANGER.get()) belt = "ryusoul_green_belt_empty";
+						if (this == RyusoulgerItems.BLACK_RYUSOUL_CHANGER.get()) belt = "ryusoul_black_belt_empty";
+					}
+					else if (getFormItem(itemstack, 1) == RyusoulgerItems.LUPINRANGER_SOUL.get()) belt = "lupinranger_belt";
 					else belt = getFormItem(itemstack, 1).getBeltTex() + "_empty";
-				} else if (((RangerChangerItem) itemstack.getItem()).beltText == null) {
-					belt = getFormItem(itemstack, 1).getBeltTex();
+				}
+				else if (((RangerChangerItem) itemstack.getItem()).beltText == null) {
+					if (getFormItem(itemstack, 1) == LuPatRangerItems.VICTORY_STRIKER.get()) {
+						if (this == RyusoulgerItems.RED_RYUSOUL_CHANGER.get()) belt = "ryusoul_red_belt";
+						if (this == RyusoulgerItems.BLUE_RYUSOUL_CHANGER.get()) belt = "ryusoul_blue_belt";
+						if (this == RyusoulgerItems.PINK_RYUSOUL_CHANGER.get()) belt = "ryusoul_pink_belt";
+						if (this == RyusoulgerItems.GREEN_RYUSOUL_CHANGER.get()) belt = "ryusoul_green_belt";
+						if (this == RyusoulgerItems.BLACK_RYUSOUL_CHANGER.get()) belt = "ryusoul_black_belt";
+					}
+					else belt = getFormItem(itemstack, 1).getBeltTex();
 				}
 				return "belts/" + belt;
 			}
@@ -103,6 +118,7 @@ public class RyusoulChangerItem extends RangerChangerItem{
 	@Override
 	public ResourceLocation getBeltModelResource(ItemStack itemstack, RangerArmorItem animatable, EquipmentSlot slot, LivingEntity rider) {
 		if (!isTransformed(rider)) return ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "geo/left_brace.geo.json");
+		if (getFormItem(itemstack, 1) == LuPatRangerItems.VICTORY_STRIKER.get()) return ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, "geo/ryusoulger_belt.geo.json");
 		return ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID, getFormItem(itemstack, 1).getBeltModel());
 	}
 	

@@ -146,7 +146,7 @@ public class GoseigerItems {
 	public static final DeferredItem<Item> LANDICK_AXE_CARD = ITEMS.register("landick_axe_card",
 			() -> new GoseiCardItem(new Item.Properties(),"gosei_black","landick_axe").AddToTabList(RangerTabs.GOSEIGER).AddToList(DatasEntity.BLACK_CARD,10));
 	public static final DeferredItem<Item> LANDICK_CLAW_CARD = ITEMS.register("landick_claw_card",
-			() -> new GoseiCardItem(new Item.Properties(),"gosei_pink","landick_claw").AddToTabList(RangerTabs.GOSEIGER).AddToList(DatasEntity.YELLOW_CARD,10));
+			() -> new GoseiCardItem(new Item.Properties(),"gosei_yellow","landick_claw").AddToTabList(RangerTabs.GOSEIGER).AddToList(DatasEntity.YELLOW_CARD,10));
 	public static final DeferredItem<Item> SEAICK_BOWGUN_CARD = ITEMS.register("seaick_bowgun_card",
 			() -> new GoseiCardItem(new Item.Properties(),"gosei_blue","seaick_bowgun").AddToTabList(RangerTabs.GOSEIGER).AddToList(DatasEntity.BLUE_CARD,10));
 

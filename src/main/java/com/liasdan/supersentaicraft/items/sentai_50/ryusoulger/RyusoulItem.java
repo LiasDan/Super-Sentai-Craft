@@ -71,8 +71,6 @@ public class RyusoulItem extends RangerFormChangeItem {
 
 					if (switchItem != null & RangerChangerItem.getFormItem(player.getItemBySlot(EquipmentSlot.FEET), SLOT) == this) {
 						RangerChangerItem.setFormItem(player.getItemBySlot(EquipmentSlot.FEET), switchItem, SLOT);
-					} else {
-						RangerChangerItem.setFormItem(player.getItemBySlot(EquipmentSlot.FEET), this, SLOT);
 					}
 					if (alsoChange5thSlot != null) {
 						RangerChangerItem.setFormItem(player.getItemBySlot(EquipmentSlot.FEET), alsoChange5thSlot, 5);

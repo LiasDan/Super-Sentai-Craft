@@ -1,5 +1,6 @@
 package com.liasdan.supersentaicraft.items.sentai_10.goranger;
 
+import com.liasdan.supersentaicraft.items.OtherItems;
 import com.liasdan.supersentaicraft.items.sentai_10.GorangerItems;
 import com.liasdan.supersentaicraft.items.others.RangerChangerItem;
 
@@ -27,7 +28,7 @@ public class GorangerBeltItem extends RangerChangerItem {
 		boolean fly = !rider.onGround();
 		
 		if (equipmentSlot == EquipmentSlot.FEET) {
-			if (!isTransformed(rider)) {
+			if (!isTransformed(rider) || henshin_tick > baseFormItem.getFormDelay()) {
 				return "blank";
 			}
 			else {

@@ -26,7 +26,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class RyusoulgerItems {
 
-	public static String[] RYUSOULGERS= new String[] {"ryusoul_red","ryusoul_blue","ryusoul_pink","ryusoul_green","ryusoul_black","ryusoul_gold","gaisoulg","ryusoul_brown","ryusoul_moria","lupin_red","lupin_blue","lupin_yellow","patren_1gou","patren_2gou","patren_3gou"};
+	public static String[] RYUSOUL_LUPAT= new String[] {"ryusoul_red","ryusoul_blue","ryusoul_pink","ryusoul_green","ryusoul_black","ryusoul_gold","gaisoulg","ryusoul_brown","ryusoul_moria","lupin_red","lupin_blue","lupin_yellow","patren_1gou","patren_2gou","patren_3gou"};
+	public static String[] RYUSOULGERS= new String[] {"ryusoul_red","ryusoul_blue","ryusoul_pink","ryusoul_green","ryusoul_black","ryusoul_gold","gaisoulg","ryusoul_brown","ryusoul_moria"};
 	public static String[] RYUSOULGER= new String[] {"ryusoul_red","ryusoul_blue","ryusoul_pink","ryusoul_green","ryusoul_black","ryusoul_gold"};
 	public static String[] OTHERS=new String[] {"gaisoulg","ryusoul_brown","ryusoul_moria"};
 
@@ -117,125 +118,125 @@ public class RyusoulgerItems {
             () -> new RyusoulItem(new Item.Properties(),"ryusoul_tsuyo_soul","","blank",
             		new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 4,true,false),
             		new MobEffectInstance(EffectCore.SLASH, 40, 4,true,false))
-            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOULGERS).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
+            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOUL_LUPAT).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
     
 	public static final DeferredItem<Item> NOBI_SOUL = ITEMS.register("nobi_soul",
             () -> new RyusoulItem(new Item.Properties(),"ryusoul_nobi_soul","","blank",
             		new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.REGENERATION, 40, 2,true,false))
-            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOULGERS).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
+            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOUL_LUPAT).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
     
 	public static final DeferredItem<Item> OMO_SOUL = ITEMS.register("omo_soul",
             () -> new RyusoulItem(new Item.Properties(),"ryusoul_omo_soul","","blank",
             		new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 4,true,false),
             		new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 1,true,false))
-            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOULGERS).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
+            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOUL_LUPAT).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
     
 	public static final DeferredItem<Item> HAYA_SOUL = ITEMS.register("haya_soul",
             () -> new RyusoulItem(new Item.Properties(),"ryusoul_haya_soul","","blank",
             		new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 4,true,false),
             		new MobEffectInstance(MobEffects.DIG_SPEED, 40, 4,true,false))
-            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOULGERS).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
+            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOUL_LUPAT).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
     
 	public static final DeferredItem<Item> KATA_SOUL = ITEMS.register("kata_soul",
             () -> new RyusoulItem(new Item.Properties(),"ryusoul_kata_soul","","blank",
             		new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 4,true,false),
             		new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.REGENERATION, 40, 1,true,false))
-            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOULGERS).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
+            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOUL_LUPAT).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
     
 	public static final DeferredItem<Item> KIKE_SOUL = ITEMS.register("kike_soul",
             () -> new RyusoulItem(new Item.Properties(),"ryusoul_kike_soul","","blank")
-            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOULGERS).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
+            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOUL_LUPAT).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
     
 	public static final DeferredItem<Item> KUSA_SOUL = ITEMS.register("kusa_soul",
             () -> new RyusoulItem(new Item.Properties(),"ryusoul_kusa_soul","","blank",
             		new MobEffectInstance(EffectCore.SMOKE, 40, 2,true,false))
-            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOULGERS).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
+            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOUL_LUPAT).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
     
 	public static final DeferredItem<Item> MIE_SOUL = ITEMS.register("mie_soul",
             () -> new RyusoulItem(new Item.Properties(),"ryusoul_mie_soul","","blank",
             		new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 2,true,false))
-            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOULGERS).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
+            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOUL_LUPAT).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
     
 	public static final DeferredItem<Item> MUKIMUKI_SOUL = ITEMS.register("mukimuki_soul",
             () -> new RyusoulItem(new Item.Properties(),"ryusoul_mukimuki_soul","","blank",
             		new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 3,true,false))
-            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOULGERS).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
+            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOUL_LUPAT).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
     
 	public static final DeferredItem<Item> CHIISA_SOUL = ITEMS.register("chiisa_soul",
             () -> new RyusoulItem(new Item.Properties(),"ryusoul_chiisa_soul","","blank",
             		new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2,true,false),
             		new MobEffectInstance(EffectCore.SMALL, 40, 2,true,false))
-            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOULGERS).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
+            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOUL_LUPAT).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
     
 	public static final DeferredItem<Item> MABUSHI_SOUL = ITEMS.register("mabushi_soul",
             () -> new RyusoulItem(new Item.Properties(),"ryusoul_mabushi_soul","","blank",
             		new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 2,true,false))
-            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOULGERS).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
+            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOUL_LUPAT).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
     
 	public static final DeferredItem<Item> MIST_SOUL = ITEMS.register("mist_soul",
             () -> new RyusoulItem(new Item.Properties(),"ryusoul_mist_soul","","blank",
             		new MobEffectInstance(EffectCore.SMOKE, 40, 2,true,false))
-            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOULGERS).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
+            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOUL_LUPAT).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
     
 	public static final DeferredItem<Item> KARU_SOUL = ITEMS.register("karu_soul",
             () -> new RyusoulItem(new Item.Properties(),"ryusoul_karu_soul","","blank",
             		new MobEffectInstance(MobEffects.JUMP, 40, 3,true,false),
             		new MobEffectInstance(MobEffects.SLOW_FALLING, 40, 3,true,false))
-            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOULGERS).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
+            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOUL_LUPAT).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
     
 	public static final DeferredItem<Item> GYAKU_SOUL = ITEMS.register("gyaku_soul",
             () -> new RyusoulItem(new Item.Properties(),"ryusoul_gyaku_soul","","blank",
             		new MobEffectInstance(MobEffects.REGENERATION, 40, 3,true,false),
             		new MobEffectInstance(MobEffects.SATURATION, 40, 3,true,false))
-            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOULGERS).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
+            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOUL_LUPAT).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
     
 	public static final DeferredItem<Item> KOTAE_SOUL = ITEMS.register("kotae_soul",
             () -> new RyusoulItem(new Item.Properties(),"ryusoul_kotae_soul","","blank")
-            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOULGERS).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
+            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOUL_LUPAT).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
     
 	public static final DeferredItem<Item> MIGAKE_SOUL = ITEMS.register("migake_soul",
             () -> new RyusoulItem(new Item.Properties(),"ryusoul_migake_soul","","blank",
             		new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 2,true,false))
-            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOULGERS).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
+            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOUL_LUPAT).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
     
 	public static final DeferredItem<Item> KUNKUN_SOUL = ITEMS.register("kunkun_soul",
             () -> new RyusoulItem(new Item.Properties(),"ryusoul_kunkun_soul","","blank")
-            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOULGERS).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
+            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOUL_LUPAT).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
     
 	public static final DeferredItem<Item> PUKUPUKU_SOUL = ITEMS.register("pukupuku_soul",
             () -> new RyusoulItem(new Item.Properties(),"ryusoul_pukupuku_soul","","blank",
             		new MobEffectInstance(MobEffects.JUMP, 40, 3,true,false),
             		new MobEffectInstance(MobEffects.SLOW_FALLING, 40, 3,true,false))
-            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOULGERS).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
+            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOUL_LUPAT).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
     
 	public static final DeferredItem<Item> KAKURE_SOUL = ITEMS.register("kakure_soul",
             () -> new RyusoulItem(new Item.Properties(),"ryusoul_kakure_soul","","blank",
             		new MobEffectInstance(MobEffects.INVISIBILITY, 40, 2,true,false))
-            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOULGERS).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
+            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOUL_LUPAT).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
     
 	public static final DeferredItem<Item> FUE_SOUL = ITEMS.register("fue_soul",
             () -> new RyusoulItem(new Item.Properties(),"ryusoul_fue_soul","","blank")
-            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOULGERS).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
+            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOUL_LUPAT).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
     
 	public static final DeferredItem<Item> NEMU_SOUL = ITEMS.register("nemu_soul",
             () -> new RyusoulItem(new Item.Properties(),"ryusoul_nemu_soul","","blank")
-            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOULGERS).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
+            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOUL_LUPAT).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
     
 	public static final DeferredItem<Item> MAWARI_SOULD = ITEMS.register("mawari_soul",
             () -> new RyusoulItem(new Item.Properties(),"ryusoul_mawari_soul","","blank",
             		new MobEffectInstance(MobEffects.CONFUSION, 40, 2,true,false))
-            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOULGERS).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
+            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOUL_LUPAT).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
     
 	public static final DeferredItem<Item> KAWAKI_SOUL = ITEMS.register("kawaki_soul",
             () -> new RyusoulItem(new Item.Properties(),"ryusoul_kawaki_soul","","blank")
-            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOULGERS).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
+            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOUL_LUPAT).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
     
 	public static final DeferredItem<Item> YAWARAKA_SOUL = ITEMS.register("yawaraka_soul",
             () -> new RyusoulItem(new Item.Properties(),"ryusoul_yawaraka_soul","","blank")
-            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOULGERS).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
+            .changeSlot(2).resetFormToBase().addCompatibilityList(RYUSOUL_LUPAT).AddToTabList(RangerTabs.RYUSOULGER).AddToTabList(BlankRyusoulItem.RYUSOUL, 1));
     
 	public static final DeferredItem<Item> MERAMERA_SOUL = ITEMS.register("meramera_soul",
             () -> new RyusoulItem(new Item.Properties().rarity(Rarity.UNCOMMON),"ryusoul_meramera","","blank",

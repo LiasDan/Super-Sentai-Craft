@@ -12,10 +12,7 @@ import com.liasdan.supersentaicraft.items.sentai_10.*;
 import com.liasdan.supersentaicraft.items.sentai_20.CarrangerItems;
 import com.liasdan.supersentaicraft.items.sentai_20.MaskmanItems;
 import com.liasdan.supersentaicraft.items.sentai_20.TurborangerItems;
-import com.liasdan.supersentaicraft.items.sentai_30.BoukengerItems;
-import com.liasdan.supersentaicraft.items.sentai_30.GaorangerItems;
-import com.liasdan.supersentaicraft.items.sentai_30.GingamanItems;
-import com.liasdan.supersentaicraft.items.sentai_30.GoGoVItems;
+import com.liasdan.supersentaicraft.items.sentai_30.*;
 import com.liasdan.supersentaicraft.items.sentai_40.GoBustersItems;
 import com.liasdan.supersentaicraft.items.sentai_40.GoseigerItems;
 import com.liasdan.supersentaicraft.items.sentai_40.ShinkengerItems;
@@ -72,6 +69,10 @@ public class RangerTabs {
 	public static DeferredHolder<CreativeModeTab, CreativeModeTab> CarrangerTab = CREATIVE_MODE_TABS.register("ssc020", () ->
 			CreativeModeTab.builder().icon(() -> new ItemStack(CarrangerItems.CARRANGER_HELMET.get())).backgroundTexture(ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID,"textures/gui/tab_carranger_items.png"))
 					.title(Component.translatable("tab.supersentaicraft.carranger")).build());
+
+	public static DeferredHolder<CreativeModeTab, CreativeModeTab> MegarangerTab = CREATIVE_MODE_TABS.register("ssc021", () ->
+			CreativeModeTab.builder().icon(() -> new ItemStack(MegarangerItems.MEGARANGER_HELMET.get())).backgroundTexture(ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID,"textures/gui/tab_megaranger_items.png"))
+					.title(Component.translatable("tab.supersentaicraft.megaranger")).build());
 
 	public static DeferredHolder<CreativeModeTab, CreativeModeTab> GingamanTab = CREATIVE_MODE_TABS.register("ssc022", () ->
 			CreativeModeTab.builder().icon(() -> new ItemStack(GingamanItems.GINGAMAN_HELMET.get())).backgroundTexture(ResourceLocation.fromNamespaceAndPath(SuperSentaiCraftCore.MODID,"textures/gui/tab_gingaman_items.png"))
@@ -143,6 +144,7 @@ public class RangerTabs {
 	public static List<Item> TURBORANGER= new ArrayList<Item>();
 	public static List<Item> CARRANGER= new ArrayList<Item>();
 
+	public static List<Item> MEGARANGER= new ArrayList<Item>();
     public static List<Item> GINGAMAN= new ArrayList<Item>();
 	public static List<Item> GOGO_V= new ArrayList<Item>();
 	public static List<Item> GAORANGER= new ArrayList<Item>();
@@ -223,6 +225,13 @@ public class RangerTabs {
 			for (int i = 0; i < RangerTabs.CARRANGER.size(); i++)
 			{
 				event.accept( RangerTabs.CARRANGER.get(i));
+			}
+
+		}
+		else if(event.getTab() == RangerTabs.MegarangerTab.get()) {
+			for (int i = 0; i < RangerTabs.MEGARANGER.size(); i++)
+			{
+				event.accept( RangerTabs.MEGARANGER.get(i));
 			}
 
 		}

@@ -18,7 +18,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class BoukengerItems {
 
-	public static String[] BOUKENGER= new String[] {"bouken_red","bouken_black","bouken_blue","bouken_yellow","bouken_pink","bouken_silver"};
+	public static String[] BOUKENGER = new String[] {"bouken_red","bouken_black","bouken_blue","bouken_yellow","bouken_pink","bouken_silver"};
 
 	public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(SuperSentaiCraftCore.MODID);
 
@@ -32,7 +32,7 @@ public class BoukengerItems {
             		new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false),
             		new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false),
             		new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2,true,false))
-			.alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.BOUKENGER));
+			.resetFormToBase().changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.BOUKENGER));
 
     public static final DeferredItem<Item> BOUKEN_BLACK_LOGO = ITEMS.register("bouken_black_logo",
             () -> new RangerFormChangeItem(new Item.Properties(),"","bouken_black","boukenger_belt",
@@ -41,7 +41,7 @@ public class BoukengerItems {
                     new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false),
                     new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false),
                     new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 3,true,false))
-                    .alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.BOUKENGER));
+           .resetFormToBase().changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.BOUKENGER));
 
     public static final DeferredItem<Item> BOUKEN_BLUE_LOGO = ITEMS.register("bouken_blue_logo",
             () -> new RangerFormChangeItem(new Item.Properties(),"","bouken_blue","boukenger_belt",
@@ -51,7 +51,7 @@ public class BoukengerItems {
                     new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false),
                     new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2,true,false),
                     new MobEffectInstance(EffectCore.SHOTBOOST, 40, 2,true,false))
-                    .alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.BOUKENGER));
+           .resetFormToBase().changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.BOUKENGER));
 
     public static final DeferredItem<Item> BOUKEN_YELLOW_LOGO = ITEMS.register("bouken_yellow_logo",
             () -> new RangerFormChangeItem(new Item.Properties(),"","bouken_yellow","boukenger_belt",
@@ -60,7 +60,7 @@ public class BoukengerItems {
                     new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0,true,false),
                     new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 3,true,false),
                     new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2,true,false))
-                    .alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.BOUKENGER));
+           .resetFormToBase().changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.BOUKENGER));
 
     public static final DeferredItem<Item> BOUKEN_PINK_LOGO = ITEMS.register("bouken_pink_logo",
             () -> new RangerFormChangeItem(new Item.Properties(),"","bouken_pink","boukenger_belt",
@@ -70,7 +70,7 @@ public class BoukengerItems {
                     new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 2,true,false),
                     new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2,true,false),
                     new MobEffectInstance(MobEffects.WATER_BREATHING, 40, 2,true,false))
-                    .alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.BOUKENGER));
+                   .resetFormToBase().changeBeltModel("rangerbeltextra.geo.json").AddToTabList(RangerTabs.BOUKENGER));
 
     public static final DeferredItem<Item> BOUKEN_SILVER_LOGO = ITEMS.register("bouken_silver_logo",
             () -> new RangerFormChangeItem(new Item.Properties(),"","bouken_silver","bouken_silver_belt",
@@ -80,7 +80,7 @@ public class BoukengerItems {
                     new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 4,true,false),
                     new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 3,true,false),
                     new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 2,true,false))
-                    .alsoChange2ndSlot(OtherItems.BLANK_FORM.get()).changeBeltModel("rangerbeltextra1.geo.json").AddToTabList(RangerTabs.BOUKENGER));
+                   .resetFormToBase().changeBeltModel("rangerbeltextra1.geo.json").AddToTabList(RangerTabs.BOUKENGER));
 
     public static final DeferredItem<Item> ZUBAAN_CRYSTAL = ITEMS.register("zubaan_crystal",
             () -> new RangerFormChangeItem(new Item.Properties(),"","zubaan","blank",

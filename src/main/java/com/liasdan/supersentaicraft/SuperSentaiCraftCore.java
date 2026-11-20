@@ -19,10 +19,7 @@ import com.liasdan.supersentaicraft.items.sentai_10.*;
 import com.liasdan.supersentaicraft.items.sentai_20.CarrangerItems;
 import com.liasdan.supersentaicraft.items.sentai_20.MaskmanItems;
 import com.liasdan.supersentaicraft.items.sentai_20.TurborangerItems;
-import com.liasdan.supersentaicraft.items.sentai_30.BoukengerItems;
-import com.liasdan.supersentaicraft.items.sentai_30.GaorangerItems;
-import com.liasdan.supersentaicraft.items.sentai_30.GingamanItems;
-import com.liasdan.supersentaicraft.items.sentai_30.GoGoVItems;
+import com.liasdan.supersentaicraft.items.sentai_30.*;
 import com.liasdan.supersentaicraft.items.sentai_40.GoBustersItems;
 import com.liasdan.supersentaicraft.items.sentai_40.GoseigerItems;
 import com.liasdan.supersentaicraft.items.sentai_40.ShinkengerItems;
@@ -107,6 +104,7 @@ public class SuperSentaiCraftCore {
 		TurborangerItems.register(modEventBus);
 		CarrangerItems.register(modEventBus);
 
+		MegarangerItems.register(modEventBus);
 		GingamanItems.register(modEventBus);
 		GoGoVItems.register(modEventBus);
 		GaorangerItems.register(modEventBus);

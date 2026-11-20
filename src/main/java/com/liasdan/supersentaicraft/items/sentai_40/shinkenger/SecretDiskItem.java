@@ -71,8 +71,6 @@ public class SecretDiskItem extends RangerFormChangeItem {
 
 					if (switchItem != null & RangerChangerItem.getFormItem(player.getItemBySlot(EquipmentSlot.FEET), SLOT) == this) {
 						RangerChangerItem.setFormItem(player.getItemBySlot(EquipmentSlot.FEET), switchItem, SLOT);
-					} else {
-						RangerChangerItem.setFormItem(player.getItemBySlot(EquipmentSlot.FEET), this, SLOT);
 					}
 					if (alsoChange5thSlot != null) {
 						RangerChangerItem.setFormItem(player.getItemBySlot(EquipmentSlot.FEET), alsoChange5thSlot, 5);
@@ -86,9 +84,10 @@ public class SecretDiskItem extends RangerFormChangeItem {
 						}
 						else
 						{
-							if (player.getItemBySlot(EquipmentSlot.OFFHAND).getItem()==ShinkengerItems.SHINKENMARU.get())	RangerChangerItem.setFormItem(player.getItemBySlot(EquipmentSlot.FEET),this, SLOT);
+							if (player.getItemBySlot(EquipmentSlot.OFFHAND).getItem()==ShinkengerItems.SHINKENMARU.get()) RangerChangerItem.setFormItem(player.getItemBySlot(EquipmentSlot.FEET),this, SLOT);
 						}
 					}
+					else RangerChangerItem.setFormItem(BELT,this, SLOT);
 
 				} else if (!alternative.isEmpty()) {
 

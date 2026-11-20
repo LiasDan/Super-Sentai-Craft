@@ -471,8 +471,13 @@ public class RangerChangerItem extends RangerArmorItem {
 
 		if (equipmentSlot == EquipmentSlot.FEET) {
 			String belt = ((RangerChangerItem) itemStack.getItem()).beltText;
-			if (((RangerChangerItem) itemStack.getItem()).beltText == null || getFormItem(itemStack, 1).getIgnoreOverrideBeltText()) {
-				belt = getFormItem(itemStack, 1).getBeltTex();
+			if (!isTransformed(rider) || henshin_tick > baseFormItem.getFormDelay()) {
+				return "blank";
+			}
+			else {
+				if (((RangerChangerItem) itemStack.getItem()).beltText == null || getFormItem(itemStack, 1).getIgnoreOverrideBeltText()) {
+					belt = getFormItem(itemStack, 1).getBeltTex();
+				}
 			}
 			return "belts/" + belt;
 		} else {
