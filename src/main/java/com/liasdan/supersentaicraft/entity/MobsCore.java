@@ -92,6 +92,19 @@ public class MobsCore {
 	public static final DeferredItem<DeferredSpawnEggItem> SIGNALMAN_EVIL_SPAWN_EGG = ITEMS.register("signalman_evil_spawn_egg",
 			() -> new DeferredSpawnEggItem(SIGNALMAN_EVIL,0xffffff, 0x151515, new Item.Properties()));
 
+	//21 Megaranger
+	public static final DeferredHolder<EntityType<?>, EntityType<KunekunesEntity>> KUNEKUNES = MOBLIST.register("kunekune",
+			() -> EntityType.Builder.of(KunekunesEntity::new, MobCategory.MONSTER).sized(0.6F, 1.95F).clientTrackingRange(8).build(SuperSentaiCraftCore.MODID + ":kunekune"));
+
+	public static final DeferredItem<DeferredSpawnEggItem> KUNEKUNES_SPAWN_EGG = ITEMS.register("kunekune_spawn_egg",
+			() -> new DeferredSpawnEggItem(KUNEKUNES,0xffffff, 0x151515, new Item.Properties()));
+
+	public static final DeferredHolder<EntityType<?>, EntityType<NezirangerEntity>> NEZIRANGER = MOBLIST.register("neziranger",
+			() -> EntityType.Builder.of(NezirangerEntity::new, MobCategory.MONSTER).sized(0.6F, 1.95F).clientTrackingRange(8).build(SuperSentaiCraftCore.MODID + ":neziranger"));
+
+	public static final DeferredItem<DeferredSpawnEggItem> NEZIRANGER_SPAWN_EGG = ITEMS.register("neziranger_spawn_egg",
+			() -> new DeferredSpawnEggItem(NEZIRANGER,0xffffff, 0x151515, new Item.Properties()));
+
 	//22 Gingaman
 	public static final DeferredHolder<EntityType<?>, EntityType<YartotsEntity>> YARTOTS = MOBLIST.register("yartots",
 			() -> EntityType.Builder.of(YartotsEntity::new, MobCategory.MONSTER).sized(0.6F, 1.95F).clientTrackingRange(8).build(SuperSentaiCraftCore.MODID + ":yartots"));

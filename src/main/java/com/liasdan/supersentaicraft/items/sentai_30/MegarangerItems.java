@@ -215,7 +215,7 @@ public class MegarangerItems {
 	public static final DeferredItem<Item> NEZI_PINK_BELT = ITEMS.register("nezi_pink_belt",
 			() -> new RangerChangerItem(ArmorMaterials.DIAMOND,"nezi_pink",NEZI_JEALOUS_SPIRIT,MEGARANGER_HELMET,MEGARANGER_CHESTPLATE,MEGARANGER_LEGGINGS,new Item.Properties()).AddToTabList(RangerTabs.MEGARANGER).ChangeRepairItem(DATA_CARD.get()));
 	public static final DeferredItem<Item> NEZI_SILVER_BELT = ITEMS.register("nezi_silver_belt",
-			() -> new RangerChangerItem(ArmorMaterials.DIAMOND,"nezi_silver",MEGA_SILVER_DISK,MEGARANGER_HELMET,MEGARANGER_CHESTPLATE,MEGARANGER_LEGGINGS,new Item.Properties()).overrideBeltText("nezi_silver_belt").AddToTabList(RangerTabs.MEGARANGER).ChangeRepairItem(DATA_CARD.get()));
+			() -> new RangerChangerItem(ArmorMaterials.DIAMOND,"nezi_silver",DATA_CARD,MEGARANGER_HELMET,MEGARANGER_CHESTPLATE,MEGARANGER_LEGGINGS,new Item.Properties()).overrideBeltText("nezi_silver_belt").AddToTabList(RangerTabs.MEGARANGER).ChangeRepairItem(DATA_CARD.get()));
 
 	public static final DeferredItem<Item> BATTLERAIZER = ITEMS.register("battleraizer",
 			() -> new BattleraizerItem(new Item.Properties()).AddToTabList(RangerTabs.MEGARANGER));
@@ -225,7 +225,7 @@ public class MegarangerItems {
 	public static final DeferredItem<BaseBlasterItem> MEGA_MAGNUM = ITEMS.register("mega_magnum",
 			() -> new BaseBlasterItem(Tiers.DIAMOND, 0, -2.4F, new Item.Properties()).AddToTabList(RangerTabs.MEGARANGER).ChangeRepairItem(MEGARANGER_LOGO.get()));
 	public static final DeferredItem<BaseBlasterItem> MEGA_SNIPER = ITEMS.register("mega_sniper",
-			() -> new BaseBlasterItem(Tiers.DIAMOND, 0, -2.4F, new Item.Properties()).AddToTabList(RangerTabs.MEGARANGER).ChangeRepairItem(MEGARANGER_LOGO.get()));
+			() -> new BaseBlasterItem(Tiers.DIAMOND, 0, -2.4F, new Item.Properties()).KeepDifItem(MEGA_MAGNUM.get()).AddToTabList(RangerTabs.MEGARANGER).ChangeRepairItem(MEGARANGER_LOGO.get()));
 
 	public static final DeferredItem<SwordItem> DRILL_SABER = ITEMS.register("drill_saber",
 			() -> new BaseSwordItem(Tiers.DIAMOND, 5, -2.4F, new Item.Properties()).AddToTabList(RangerTabs.MEGARANGER).ChangeRepairItem(MEGARANGER_LOGO.get()));
@@ -239,15 +239,15 @@ public class MegarangerItems {
 			() -> new BaseBlasterItem(Tiers.DIAMOND, 0, -2.4F, new Item.Properties()).AddToTabList(RangerTabs.MEGARANGER).ChangeRepairItem(MEGARANGER_LOGO.get()));
 
 	public static final DeferredItem<BaseBlasterItem> DRILL_SNIPER = ITEMS.register("drill_sniper",
-			() -> new BaseBlasterItem(Tiers.DIAMOND, 0, -2.4F, new Item.Properties()).IsSuperGun().AddToTabList(RangerTabs.MEGARANGER).ChangeRepairItem(MEGARANGER_LOGO.get()));
+			() -> new BaseBlasterItem(Tiers.DIAMOND, 0, -2.4F, new Item.Properties()).IsSuperGun().KeepDifItem(DRILL_SABER.get()).AddToTabList(RangerTabs.MEGARANGER).ChangeRepairItem(MEGARANGER_LOGO.get()));
 	public static final DeferredItem<BaseBlasterItem> ROD_SNIPER = ITEMS.register("rod_sniper",
-			() -> new BaseBlasterItem(Tiers.DIAMOND, 0, -2.4F, new Item.Properties()).IsSuperGun().AddToTabList(RangerTabs.MEGARANGER).ChangeRepairItem(MEGARANGER_LOGO.get()));
+			() -> new BaseBlasterItem(Tiers.DIAMOND, 0, -2.4F, new Item.Properties()).IsSuperGun().KeepDifItem(MEGA_ROD.get()).AddToTabList(RangerTabs.MEGARANGER).ChangeRepairItem(MEGARANGER_LOGO.get()));
 	public static final DeferredItem<BaseBlasterItem> TOMAHAWK_SNIPER = ITEMS.register("tomahawk_sniper",
-			() -> new BaseBlasterItem(Tiers.DIAMOND, 0, -2.4F, new Item.Properties()).IsSuperGun().AddToTabList(RangerTabs.MEGARANGER).ChangeRepairItem(MEGARANGER_LOGO.get()));
+			() -> new BaseBlasterItem(Tiers.DIAMOND, 0, -2.4F, new Item.Properties()).IsSuperGun().KeepDifItem(MEGA_TOMAHAWK.get()).AddToTabList(RangerTabs.MEGARANGER).ChangeRepairItem(MEGARANGER_LOGO.get()));
 	public static final DeferredItem<BaseBlasterItem> SLING_SNIPER = ITEMS.register("sling_sniper",
-			() -> new BaseBlasterItem(Tiers.DIAMOND, 0, -2.4F, new Item.Properties()).IsSuperGun().AddToTabList(RangerTabs.MEGARANGER).ChangeRepairItem(MEGARANGER_LOGO.get()));
+			() -> new BaseBlasterItem(Tiers.DIAMOND, 0, -2.4F, new Item.Properties()).IsSuperGun().KeepDifItem(MEGA_SLING.get()).AddToTabList(RangerTabs.MEGARANGER).ChangeRepairItem(MEGARANGER_LOGO.get()));
 	public static final DeferredItem<BaseBlasterItem> CAPTURE_SNIPER = ITEMS.register("capture_sniper",
-			() -> new BaseBlasterItem(Tiers.DIAMOND, 0, -2.4F, new Item.Properties()).IsSuperGun().AddToTabList(RangerTabs.MEGARANGER).ChangeRepairItem(MEGARANGER_LOGO.get()));
+			() -> new BaseBlasterItem(Tiers.DIAMOND, 0, -2.4F, new Item.Properties()).IsSuperGun().KeepDifItem(MEGA_CAPTURE.get()).AddToTabList(RangerTabs.MEGARANGER).ChangeRepairItem(MEGARANGER_LOGO.get()));
 
 	public static final DeferredItem<BaseBlasterItem> DRILL_SNIPER_CUSTOM = ITEMS.register("drill_sniper_custom",
 			() -> new BaseBlasterItem(Tiers.DIAMOND, 0, -2.4F, new Item.Properties()).setProjectile(BaseBlasterItem.BlasterProjectile.LARGE_FIREBALL).AddToTabList(RangerTabs.MEGARANGER).ChangeRepairItem(MEGARANGER_LOGO.get()));

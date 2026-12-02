@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "nezi_silver",
+  "pattern": [
+    "aaa",
+    "aba",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "item": "supersentaicraft:data_card"
+    },
+    "b": {
+      "item": "supersentaicraft:mega_silver_disk"
+    }
+  },
+  "result": {
+    "id": "supersentaicraft:nezi_silver_belt"
+  }
+}

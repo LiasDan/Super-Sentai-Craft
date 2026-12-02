@@ -1,0 +1,368 @@
+{
+  "display": {
+    "icon": {
+      "id": "supersentaicraft:megaranger_logo"
+    },
+    "title": {
+      "translate": "advancements.supersentaicraft.mega_nezi.title"
+    },
+    "description": {
+      "translate": "advancements.supersentaicraft.mega_nezi.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "supersentaicraft:root",
+  "criteria": {
+    "ranger1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": {
+          "equipment": {
+            "head": {
+              "items": [
+                "supersentaicraft:megaranger_head"
+              ]
+            },
+            "chest": {
+              "items": [
+                "supersentaicraft:megaranger_torso"
+              ]
+            },
+            "legs": {
+              "items": [
+                "supersentaicraft:megaranger_legs"
+              ]
+            },
+            "feet": {
+              "items": [
+                "supersentaicraft:red_digitaizer"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "ranger2": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": {
+          "equipment": {
+            "head": {
+              "items": [
+                "supersentaicraft:megaranger_head"
+              ]
+            },
+            "chest": {
+              "items": [
+                "supersentaicraft:megaranger_torso"
+              ]
+            },
+            "legs": {
+              "items": [
+                "supersentaicraft:megaranger_legs"
+              ]
+            },
+            "feet": {
+              "items": [
+                "supersentaicraft:black_digitaizer"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "ranger3": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": {
+          "equipment": {
+            "head": {
+              "items": [
+                "supersentaicraft:megaranger_head"
+              ]
+            },
+            "chest": {
+              "items": [
+                "supersentaicraft:megaranger_torso"
+              ]
+            },
+            "legs": {
+              "items": [
+                "supersentaicraft:megaranger_legs"
+              ]
+            },
+            "feet": {
+              "items": [
+                "supersentaicraft:blue_digitaizer"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "ranger4": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": {
+          "equipment": {
+            "head": {
+              "items": [
+                "supersentaicraft:megaranger_head"
+              ]
+            },
+            "chest": {
+              "items": [
+                "supersentaicraft:megaranger_torso"
+              ]
+            },
+            "legs": {
+              "items": [
+                "supersentaicraft:megaranger_legs"
+              ]
+            },
+            "feet": {
+              "items": [
+                "supersentaicraft:yellow_digitaizer"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "ranger5": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": {
+          "equipment": {
+            "head": {
+              "items": [
+                "supersentaicraft:megaranger_head"
+              ]
+            },
+            "chest": {
+              "items": [
+                "supersentaicraft:megaranger_torso"
+              ]
+            },
+            "legs": {
+              "items": [
+                "supersentaicraft:megaranger_legs"
+              ]
+            },
+            "feet": {
+              "items": [
+                "supersentaicraft:pink_digitaizer"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "ranger6": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": {
+          "equipment": {
+            "head": {
+              "items": [
+                "supersentaicraft:megaranger_head"
+              ]
+            },
+            "chest": {
+              "items": [
+                "supersentaicraft:megaranger_torso"
+              ]
+            },
+            "legs": {
+              "items": [
+                "supersentaicraft:megaranger_legs"
+              ]
+            },
+            "feet": {
+              "items": [
+                "supersentaicraft:keitaizer"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "ranger7": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": {
+          "equipment": {
+            "head": {
+              "items": [
+                "supersentaicraft:megaranger_head"
+              ]
+            },
+            "chest": {
+              "items": [
+                "supersentaicraft:megaranger_torso"
+              ]
+            },
+            "legs": {
+              "items": [
+                "supersentaicraft:megaranger_legs"
+              ]
+            },
+            "feet": {
+              "items": [
+                "supersentaicraft:nezi_red_belt"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "ranger8": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": {
+          "equipment": {
+            "head": {
+              "items": [
+                "supersentaicraft:megaranger_head"
+              ]
+            },
+            "chest": {
+              "items": [
+                "supersentaicraft:megaranger_torso"
+              ]
+            },
+            "legs": {
+              "items": [
+                "supersentaicraft:megaranger_legs"
+              ]
+            },
+            "feet": {
+              "items": [
+                "supersentaicraft:nezi_black_belt"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "ranger9": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": {
+          "equipment": {
+            "head": {
+              "items": [
+                "supersentaicraft:megaranger_head"
+              ]
+            },
+            "chest": {
+              "items": [
+                "supersentaicraft:megaranger_torso"
+              ]
+            },
+            "legs": {
+              "items": [
+                "supersentaicraft:megaranger_legs"
+              ]
+            },
+            "feet": {
+              "items": [
+                "supersentaicraft:nezi_blue_belt"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "ranger10": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": {
+          "equipment": {
+            "head": {
+              "items": [
+                "supersentaicraft:megaranger_head"
+              ]
+            },
+            "chest": {
+              "items": [
+                "supersentaicraft:megaranger_torso"
+              ]
+            },
+            "legs": {
+              "items": [
+                "supersentaicraft:megaranger_legs"
+              ]
+            },
+            "feet": {
+              "items": [
+                "supersentaicraft:nezi_yellow_belt"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "ranger11": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": {
+          "equipment": {
+            "head": {
+              "items": [
+                "supersentaicraft:megaranger_head"
+              ]
+            },
+            "chest": {
+              "items": [
+                "supersentaicraft:megaranger_torso"
+              ]
+            },
+            "legs": {
+              "items": [
+                "supersentaicraft:megaranger_legs"
+              ]
+            },
+            "feet": {
+              "items": [
+                "supersentaicraft:nezi_pink_belt"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "ranger12": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": {
+          "equipment": {
+            "head": {
+              "items": [
+                "supersentaicraft:megaranger_head"
+              ]
+            },
+            "chest": {
+              "items": [
+                "supersentaicraft:megaranger_torso"
+              ]
+            },
+            "legs": {
+              "items": [
+                "supersentaicraft:megaranger_legs"
+              ]
+            },
+            "feet": {
+              "items": [
+                "supersentaicraft:nezi_silver_belt"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -64,6 +64,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+import static net.neoforged.fml.loading.FMLEnvironment.dist;
+
 @Mod(SuperSentaiCraftCore.MODID)
 public class SuperSentaiCraftCore {
 
@@ -78,6 +80,8 @@ public class SuperSentaiCraftCore {
 	public static List<Item> CHANGE_CHANGER_TEXTURE= new ArrayList<Item>();
 
 	public SuperSentaiCraftCore(IEventBus modEventBus, ModContainer modContainer) {
+		Attributes.ATTRIBUTES.register(modEventBus);
+		AttachmentTypes.REGISTRY.register(modEventBus);
 		// Register the commonSetup method for modloading
 		modEventBus.addListener(this::commonSetup);
 		//NeoForge.EVENT_BUS.register(new ModClientEvents.ClientEvents());
@@ -87,8 +91,6 @@ public class SuperSentaiCraftCore {
 		// Note that this is necessary if and only if we want *this* class (ExampleMod) to respond directly to events.
 		// Do not add this line if there are no @SubscribeEvent-annotated functions in this class, like onServerStarting() below.
 		NeoForge.EVENT_BUS.register(this);
-		AttachmentTypes.REGISTRY.register(modEventBus);
-		Attributes.ATTRIBUTES.register(modEventBus);
 
 		ModSounds.register(modEventBus);
 
@@ -142,6 +144,10 @@ public class SuperSentaiCraftCore {
 		modEventBus.addListener(ModCommonEvents::entityAttributeEvent);
 		modEventBus.addListener(ModCommonEvents::entitySpawnRestriction);
 
+		if (dist == Dist.CLIENT) {
+			SuperSentaiCraftCoreClient.clientInit(modEventBus);
+		}
+
 		// Register our mod's ModConfigSpec so that FML can create and load the config file for us
 		modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
 	}
@@ -192,7 +198,35 @@ public class SuperSentaiCraftCore {
 				} else {
 					model.setAllVisible(true);
 				}
-			} else if (!event.getEntity().getItemBySlot(EquipmentSlot.FEET).toString().contains("supersentaicraft")&&
+			}
+			else if (event.getEntity().getItemBySlot(EquipmentSlot.FEET).getItem() instanceof RangerChangerItem belt && belt.isTransformed(event.getEntity())) {
+				double tf = belt.getHenshinTick(event.getEntity().getItemBySlot(EquipmentSlot.FEET),event.getEntity());
+				double tag = belt.getRenderType(event.getEntity().getItemBySlot(EquipmentSlot.FEET),tf);
+				if (tag != 0) {
+					model.setAllVisible(false);
+					if (tag != 1) {
+						model.head.visible = true;
+					} else if (event.getEntity() instanceof BaseFootsoldierEntity||event.getEntity() instanceof BaseSummonEntity) {
+						model.head.visible = false;
+					}
+					if (tag == 3) {
+						model.leftLeg.visible = true;
+						model.rightLeg.visible = true;
+						model.leftArm.visible = true;
+						model.rightArm.visible = true;
+						model.body.visible = true;
+					} else if (event.getEntity() instanceof BaseFootsoldierEntity||event.getEntity() instanceof BaseSummonEntity) {
+						model.leftLeg.visible = false;
+						model.rightLeg.visible = false;
+						model.leftArm.visible = false;
+						model.rightArm.visible = false;
+						model.body.visible = false;
+					}
+				} else {
+					model.setAllVisible(true);
+				}
+			}
+			else if (!event.getEntity().getItemBySlot(EquipmentSlot.FEET).toString().contains("kamenridercraft")&&
 					!event.getEntity().getItemBySlot(EquipmentSlot.FEET).toString().contains("powerrangerscraft")&&
 					!event.getEntity().getItemBySlot(EquipmentSlot.FEET).toString().contains("ultracraft")&&
 					!event.getEntity().getItemBySlot(EquipmentSlot.FEET).toString().contains("tmntcraft")) {
@@ -240,6 +274,9 @@ public class SuperSentaiCraftCore {
 
 			event.registerEntityRenderer(MobsCore.WUMPERS.get(), BasicEntityRenderer::new);
 			event.registerEntityRenderer(MobsCore.SIGNALMAN_EVIL.get(), BasicEntityRenderer::new);
+
+			event.registerEntityRenderer(MobsCore.KUNEKUNES.get(), BasicEntityRenderer::new);
+			event.registerEntityRenderer(MobsCore.NEZIRANGER.get(), BasicEntityRenderer::new);
 
 			event.registerEntityRenderer(MobsCore.YARTOTS.get(), BasicEntityRenderer::new);
 			event.registerEntityRenderer(MobsCore.BLACK_KNIGHT.get(), BasicEntityRenderer::new);
@@ -322,48 +359,37 @@ public class SuperSentaiCraftCore {
 			@SubscribeEvent
 			public static void register(final RegisterPayloadHandlersEvent event) {
 				PayloadRegistrar registrar = event.registrar("supersentaicraft");
-				registrar = registrar.executesOn(HandlerThread.MAIN);
-				registrar.playToServer(
-						AbilityKeyPayload.TYPE,
-						AbilityKeyPayload.STREAM_CODEC,
-						ServerPayloadHandler::handleAbilityKeyPress
-				);
+				registrar = registrar.executesOn(HandlerThread.MAIN);registrar.commonToClient(EndAnimationPayload.TYPE,
+						EndAnimationPayload.STREAM_CODEC,
+						ClientPayloadHandler::endAnimations);
+
+				registrar.commonToClient(StartPosePayload.TYPE,
+						StartPosePayload.STREAM_CODEC,
+						ClientPayloadHandler::startPoseAnimations);
+
+				registrar.commonToClient(AnimPayload.TYPE,
+						AnimPayload.STREAM_CODEC,
+						ClientPayloadHandler::startAnim);
 
 				registrar.playToClient(AttributeChangeClientPayload.TYPE,
 						AttributeChangeClientPayload.STREAM_CODEC,
 						ClientPayloadHandler::handleAttributeClientChange);
 
-				registrar.playToServer(
-						AttributeChangePayload.TYPE,
+				registrar.playToServer(AttributeChangePayload.TYPE,
 						AttributeChangePayload.STREAM_CODEC,
-						ServerPayloadHandler::handleAttributeChange
-				);
+						ServerPayloadHandler::handleAttributeChange);
 
-				registrar.playToServer(
-						ClimbCollisionPayload.TYPE,
+				registrar.playToServer(ClimbCollisionPayload.TYPE,
 						ClimbCollisionPayload.STREAM_CODEC,
-						ServerPayloadHandler::handleClimbing
-				);
+						ServerPayloadHandler::handleClimbing);
 
-				registrar.commonToClient(EndAnimationPayload.TYPE,
-						EndAnimationPayload.STREAM_CODEC,
-						ClientPayloadHandler::endAnimations);
+				registrar.playToServer(AbilityKeyPayload.TYPE,
+						AbilityKeyPayload.STREAM_CODEC,
+						ServerPayloadHandler::handleAbilityKeyPress);
 
-				registrar.playToClient(
-						StartPosePayload.TYPE,
-						StartPosePayload.STREAM_CODEC,
-						ClientPayloadHandler::startPoseAnimations
-				);
-
-				registrar.playToServer(
-						PoseKeyPayload.TYPE,
+				registrar.playToServer(PoseKeyPayload.TYPE,
 						PoseKeyPayload.STREAM_CODEC,
-						ServerPayloadHandler::handlePoseKeyPress
-				);
-
-				registrar.commonToClient(AnimPayload.TYPE,
-						AnimPayload.STREAM_CODEC,
-						ClientPayloadHandler::startAnim);
+						ServerPayloadHandler::handlePoseKeyPress);
 			}
 		}
 	}

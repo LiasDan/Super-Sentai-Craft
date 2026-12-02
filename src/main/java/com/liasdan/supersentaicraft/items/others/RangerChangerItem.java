@@ -39,6 +39,7 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoItem;
+import software.bernie.geckolib.animation.AnimationProcessor;
 import software.bernie.geckolib.animation.AnimationState;
 import software.bernie.geckolib.cache.texture.AutoGlowingTexture;
 
@@ -542,7 +543,7 @@ public class RangerChangerItem extends RangerArmorItem {
 	}
 
 
-	public void setCustomAnimations(RangerArmorItem an, long instanceId, AnimationState<RangerArmorItem> state) {
+	public void setCustomAnimations(RangerArmorItem an, long instanceId, AnimationState<RangerArmorItem> state, AnimationProcessor<RangerArmorItem> animationProcessor) {
 
 	}
 

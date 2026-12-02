@@ -59,6 +59,15 @@ public class Attributes extends Event implements IModBusEvent {
             ).setSyncable(true)
     );
 
+    public static final DeferredHolder<Attribute, Attribute> CAPE_ROT_NEXT = ATTRIBUTES.register("cape_rotation_next",
+            () -> new RangedAttribute(
+                    "attribute.supersentaicraft.cape_rotation_next",
+                    0,
+                    -30,
+                    30
+            ).setSyncable(false)
+    );
+
     public static final DeferredHolder<Attribute, Attribute> WHEEL_ROT_OLD = ATTRIBUTES.register("wheel_rotation_old",
             () -> new RangedAttribute(
                     "attribute.supersentaicraft.wheel_rotation_old",
@@ -77,6 +86,15 @@ public class Attributes extends Event implements IModBusEvent {
                     30
             ).setSyncable(true)
     );
+    public static final DeferredHolder<Attribute, Attribute> WHEEL_ROT_NEXT = ATTRIBUTES.register("wheel_rotation_next",
+            () -> new RangedAttribute(
+                    "attribute.supersentaicraft.wheel_rotation_next",
+                    0,
+
+                    -30,
+                    30
+            ).setSyncable(false)
+    );
 
     public static final DeferredHolder<Attribute, Attribute> BALL_ROT_OLD = ATTRIBUTES.register("ball_rotation_old",
             () -> new RangedAttribute(
@@ -85,6 +103,15 @@ public class Attributes extends Event implements IModBusEvent {
                     0,
                     30
             ).setSyncable(true)
+    );
+
+    public static final DeferredHolder<Attribute, Attribute> BALL_ROT_NEXT = ATTRIBUTES.register("ball_rotation_next",
+            () -> new RangedAttribute(
+                    "attribute.supersentaicraft.ball_rotation_next",
+                    0,
+                    -30,
+                    30
+            ).setSyncable(false)
     );
 
 
@@ -189,14 +216,14 @@ public class Attributes extends Event implements IModBusEvent {
 
     public static final DeferredHolder<Attribute, Attribute> HELD_ABILITY_KEY_ONE = ATTRIBUTES.register("held_ability_key_one",
             () -> new BooleanAttribute(
-                    "attribute.kamenridercraftcore.held_ability_key_one",
+                    "attribute.supersentaicraft.held_ability_key_one",
                     false
             ).setSyncable(true)
     );
 
     public static final DeferredHolder<Attribute, Attribute> HELD_ABILITY_KEY_TWO = ATTRIBUTES.register("held_ability_key_two",
             () -> new BooleanAttribute(
-                    "attribute.kamenridercraftcore.held_ability_key_two",
+                    "attribute.supersentaicraft.held_ability_key_two",
                     false
             ).setSyncable(true)
     );

@@ -27,30 +27,16 @@ import static com.liasdan.supersentaicraft.SuperSentaiCraftCoreClient.*;
 import static com.liasdan.supersentaicraft.items.others.RangerChangerItem.getFormItem;
 import static com.liasdan.supersentaicraft.util.AnimationUtil.getAnim;
 import static com.liasdan.supersentaicraft.util.AnimationUtil.getAnimRiderName;
+import static com.liasdan.supersentaicraft.world.attribute.Attributes.*;
 import static com.zigythebird.playeranim.PlayerAnimLibMod.ANIMATION_LAYER_ID;
 
 public class ClientPayloadHandler {
 
     public static void handleAttributeClientChange(final AttributeChangeClientPayload data, final IPayloadContext context) {
-        if (context.player().level().getPlayerByUUID(UUID.fromString(data.id())) instanceof LivingEntity entity) {
-            if (!context.player().getStringUUID().equals(data.id())) {
-                switch (data.attributeName()) {
-                    case "ball_rot" -> {
-                        Objects.requireNonNull(entity.getAttribute(Attributes.BALL_ROT_OLD)).setBaseValue(Objects.requireNonNull(entity.getAttribute(Attributes.BALL_ROT)).getBaseValue());
-                        Objects.requireNonNull(entity.getAttribute(Attributes.BALL_ROT)).setBaseValue(data.valueChange());
-                    }
-                    case "wheel_rot" -> {
-                        Objects.requireNonNull(entity.getAttribute(Attributes.WHEEL_ROT_OLD)).setBaseValue(Objects.requireNonNull(entity.getAttribute(Attributes.WHEEL_ROT)).getBaseValue());
-                        Objects.requireNonNull(entity.getAttribute(Attributes.WHEEL_ROT)).setBaseValue(data.valueChange());
-                    }
-                    case "cape_rot" -> {
-                        Objects.requireNonNull(entity.getAttribute(Attributes.CAPE_ROT_OLD)).setBaseValue(Objects.requireNonNull(entity.getAttribute(Attributes.CAPE_ROT)).getBaseValue());
-                        Objects.requireNonNull(entity.getAttribute(Attributes.CAPE_ROT)).setBaseValue(data.valueChange());
-                    }
-                    case "wing_out" ->
-                            Objects.requireNonNull(entity.getAttribute(Attributes.WINGS_OUT)).setBaseValue(data.valueChange());
-                }
-            }
+        if (context.player().level().getPlayerByUUID(UUID.fromString(data.id())) instanceof LivingEntity livingEntity) {
+            Objects.requireNonNull(livingEntity.getAttribute(BALL_ROT_NEXT)).setBaseValue(data.ball());
+            Objects.requireNonNull(livingEntity.getAttribute(WHEEL_ROT_NEXT)).setBaseValue(data.wheel());
+            Objects.requireNonNull(livingEntity.getAttribute(CAPE_ROT_NEXT)).setBaseValue(data.cape());
         }
     }
 

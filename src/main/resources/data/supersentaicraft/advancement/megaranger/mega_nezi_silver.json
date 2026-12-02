@@ -1,0 +1,51 @@
+{
+  "display": {
+    "icon": {
+      "id": "supersentaicraft:neziranger_logo"
+    },
+    "title": {
+      "translate": "advancements.supersentaicraft.mega_nezi_silver.title"
+    },
+    "description": {
+      "translate": "advancements.supersentaicraft.mega_nezi_silver.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "parent": "supersentaicraft:megaranger/mega_tector",
+  "criteria": {
+    "ranger": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": {
+          "equipment": {
+            "head": {
+              "items": [
+                "supersentaicraft:megaranger_head"
+              ]
+            },
+            "chest": {
+              "items": [
+                "supersentaicraft:megaranger_torso"
+              ]
+            },
+            "legs": {
+              "items": [
+                "supersentaicraft:megaranger_legs"
+              ]
+            },
+            "feet": {
+              "items": [
+                "supersentaicraft:keitaizer"
+              ],
+              "predicates": {
+                "minecraft:custom_data": "{slot_tex1:\"supersentaicraft:data_card\"}"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

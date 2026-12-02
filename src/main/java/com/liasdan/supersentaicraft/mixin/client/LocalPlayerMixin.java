@@ -33,58 +33,11 @@ public class LocalPlayerMixin {
         if (rider.horizontalCollision && Objects.requireNonNull(rider.getAttribute(Attributes.CLIMBING)).getValue() != 0) {
             PacketDistributor.sendToServer(new ClimbCollisionPayload(rider.getStringUUID()));
         }
-
         if (Minecraft.getInstance().level != null && Minecraft.getInstance().level.isClientSide()) {
-            float X = rider.xxa;
-            float Z = rider.zza;
-            if (rider instanceof Player pl && (pl.getAbilities().flying || rider.isFallFlying())) {
-                Objects.requireNonNull(rider.getAttribute(Attributes.WINGS_OUT)).setBaseValue(1);
-                PacketDistributor.sendToServer(new AttributeChangePayload(rider.getStringUUID(), "wing_out", 1.0));
+            if (rider instanceof LocalPlayer pl && (pl.getAbilities().flying || rider.isFallFlying())) {
+                PacketDistributor.sendToServer(new AttributeChangePayload(rider.getStringUUID(), 1.0, rider.xxa, rider.zza));
             } else {
-                Objects.requireNonNull(rider.getAttribute(Attributes.WINGS_OUT)).setBaseValue(0);
-                PacketDistributor.sendToServer(new AttributeChangePayload(rider.getStringUUID(), "wing_out", (double) 0));
-            }
-
-            Objects.requireNonNull(rider.getAttribute(Attributes.BALL_ROT_OLD)).setBaseValue(Objects.requireNonNull(rider.getAttribute(Attributes.BALL_ROT)).getBaseValue());
-            Objects.requireNonNull(rider.getAttribute(Attributes.WHEEL_ROT_OLD)).setBaseValue(Objects.requireNonNull(rider.getAttribute(Attributes.WHEEL_ROT)).getBaseValue());
-            Objects.requireNonNull(rider.getAttribute(Attributes.CAPE_ROT_OLD)).setBaseValue(Objects.requireNonNull(rider.getAttribute(Attributes.CAPE_ROT)).getBaseValue());
-
-            if (rider.getItemBySlot(EquipmentSlot.FEET).getItem() instanceof RangerChangerItem belt) {
-
-                if (belt.hasCape(rider.getItemBySlot(EquipmentSlot.FEET))) {
-
-                    float cape = (float) Objects.requireNonNull(rider.getAttribute(Attributes.CAPE_ROT)).getBaseValue();
-                    float ball = 0;
-                    if (Z > 0 & cape > -0.7 & !rider.isSwimming()) {
-                        cape = cape - 0.01f - (rider.getSpeed() / 10);
-                    } else if (Z > 0 & cape > -0.7 & !rider.isSwimming()) {
-                        cape = 0;
-                    } else if (X == 0 & Z < 0 & cape < 0) {
-                        cape = cape + 0.2f;
-                    } else if (X == 0 & Z == 0 & cape < 0 & X == 0 || X == 0 & Z == 0 & cape < -0.7 || X == 0 & cape < 0 & rider.isSwimming()) {
-                        cape = cape + 0.02f;
-                    }
-                    if (X > 0) {
-                        if (Z == 0 & cape > -0.7) {
-                            cape = cape - 0.02f - (rider.getSpeed() / 10);
-                        }
-                    }
-                    if (X < 0) {
-                        ball = -0.2f;
-                        if (Z == 0 & cape > -0.7) {
-                            cape = cape - 0.02f - (rider.getSpeed() / 10);
-                        }
-                    }
-                    if (rider.fallDistance > 0 & !rider.isSwimming() & cape > -2) {
-                        cape = cape - 0.05f;
-                    }
-
-                    Objects.requireNonNull(rider.getAttribute(Attributes.BALL_ROT)).setBaseValue(ball);
-                    Objects.requireNonNull(rider.getAttribute(Attributes.CAPE_ROT)).setBaseValue(cape);
-
-                    PacketDistributor.sendToServer(new AttributeChangePayload(rider.getStringUUID(), "ball_rot", Objects.requireNonNull(rider.getAttribute(Attributes.BALL_ROT)).getBaseValue()));
-                    PacketDistributor.sendToServer(new AttributeChangePayload(rider.getStringUUID(), "cape_rot", Objects.requireNonNull(rider.getAttribute(Attributes.CAPE_ROT)).getBaseValue()));
-                }
+                PacketDistributor.sendToServer(new AttributeChangePayload(rider.getStringUUID(), 0.0, rider.xxa, rider.zza));
             }
         }
     }

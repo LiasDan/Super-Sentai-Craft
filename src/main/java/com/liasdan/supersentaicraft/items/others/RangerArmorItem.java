@@ -75,7 +75,6 @@ public class RangerArmorItem extends ArmorItem implements GeoItem {
 	public void registerControllers(AnimatableManager.ControllerRegistrar controllerRegistrar) {
 		RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
 		controllerRegistrar.add(new AnimationController<>(this, "riderAnim", 20, state -> {
-			Entity entity = state.getData(DataTickets.ENTITY);
 			state.setAndContinue(IDLE);
 			return PlayState.CONTINUE;
 		}));

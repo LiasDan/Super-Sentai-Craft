@@ -1,0 +1,60 @@
+{
+  "display": {
+    "icon": {
+      "id": "supersentaicraft:mega_tector_disk"
+    },
+    "title": {
+      "translate": "advancements.supersentaicraft.mega_tector.title"
+    },
+    "description": {
+      "translate": "advancements.supersentaicraft.mega_tector.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "parent": "supersentaicraft:megaranger/megaranger",
+  "criteria": {
+    "ranger1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": {
+          "equipment": {
+            "head": {
+              "items": [
+                "supersentaicraft:megaranger_head"
+              ]
+            },
+            "chest": {
+              "items": [
+                "supersentaicraft:megaranger_torso"
+              ]
+            },
+            "legs": {
+              "items": [
+                "supersentaicraft:megaranger_legs"
+              ]
+            },
+            "feet": {
+              "items": [
+                "supersentaicraft:red_digitaizer",
+                "supersentaicraft:black_digitaizer",
+                "supersentaicraft:blue_digitaizer",
+                "supersentaicraft:yellow_digitaizer",
+                "supersentaicraft:pink_digitaizer"
+              ],
+              "predicates": {
+                "minecraft:custom_data": "{slot_tex2:\"supersentaicraft:mega_tector_disk\"}"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ranger1"
+    ]
+  ]
+}

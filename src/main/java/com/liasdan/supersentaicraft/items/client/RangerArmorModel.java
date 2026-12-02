@@ -12,11 +12,14 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
+import software.bernie.geckolib.animation.AnimationProcessor;
 import software.bernie.geckolib.animation.AnimationState;
 import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.constant.DataTickets;
 import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.renderer.GeoRenderer;
+
+import static com.liasdan.supersentaicraft.world.attribute.Attributes.WINGS_OUT;
 
 public class RangerArmorModel<T extends RangerArmorItem> extends GeoModel<T> {
 
@@ -103,7 +106,7 @@ public class RangerArmorModel<T extends RangerArmorItem> extends GeoModel<T> {
 			}
 
 			if (RIDER.getItemBySlot(EquipmentSlot.FEET).getItem() instanceof RangerChangerItem belt) {
-				belt.setCustomAnimations(an, instanceId, (AnimationState<RangerArmorItem>) state);
+				belt.setCustomAnimations(an, instanceId, (AnimationState<RangerArmorItem>) state, (AnimationProcessor<RangerArmorItem>) getAnimationProcessor());
 
 				GeoBone gozyuger_logo = this.getAnimationProcessor().getBone("gozyuger_logo");
 				if (gozyuger_logo != null) {
@@ -118,6 +121,18 @@ public class RangerArmorModel<T extends RangerArmorItem> extends GeoModel<T> {
 					else {
 						gozyuger_logo.setHidden(true);
 					}
+				}
+
+				GeoBone WingsOut = getAnimationProcessor().getBone("WingsOut");
+				GeoBone WingsOutRemove = getAnimationProcessor().getBone("WingsOutRemove");
+
+				boolean areWingsOut = RIDER.getAttribute(WINGS_OUT).getValue() == 1;
+
+				if (WingsOut != null) {
+					WingsOut.setHidden(!areWingsOut);
+				}
+				if (WingsOutRemove != null) {
+					WingsOutRemove.setHidden(areWingsOut);
 				}
 			}
 		}

@@ -15,7 +15,6 @@ import com.liasdan.supersentaicraft.items.OtherItems;
 import com.liasdan.supersentaicraft.items.others.RangerChangerItem;
 import com.liasdan.supersentaicraft.items.sentai_10.denziman.DenziPunchItem;
 import com.liasdan.supersentaicraft.network.payload.AbilityKeyPayload;
-import com.liasdan.supersentaicraft.network.payload.PoseKeyPayload;
 import com.liasdan.supersentaicraft.world.attribute.Attributes;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import net.minecraft.client.Minecraft;
@@ -78,11 +77,12 @@ public class ModCommonEvents {
 							else if (look.z < 0 & livingEntity.getDeltaMovement().z < 0) Z = 1;
 							else Z = -1;
 						}
-						livingEntity.getAttribute(BALL_ROT_OLD).setBaseValue(livingEntity.getAttribute(BALL_ROT).getBaseValue());
-						livingEntity.getAttribute(WHEEL_ROT_OLD).setBaseValue(livingEntity.getAttribute(WHEEL_ROT).getBaseValue());
-						livingEntity.getAttribute(CAPE_ROT_OLD).setBaseValue(livingEntity.getAttribute(CAPE_ROT).getBaseValue());
 
 						if (livingEntity.getItemBySlot(EquipmentSlot.FEET).getItem() instanceof RangerChangerItem belt) {
+							livingEntity.getAttribute(BALL_ROT_OLD).setBaseValue(livingEntity.getAttribute(BALL_ROT).getBaseValue());
+							livingEntity.getAttribute(WHEEL_ROT_OLD).setBaseValue(livingEntity.getAttribute(WHEEL_ROT).getBaseValue());
+							livingEntity.getAttribute(CAPE_ROT_OLD).setBaseValue(livingEntity.getAttribute(CAPE_ROT).getBaseValue());
+
 							if (belt.hasCape(livingEntity.getItemBySlot(EquipmentSlot.FEET))) {
 								float cape = (float) livingEntity.getAttribute(CAPE_ROT).getBaseValue();
 								float ball = 0;
@@ -127,6 +127,13 @@ public class ModCommonEvents {
 								livingEntity.getAttribute(WHEEL_ROT).setBaseValue(livingEntity.getAttribute(WHEEL_ROT).getBaseValue() + wheel);
 							}
 						}
+					} else if (livingEntity instanceof Player) {
+						Objects.requireNonNull(livingEntity.getAttribute(Attributes.BALL_ROT_OLD)).setBaseValue(Objects.requireNonNull(livingEntity.getAttribute(Attributes.BALL_ROT)).getBaseValue());
+						Objects.requireNonNull(livingEntity.getAttribute(Attributes.WHEEL_ROT_OLD)).setBaseValue(Objects.requireNonNull(livingEntity.getAttribute(Attributes.WHEEL_ROT)).getBaseValue());
+						Objects.requireNonNull(livingEntity.getAttribute(Attributes.CAPE_ROT_OLD)).setBaseValue(Objects.requireNonNull(livingEntity.getAttribute(Attributes.CAPE_ROT)).getBaseValue());
+						Objects.requireNonNull(livingEntity.getAttribute(Attributes.BALL_ROT)).setBaseValue(Objects.requireNonNull(livingEntity.getAttribute(BALL_ROT_NEXT)).getBaseValue());
+						Objects.requireNonNull(livingEntity.getAttribute(Attributes.WHEEL_ROT)).setBaseValue(Objects.requireNonNull(livingEntity.getAttribute(WHEEL_ROT_NEXT)).getBaseValue());
+						Objects.requireNonNull(livingEntity.getAttribute(Attributes.CAPE_ROT)).setBaseValue(Objects.requireNonNull(livingEntity.getAttribute(CAPE_ROT_NEXT)).getBaseValue());
 					}
 				}
 				if (livingEntity.getAttribute(IS_TRANSFORMING).getBaseValue() != 0)
@@ -187,6 +194,9 @@ public class ModCommonEvents {
 		event.put(MobsCore.WUMPERS.get(), WumpersEntity.setAttributes().build());
 		event.put(MobsCore.SIGNALMAN_EVIL.get(), SignalmanEvilEntity.setAttributes().build());
 
+		event.put(MobsCore.KUNEKUNES.get(), KunekunesEntity.setAttributes().build());
+		event.put(MobsCore.NEZIRANGER.get(), NezirangerEntity.setAttributes().build());
+
 		event.put(MobsCore.YARTOTS.get(), YartotsEntity.setAttributes().build());
 		event.put(MobsCore.BLACK_KNIGHT.get(), BlackKnightEntity.setAttributes().build());
 
@@ -239,6 +249,8 @@ public class ModCommonEvents {
 		event.register(MobsCore.ULARS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
 
 		event.register(MobsCore.WUMPERS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+
+		event.register(MobsCore.KUNEKUNES.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
 
 		event.register(MobsCore.YARTOTS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
 

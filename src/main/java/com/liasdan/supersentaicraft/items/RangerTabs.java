@@ -346,6 +346,9 @@ public class RangerTabs {
 			event.accept(MobsCore.WUMPERS_SPAWN_EGG);
 			event.accept(MobsCore.SIGNALMAN_EVIL_SPAWN_EGG);
 
+			event.accept(MobsCore.KUNEKUNES_SPAWN_EGG);
+			event.accept(MobsCore.NEZIRANGER_SPAWN_EGG);
+
 			event.accept(MobsCore.YARTOTS_SPAWN_EGG);
 			event.accept(MobsCore.BLACK_KNIGHT_SPAWN_EGG);
 

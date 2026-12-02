@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "neziranger",
+  "ingredients": [
+    {
+      "item": "supersentaicraft:data_card"
+    },
+    {
+      "item": "minecraft:paper"
+    }
+  ],
+  "result": {
+    "id": "supersentaicraft:neziranger_logo"
+  }
+}
